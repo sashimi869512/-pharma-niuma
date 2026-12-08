@@ -1,0 +1,2385 @@
+<title>藥廠社畜人生</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a GMP batch-record clipboard — identity card + stats on the left, the current "document" (event / offer / 仿單) on the right, career strip below. */
+:root{
+  --bg:#E7ECEE; --paper:#FFFFFF; --soft:#F2F5F6; --ink:#17212A; --muted:#566570; --line:#C8D2D7;
+  --accent:#C4432C; --accent2:#DE9C2F; --ok:#2A7656; --bad:#AF3535; --fun:#5E4BAE;
+  --f-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --f-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10161B; --paper:#18212A; --soft:#1E2932; --ink:#E3E9ED; --muted:#93A3AE; --line:#2C3A44;
+  --accent:#EC6B51; --accent2:#EEB65A; --ok:#5DBE92; --bad:#EE7E7E; --fun:#A795F2; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10161B; --paper:#18212A; --soft:#1E2932; --ink:#E3E9ED; --muted:#93A3AE; --line:#2C3A44;
+  --accent:#EC6B51; --accent2:#EEB65A; --ok:#5DBE92; --bad:#EE7E7E; --fun:#A795F2; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.post:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+h1,h2,h3{text-wrap:balance;margin:0}
+
+/* top bar */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;justify-content:space-between}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:var(--f-display);font-weight:900;font-size:22px;letter-spacing:.02em}
+.capsule{display:inline-block;width:30px;height:12px;border-radius:6px;background:linear-gradient(90deg,var(--accent) 50%,var(--accent2) 50%);transform:translateY(-2px)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:6px 12px;font-size:14px}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* start screen */
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:36px 28px;display:flex;flex-direction:column;gap:18px}
+.hero .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.hero h1{font-family:var(--f-display);font-weight:900;font-size:clamp(34px,7vw,64px);line-height:1.1}
+.hero p{max-width:62ch;margin:0}
+.lottery{font-family:var(--f-display);font-weight:900;font-size:clamp(28px,6vw,54px);min-height:1.3em;line-height:1.2}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.tagline{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+
+/* main grid */
+.grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:4px}
+.idcard{padding:16px;display:flex;flex-direction:column;gap:12px}
+.idtop{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.08em;border-bottom:1px dashed var(--line);padding-bottom:8px}
+.idname{font-family:var(--f-display);font-weight:900;font-size:26px;line-height:1.2}
+.kv{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 10px;font-size:13.5px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;min-width:0}
+.mrz{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);word-break:break-all;line-height:1.4;border-top:1px dashed var(--line);padding-top:8px}
+.stats{padding:16px;display:flex;flex-direction:column;gap:9px}
+.stats h3,.sec h3{font-size:12px;letter-spacing:.12em;color:var(--muted);font-weight:500;font-family:var(--f-mono);text-transform:uppercase}
+.st{display:grid;grid-template-columns:64px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:13.5px}
+.meter{height:8px;background:var(--soft);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ink);transition:width .4s}
+.meter i.low{background:var(--bad)}
+.money{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px dashed var(--line);padding-top:10px;font-size:13px}
+.money b{display:block;font-family:var(--f-mono);font-size:17px;font-variant-numeric:tabular-nums}
+.focus{padding:16px;display:flex;flex-direction:column;gap:10px}
+.focus .chips .btn{font-size:13px;padding:5px 10px}
+.focus small{color:var(--muted);font-size:12.5px}
+
+/* document card */
+.doc{padding:22px;display:flex;flex-direction:column;gap:14px;position:relative;min-height:260px}
+.dochead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);letter-spacing:.06em;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.doc h2{font-family:var(--f-display);font-weight:900;font-size:clamp(22px,3.4vw,30px);line-height:1.25}
+.doc p{margin:0;max-width:64ch}
+.kind{display:inline-block;font-size:11.5px;font-family:var(--f-mono);padding:1px 8px;border-radius:3px;border:1px solid currentColor;margin-right:6px}
+.kind.k-exam{color:var(--accent)} .kind.k-daily{color:var(--muted)} .kind.k-crisis{color:var(--bad)} .kind.k-fun{color:var(--fun)} .kind.k-career{color:var(--ok)}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--soft);border-radius:4px;padding:11px 14px;font-size:14.5px}
+.choice:hover{border-color:var(--ink);background:var(--paper)}
+.choice .odds{font-family:var(--f-mono);font-size:12px;color:var(--muted);white-space:nowrap}
+.result{border-left:4px solid var(--ink);padding:10px 14px;background:var(--soft);display:flex;flex-direction:column;gap:6px}
+.result.win{border-color:var(--ok)} .result.fail{border-color:var(--bad)} .result.fun{border-color:var(--fun)}
+.deltas{display:flex;flex-wrap:wrap;gap:6px;font-family:var(--f-mono);font-size:12px}
+.deltas span{padding:0 6px;border-radius:3px;background:var(--paper);border:1px solid var(--line)}
+.deltas .up{color:var(--ok)} .deltas .dn{color:var(--bad)}
+.stamp{position:absolute;right:18px;top:46px;transform:rotate(-8deg);border:3px double var(--accent);color:var(--accent);font-family:var(--f-display);font-weight:900;font-size:18px;padding:2px 10px;border-radius:4px;opacity:.85;pointer-events:none}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* postings */
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.post{border:1px solid var(--line);border-radius:4px;padding:12px;background:var(--soft);display:flex;flex-direction:column;gap:4px;text-align:left;font-size:13.5px}
+.post.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--paper)}
+.post b{font-size:15px}
+.post .row{display:flex;justify-content:space-between;gap:8px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.offer{border:1px solid var(--line);border-radius:4px;padding:12px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center}
+.offer.no{opacity:.6}
+.offer .r{font-family:var(--f-mono);font-size:12px}
+.offer .r.ok{color:var(--ok)} .offer .r.no{color:var(--bad)}
+
+/* log + map */
+.sec{padding:16px;display:flex;flex-direction:column;gap:10px}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto;font-size:13.5px}
+.log li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;border-bottom:1px dotted var(--line);padding-bottom:6px}
+.log li .a{font-family:var(--f-mono);color:var(--muted);font-size:12px;padding-top:2px}
+.log li.win .t::before{content:"▲ ";color:var(--ok)} .log li.fail .t::before{content:"▼ ";color:var(--bad)} .log li.fun .t::before{content:"◆ ";color:var(--fun)}
+.map{display:flex;flex-wrap:wrap;gap:3px}
+.map i{width:16px;height:16px;border-radius:2px;display:block;border:1px solid var(--line)}
+.map i.cut{margin-left:6px;outline:2px solid var(--accent2);outline-offset:1px}
+.map i.empty{background:transparent;border-style:dashed}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:12px;height:12px;border-radius:2px;display:inline-block;border:1px solid var(--line)}
+
+/* package insert (ending) */
+.insert{padding:26px;display:flex;flex-direction:column;gap:14px}
+.insert .rx{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.insert h2{font-family:var(--f-display);font-weight:900;font-size:clamp(26px,4.5vw,40px);line-height:1.2}
+.insert .rank{font-family:var(--f-display);font-size:20px;color:var(--accent);font-weight:700}
+.ins{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 16px;border-top:1px solid var(--line);padding-top:10px}
+@media (max-width:560px){.ins{grid-template-columns:minmax(0,1fr)}}
+.ins dt{font-weight:700}
+.ins dd{margin:0;min-width:0}
+.ins ul{margin:0;padding-left:1.2em}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.figs div{border:1px solid var(--line);border-radius:4px;padding:10px;background:var(--soft)}
+.figs b{display:block;font-family:var(--f-mono);font-size:20px;font-variant-numeric:tabular-nums}
+.figs span{font-size:12px;color:var(--muted)}
+.note{font-size:12px;color:var(--muted)}
+
+/* pixel art: little pharmacists, pills and props */
+:root{--stage-a:#DCEFE6;--stage-b:#C9DDE4;--wood:#B07A4A;--wood2:#8A5A2B}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--stage-a:#1D302C;--stage-b:#1B2830;--wood:#7A5534;--wood2:#5C3E24}}
+:root[data-theme="dark"]{--stage-a:#1D302C;--stage-b:#1B2830;--wood:#7A5534;--wood2:#5C3E24}
+body{background-image:var(--pills);background-size:180px 180px}
+.px{display:block;image-rendering:pixelated}
+.brandpx{align-self:center;display:inline-flex}
+.stage{position:relative;height:210px;margin:-36px -28px 6px;overflow:hidden;border-radius:4px 4px 0 0;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,var(--stage-a) 0 70%,var(--stage-b) 70% 100%)}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18px;background:repeating-linear-gradient(90deg,var(--wood) 0 24px,var(--wood2) 24px 26px);border-top:3px solid var(--wood2)}
+.shelf{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:12px;padding:0 14px 3px;border-bottom:6px solid var(--wood);white-space:nowrap}
+.floaty{position:absolute;animation:floaty 3.4s steps(4) infinite}
+.crew{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,2.2vw,22px);z-index:1}
+.pc{animation:bob 1.1s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes floaty{50%{transform:translateY(-9px) rotate(10deg)}}
+@media (max-width:440px){.pc:nth-child(n+6){display:none}.shelf>svg:nth-child(n+7){display:none}}
+.idhead{display:flex;gap:12px;align-items:center}
+.photo{flex:none;width:74px;height:98px;border:1px solid var(--line);border-radius:3px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;
+  background:repeating-linear-gradient(0deg,var(--soft) 0 6px,var(--paper) 6px 12px)}
+.idrole{font-size:13px;color:var(--muted)}
+.meter{height:12px;border:1.5px solid var(--ink);border-radius:999px;background:var(--soft)}
+.meter i{border-radius:999px;background:linear-gradient(90deg,var(--c,var(--ink)) 0 50%,var(--c2,var(--muted)) 50% 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.45)}
+.meter i.low{background:var(--bad)}
+.m-pro{--c:#C4432C;--c2:#EBA393}.m-net{--c:#7B68C8;--c2:#C9BEF2}.m-san{--c:#2A9D6F;--c2:#A3DEC4}.m-hp{--c:#D9648A;--c2:#F3BCCD}.m-boss{--c:#DE9C2F;--c2:#F5D59C}.m-pv{--c:#2F4B7C;--c2:#9DB4DA}
+.kind{display:inline-flex;align-items:center;gap:5px}
+.kind::before{content:"";width:11px;height:11px;flex:none;background:var(--ic-daily) center/contain no-repeat;image-rendering:pixelated}
+.kind.k-crisis::before{background-image:var(--ic-crisis)}.kind.k-fun::before{background-image:var(--ic-fun)}.kind.k-career::before{background-image:var(--ic-career)}.kind.k-exam::before{background-image:var(--ic-exam)}
+.result{position:relative;padding-right:68px;min-height:66px}
+.result::after{content:"";position:absolute;right:10px;top:10px;width:46px;height:46px;background:var(--face-ok) center/contain no-repeat;image-rendering:pixelated}
+.result.win::after{background-image:var(--face-happy)}.result.fail::after{background-image:var(--face-sad)}
+.endhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.endhead .px{flex:none}
+.post .row{flex-wrap:wrap;row-gap:2px}
+.perks{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.perk{font-size:11.5px;line-height:1.5;padding:0 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,transparent);white-space:nowrap}
+.perk.bad{border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.pd{font-family:var(--f-mono);font-size:11.5px;padding:0 5px;border-radius:3px}.pd.up{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}.pd.dn{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.map i{width:20px;height:11px;border-radius:6px}.legend i{width:16px;height:9px;border-radius:5px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.mood{font-size:13px;color:var(--muted);border-left:3px solid currentColor;padding:2px 0 2px 10px;margin:-4px 0 14px}
+.mood b{margin-left:8px;font-weight:600}.mood b.up{color:var(--ok)}.mood b.dn{color:var(--bad)}
+.flair{display:block;margin-top:8px;font-size:14px;font-weight:600}.flair.crit{color:var(--ok)}.flair.fumble{color:var(--bad)}.flair.twist{color:var(--fun)}
+/* 社畜一生回顧：故事式全螢幕卡片 */
+#wrap{position:fixed;inset:0;z-index:60;background:rgba(8,12,16,.88);display:grid;place-items:center;padding:12px;animation:wrfade .35s both}
+.wr-card{position:relative;width:min(440px,100%);height:min(800px,calc(100dvh - 24px));border-radius:22px;overflow:hidden;display:flex;flex-direction:column;padding:46px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.45);cursor:pointer;user-select:none;transition:background .5s}
+.wr-prog{position:absolute;top:14px;left:16px;right:52px;display:flex;gap:4px}
+.wr-prog i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--wf) 28%,transparent);overflow:hidden}
+.wr-prog i b{display:block;height:100%;width:0;background:var(--wf)}
+.wr-prog i.done b{width:100%}
+.wr-prog i.on b{animation:wrfill var(--dur) linear forwards}
+.wr-prog i.wait b{animation:none;width:0}
+.wr-x{position:absolute;top:4px;right:10px;width:36px;height:36px;border:0;background:none;color:var(--wf);font-size:26px;line-height:1;opacity:.8}
+.wr-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden}
+.wr-in>*{animation:wrup .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 140ms)}
+.wr-k{margin:0;font-family:var(--f-mono);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.wr-big{font-family:var(--f-display);font-weight:900;font-size:clamp(34px,9vw,46px);line-height:1.15}
+.wr-mid{font-family:var(--f-display);font-weight:900;font-size:clamp(24px,6.4vw,30px);line-height:1.3}
+.wr-sub{margin:0;font-size:16px;line-height:1.6}
+.wr-sub b{color:var(--wh)}
+.wr-num{margin:0;font-family:var(--f-display);font-weight:900;font-size:clamp(56px,16vw,84px);line-height:1;color:var(--wh);font-variant-numeric:tabular-nums}
+.wr-num small{font-size:.32em;color:var(--wf)}
+.wr-me{width:96px}
+.wr-opts{display:flex;flex-direction:column;gap:10px}
+.wr-opt{text-align:left;padding:14px 16px;border-radius:14px;border:2px solid var(--wf);background:transparent;color:var(--wf);font-size:16.5px;font-weight:700;line-height:1.45;transition:transform .15s,background .2s}
+.wr-opt:hover:not([disabled]){transform:translateY(-2px);background:color-mix(in srgb,var(--wf) 12%,transparent)}
+.wr-opt.ok{background:var(--wh);border-color:var(--wh);color:#17212A}
+.wr-opt.no{opacity:.55;text-decoration:line-through}
+.wr-opt.dim{opacity:.4}
+.wr-hint{margin:0;font-size:13px;opacity:.7}
+.wr-verdict{margin:0;font-family:var(--f-display);font-weight:900;font-size:22px;animation:wrpop .5s both}
+.wr-verdict.y{color:var(--wh)}
+.wr-bars{display:flex;flex-direction:column;gap:12px}
+.wr-bar span{display:flex;flex-direction:column;font-size:14px;line-height:1.35}
+.wr-bar em{font-style:normal;font-size:12.5px;opacity:.75}
+.wr-bar i{display:block;height:12px;margin-top:5px;border-radius:6px;background:var(--wf);width:var(--w);transform-origin:left;animation:wrgrow .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) * 140ms + 200ms)}
+.wr-chart{width:100%;height:auto;overflow:visible}
+.wr-chart polyline{fill:none;stroke:var(--wf);stroke-width:3;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:wrdraw 1.6s .5s ease-out forwards}
+.wr-chart circle{fill:var(--wh);animation:wrpop .5s 2s both}
+.wr-chart text{fill:var(--wf);font-size:12px;font-family:var(--f-mono);opacity:.8}
+.wr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.wr-list li{border-left:4px solid var(--wh);padding:6px 0 6px 12px;display:flex;flex-direction:column;animation:wrup .6s both;animation-delay:calc(var(--d) * 160ms)}
+.wr-list span{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--wh)}
+.wr-list b{font-size:16px;line-height:1.45}
+.wr-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px}
+.wr-grid i{aspect-ratio:1;border-radius:4px;animation:wrpop .35s both;animation-delay:calc(var(--i) * 45ms + 300ms)}
+.wr-donut{position:relative;width:150px;height:150px;align-self:center}
+.wr-donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.wr-donut circle{fill:none;stroke-width:13}
+.wr-donut .bgc{stroke:color-mix(in srgb,var(--wf) 14%,transparent)}
+.wr-donut .fgc{stroke:var(--wh);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:wrring 1.4s .4s ease-out forwards}
+.wr-donut b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:38px;font-weight:900}
+.wr-cats{display:flex;flex-direction:column;gap:8px}
+.wr-cats div{display:grid;grid-template-columns:110px 1fr 42px;align-items:center;gap:8px;font-size:13.5px;animation:wrup .5s both;animation-delay:calc(var(--d) * 140ms)}
+.wr-cats i{height:9px;border-radius:5px;background:color-mix(in srgb,var(--wf) 14%,transparent);position:relative;overflow:hidden}
+.wr-cats i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--wh);border-radius:5px;transform-origin:left;animation:wrgrow .9s .3s both}
+.wr-cats em{font-style:normal;font-family:var(--f-mono);text-align:right}
+.wr-ani{display:grid;place-items:center;animation:wrpop .7s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--d) * 140ms)}
+.wr-ani span{display:grid;place-items:center;width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.22);animation:wrbob 2.4s ease-in-out 1s infinite}
+@keyframes wrpop{from{opacity:0;transform:scale(.3) rotate(-20deg)}to{opacity:1;transform:none}}
+@keyframes wrbob{50%{transform:translateY(-6px) rotate(4deg)}}
+.wr-dims{display:flex;flex-direction:column;gap:10px}
+.wr-dims div{display:grid;grid-template-columns:64px 1fr 64px;align-items:center;gap:8px;font-size:13px;animation:wrup .5s both;animation-delay:calc(var(--d) * 140ms)}
+.wr-dims div span:last-child{text-align:right}
+.wr-dims i{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.3)}
+.wr-dims i b{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);left:50%;animation:wrslide 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d) * 140ms + 300ms)}
+.wr-figs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wr-figs div{display:flex;flex-direction:column}
+.wr-figs b{font-family:var(--f-display);font-size:40px;font-weight:900;color:var(--wh);line-height:1.1}
+.wr-figs span{font-size:13px;opacity:.8}
+.wr-acts{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.wr-btn{padding:13px 16px;border-radius:999px;border:2px solid var(--wh);background:var(--wh);color:#17212A;font-weight:700;font-size:16px}
+.wr-btn.ghost{background:transparent;color:var(--wf);border-color:color-mix(in srgb,var(--wf) 50%,transparent)}
+.wr-nav{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px;opacity:.65;padding-top:8px}
+@keyframes wrfade{from{opacity:0}}
+@keyframes wrup{from{opacity:0;transform:translateY(18px)}}
+@keyframes wrpop{from{opacity:0;transform:scale(.4)}}
+@keyframes wrgrow{from{transform:scaleX(0)}}
+@keyframes wrfill{to{width:100%}}
+@keyframes wrdraw{to{stroke-dashoffset:0}}
+@keyframes wrring{to{stroke-dashoffset:calc(100 - var(--p))}}
+@keyframes wrslide{to{left:var(--x)}}
+@media (prefers-reduced-motion:reduce){.wr-ani,.wr-ani span{animation:none}.wr-chart polyline{stroke-dashoffset:0}.wr-donut .fgc{stroke-dashoffset:calc(100 - var(--p))}.wr-dims i b{left:var(--x)}.wr-prog i.on b{width:100%}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+// ======================= 資料 =======================
+const SCHOOLS=[
+ {n:"國立臺灣大學 藥學系",t:5,w:1},{n:"國立陽明交通大學 藥學系",t:4,w:1},{n:"國立成功大學 藥學系",t:4,w:1},
+ {n:"國防醫學大學 藥學系",t:3,w:.6},{n:"臺北醫學大學 藥學系",t:4,w:1.4},{n:"高雄醫學大學 藥學系",t:4,w:1.4},
+ {n:"中國醫藥大學 藥學系",t:4,w:1.6},{n:"嘉南藥理大學 藥學系",t:2,w:1.8},{n:"大仁科技大學 藥學系",t:2,w:1.4}
+];
+const TRAITS=[
+ {n:"英文流利",d:"外商面試加分",eff:{pro:4},mnc:.08},
+ {n:"系學會會長",d:"人脈起手式",eff:{net:12}},
+ {n:"實驗室小白鼠",d:"大學泡在實驗室三年",eff:{pro:10,san:-5}},
+ {n:"酒量很好",d:"業務線的隱藏天賦",eff:{net:8,hp:-4}},
+ {n:"玻璃心",d:"被念一句會難過三天",eff:{san:-12,pro:3}},
+ {n:"早睡早起",d:"大學四年沒熬過夜",eff:{hp:12}},
+ {n:"Excel 魔人",d:"樞紐分析表閉著眼睛做",eff:{pro:6,net:2}}
+];
+const FAMILY=[
+ {n:"家裡開社區藥局",d:"爸媽一直問你什麼時候回去接",money:20},
+ {n:"一般上班族家庭",d:"爸媽只希望你穩定就好",money:10},
+ {n:"背著學貸",d:"畢業就欠銀行 40 萬",money:-40},
+ {n:"家族都是醫師",d:"過年被問「怎麼沒讀醫科」",money:30}
+];
+// m = 薪資倍率、b = 年終月數（參考 PTT pharmacist / Bioindustry、Dcard 藥學版與工作版網友分享）
+const TYPES={local:{n:"本土藥廠",m:1,b:1.5},mnc:{n:"外商原廠",m:1.45,b:2.5},bio:{n:"新藥生技",m:1.15,b:1.5},cro:{n:"CRO",m:1.05,b:1.5},cdmo:{n:"CDMO",m:1.1,b:2},chain:{n:"連鎖藥局",m:1,b:1}};
+const COMPANIES=[
+ {n:"旺來製藥",t:"local",d:"本土學名藥廠，老闆是第二代",r:["QA","QC","RD","RA","MFG","MR","PM"],p:["hol3","trip","boss_mood"]},
+ {n:"東岳化學製藥",t:"local",d:"工業區裡的老廠，產線比你年紀還大",r:["QA","QC","RD","MFG","RA","PM"],p:["canteen","shuttle","hotfab"]},
+ {n:"長青藥品",t:"local",d:"做慢性病學名藥起家，業務線很兇",r:["MR","RA","QA","PM","PV"],p:["salesbonus","hol3","quota"]},
+// 外商：用真實公司名稱，介紹只寫老師 W1 講義裡的公開資料；福利與職場事件是遊戲設定，不代表公司真實情況
+ {n:"嬌生（J&J）",k:"jnj",t:"mnc",d:"1886 年創立；2023 年分拆消費保健 Kenvue，聚焦創新製藥與醫療科技",r:["MR","RA","PV","MSL","PM","CRA"],p:["leave","insure","espp"]},
+ {n:"艾伯維（AbbVie）",k:"abbvie",t:"mnc",d:"2013 年自亞培獨立；Humira、Skyrizi、Rinvoq、Botox",r:["MR","RA","PV","MSL","PM","CRA"],p:["remote","insure","edu"]},
+ {n:"默沙東（MSD）",k:"msd",t:"mnc",d:"北美稱 Merck & Co.；Keytruda、Gardasil 疫苗",r:["MR","RA","PV","MSL","PM","CRA"],p:["leave","gym","espp"]},
+ {n:"羅氏（Roche）",k:"roche",t:"mnc",d:"1896 年創立於瑞士巴塞爾；藥品加體外診斷",r:["MR","RA","PV","MSL","PM","CRA","QA"],p:["insure","edu","flex"]},
+ {n:"輝瑞（Pfizer）",k:"pfizer",t:"mnc",d:"1849 年紐約創立；1962 年在淡水設立，台灣第一家外商藥廠",r:["MR","RA","PV","MSL","PM","CRA","QA"],p:["seniority","insure","espp"]},
+ {n:"阿斯特捷利康（AZ）",k:"az",t:"mnc",d:"1999 年 Astra 與 Zeneca 合併；總部英國劍橋",r:["MR","RA","PV","MSL","PM","CRA"],p:["remote","gym","edu"]},
+ {n:"諾華（Novartis）",k:"novartis",t:"mnc",d:"瑞士巴塞爾；Entresto、Cosentyx、Kisqali、Zolgensma",r:["MR","RA","PV","MSL","PM","CRA"],p:["leave","flex","espp"]},
+ {n:"必治妥施貴寶（BMS）",k:"bms",t:"mnc",d:"1989 年 Bristol-Myers 與 Squibb 合併；Opdivo、Eliquis",r:["MR","RA","PV","MSL","PM","CRA"],p:["insure","remote","espp"]},
+ {n:"賽諾菲（Sanofi）",k:"sanofi",t:"mnc",d:"1973 年創立於巴黎；全球最大疫苗廠之一",r:["MR","RA","PV","MSL","PM","CRA","QA"],p:["leave","canteen","edu"]},
+ {n:"諾和諾德（Novo Nordisk）",k:"novo",t:"mnc",d:"1923 年創立於丹麥；Ozempic、Wegovy、Saxenda",r:["MR","RA","PV","MSL","PM","CRA"],p:["leave","remote","insure"]},
+ {n:"禮來（Lilly）",k:"lilly",t:"mnc",d:"1876 年創立於印第安納；Mounjaro、Zepbound、Kisunla",r:["MR","RA","PV","MSL","PM","CRA"],p:["espp","gym","flex"]},
+ {n:"葛蘭素史克（GSK）",k:"gsk",t:"mnc",d:"2000 年合併成立；2022 年分拆消費保健 Haleon",r:["MR","RA","PV","MSL","PM","CRA"],p:["insure","edu","flex"]},
+ {n:"安進（Amgen）",k:"amgen",t:"mnc",d:"1980 年創立的生技公司；Repatha、Prolia、Enbrel",r:["MR","RA","PV","MSL","PM","CRA"],p:["espp","gym","remote"]},
+ {n:"吉利德（Gilead）",k:"gilead",t:"mnc",d:"抗病毒起家；HIV 的 Truvada、C 肝的 Sovaldi 與 Harvoni",r:["MR","RA","PV","MSL","PM","CRA"],p:["espp","insure","leave"]},
+ {n:"微光新藥",t:"bio",d:"新藥開發新創，燒錢中，股票選擇權很香",r:["RD","RA","CRA","QA","MSL","PM"],p:["option","flex","norot"]},
+ {n:"量子抗體生技",t:"bio",d:"做雙特異性抗體，常上財經新聞",r:["RD","QC","QA","CRA","RA","MSL"],p:["option","edu","snack"]},
+ {n:"百川臨床 CRO",t:"cro",d:"受託臨床試驗機構，客戶永遠在趕",r:["CRA","PV","RA"],p:["remote","travel","norot"]},
+ {n:"精準製劑 CDMO",t:"cdmo",d:"幫國際藥廠代工，美國 FDA 每年都來",r:["QA","QC","MFG","RD"],p:["profit","canteen","shuttle","shift"]},
+ {n:"好日子連鎖藥局",t:"chain",d:"全台 300 家門市，永遠缺藥師",r:["RPh"],p:["discount","weekend"]}
+];
+// 員工福利：每年生效。eff 是每年的狀態變化，money 是每年省下或多拿的錢（萬），bad 表示是缺點
+const PERKS={
+ hol3:{n:"三節獎金",d:"端午、中秋、春節各發一筆",money:2},
+ trip:{n:"員工旅遊",d:"每年一次，老闆會上台致詞很久",eff:{san:1,net:1}},
+ boss_mood:{n:"年終看老闆心情",d:"好的年份很多，壞的年份很少",bad:1},
+ canteen:{n:"員工餐廳",d:"午餐一餐 50 元，菜色固定",money:3},
+ shuttle:{n:"交通車",d:"每天準時，錯過就要自己叫車",money:1.5},
+ hotfab:{n:"老廠房冷氣常壞",d:"夏天在無塵衣裡流汗",eff:{hp:-1,san:-1},bad:1},
+ salesbonus:{n:"業績獎金上不封頂",d:"做得到就領得到",bad:0},
+ quota:{n:"業績壓力很大",d:"每週一早上的業績會議",eff:{san:-2},bad:1},
+ leave:{n:"特休 15 天起",d:"到職第一年就有，主管還會催你休",eff:{san:3}},
+ remote:{n:"每週兩天遠端",d:"省下通勤時間",eff:{san:2,hp:1}},
+ insure:{n:"團保含眷屬",d:"住院、手術、家人都保",eff:{hp:1},money:1},
+ profit:{n:"員工分紅",d:"公司賺錢會分給大家",money:"half"},
+ espp:{n:"員工認股計畫",d:"用 85 折買總公司股票",money:"espp"},
+ gym:{n:"健身補助",d:"每月補助健身房會費",eff:{hp:2}},
+ edu:{n:"進修補助",d:"研究所學費、證照考試全額補助",eff:{pro:2}},
+ norot:{n:"責任制，沒有加班費",d:"做完才能走",eff:{san:-1,hp:-1},bad:1},
+ seniority:{n:"年資加薪穩定",d:"每年固定調薪，熬就對了",raise:.015},
+ premeet:{n:"會前會文化",d:"開會前要先開會前會",eff:{san:-1},bad:1},
+ option:{n:"股票選擇權",d:"如果公司上市就發了",money:"option"},
+ flex:{n:"彈性上下班",d:"10 點前到就好",eff:{san:2}},
+ snack:{n:"免費零食咖啡",d:"茶水間永遠補滿",eff:{san:1}},
+ travel:{n:"常出差跑醫院",d:"全台試驗中心跑透透",eff:{hp:-1,net:2},bad:1},
+ shift:{n:"產線輪三班",d:"大夜班有津貼但很傷身",eff:{hp:-2},money:2,bad:1},
+ discount:{n:"員工購物折扣",d:"保健食品員工價",money:.5},
+ weekend:{n:"週末要輪班",d:"排班表常常臨時改",eff:{san:-1},bad:1}
+};
+const perksOf=ci=>(COMPANIES[ci].p||[]).map(k=>({k,...PERKS[k]}));
+function perkChips(ci){return `<span class="perks">${perksOf(ci).map(x=>`<span class="perk ${x.bad?"bad":""}" title="${esc(x.d)}">${x.bad?"−":"+"} ${esc(x.n)}</span>`).join("")}</span>`}
+// 每年套用目前公司的福利
+function applyPerks(m){
+ if(s.co===null)return;
+ perksOf(s.co).forEach(x=>{
+  if(x.eff)applyEff(x.eff);
+  if(typeof x.money==="number")s.money+=x.money;
+  if(x.money==="half")s.money+=m*(.3+R()*.7);
+  if(x.money==="espp")s.money+=m*.6;
+  if(x.raise)s.raise+=x.raise;
+  if(x.money==="option"&&s.coYears>=3&&!s.optPaid?.[s.co]&&R()<.06){
+   s.optPaid=s.optPaid||{};s.optPaid[s.co]=1;const g=m*rint(8,30);s.money+=g;
+   addLog(`${comp().n}掛牌上市！股票選擇權變現，入帳 ${fmtW(g)}。`,"win",`${comp().n}上市，選擇權變現 ${fmtW(g)}`)}
+ });
+}
+const ROLES={
+ // s = 本土藥廠新人月薪（萬），lic = 需要掛監製藥師執照（本土／CDMO 另加掛照費）
+ MR:{n:"醫藥業務代表",s:3.8,k:"net",dept:"業務"},
+ QA:{n:"品保藥師 QA",s:4.0,k:"pro",dept:"品保",lic:true},
+ QC:{n:"品管分析員 QC",s:3.4,k:"pro",dept:"品管"},
+ RD:{n:"製劑研發工程師",s:3.8,k:"pro",dept:"研發"},
+ RA:{n:"法規事務專員 RA",s:3.8,k:"pro",dept:"法規"},
+ CRA:{n:"臨床研究專員 CRA",s:4.2,k:"net",dept:"臨床研究"},
+ PV:{n:"藥物安全專員 PV",s:4.6,k:"pro",dept:"藥物安全"},
+ MFG:{n:"生產管理藥師",s:3.8,k:"hp",dept:"生產",lic:true},
+ MSL:{n:"醫學科學聯絡官 MSL",s:6.8,k:"pro",dept:"醫學事務",master:true},
+ PM:{n:"產品經理 PM",s:5.2,k:"net",dept:"行銷",senior:1},
+ RPh:{n:"連鎖藥局藥師",s:5.5,k:"hp",dept:"門市"}
+};
+const LEVELS=["專員","資深專員","主任","副理","經理","資深經理","處長","總監","副總經理"];
+const RPH_LEVELS=["藥師","資深藥師","店長","督導","區經理","區域總監","營運處長","營運長","副總經理"];
+const FOCUS={
+ grind:{n:"拚績效",d:"績效↑↑ 身心↓",perf:12,eff:{san:-7,hp:-5},ot:420},
+ learn:{n:"進修充電",d:"專業↑ 花錢，可能報考研究所",perf:4,eff:{pro:5,san:-2},money:-8,ot:200},
+ net:{n:"經營人脈",d:"人脈↑ 主管好感↑",perf:6,eff:{net:5,boss:3,san:-2},money:-3,ot:220},
+ rest:{n:"顧好身心",d:"身心↑ 績效普通",perf:2,eff:{hp:7,san:8},ot:60},
+ hop:{n:"偷偷找工作",d:"可能收到其他 offer",perf:3,eff:{net:2,san:-2,boss:-2},ot:150},
+ flat:{n:"躺平",d:"快樂↑ 主管不爽",perf:0,eff:{san:6,hp:2,boss:-5},ot:0}
+};
+const STATN={pro:"專業",net:"人脈",san:"心理",hp:"健康",boss:"主管好感",perf:"績效",money:"存款"};
+const SUR="陳林黃張李王吳劉蔡楊許鄭謝郭洪曾邱廖賴周徐蘇葉莊呂江何蕭羅高";
+const GIV=["怡君","雅婷","家豪","志明","宗翰","佩珊","冠宇","詩涵","承恩","宜蓁","柏翰","郁婷","彥廷","品妤","俊宏","欣怡","建宏","佳穎","子軒","語彤","睿哲","筱涵"];
+const BOSSES=["經理","協理","處長","課長","副理","總監"];
+
+// ======================= 面試題 =======================
+const QS={
+ _:[
+  {q:"說說你最大的缺點？",a:[["「我太追求完美了。」",-.06,"面試官微微翻了個白眼。"],["「我有時太專注細節，所以會用 checklist 控管進度。」",.1,"面試官點點頭，在紙上寫了什麼。"],["「我早上起不來。」",-.1,"誠實，但現場安靜了三秒。"]]},
+  {q:"為什麼不去醫院或社區藥局？",a:[["「我想看一顆藥從開發到上市的完整過程。」",.1,"這個答案很漂亮。"],["「因為藥局要站一整天。」",-.06,"面試官：「我們這裡要坐一整天喔。」"],["「因為貴公司薪水比較好。」",0,"面試官笑了：「至少很誠實。」"]]},
+  {q:"你的短、中、長期職涯規劃是什麼？",a:[["「三年內把這個職務做熟，五年內帶小團隊，十年後往管理走。」",.1,"面試官在紙上打了個勾。"],["「先做做看再說。」",-.08,"面試官：「……好的。」"],["「十年後我想自己開藥局。」",-.04,"面試官：「那你應該不會待很久吧？」"]]},
+  {q:"你還有投哪幾家藥廠？",a:[["老實說投了幾家，但這裡是第一志願",.06,"標準答案，面試官笑而不語。"],["「只投你們一家。」",-.03,"面試官：「真的嗎？」氣氛有點微妙。"],["把投過的十二家全部念出來",-.08,"面試官默默記下了競爭對手名單。"]]},
+  {q:"如果這次沒有錄取，你會怎麼想？",a:[["「我會請教哪裡不足，下次準備得更好。」",.08,"面試官點點頭。"],["「我會很難過。」",-.02,"很真誠。"],["「那是你們的損失。」",-.12,"自信過頭了。"]]}
+ ],
+ // 外商新鮮人計畫常見的筆試／英文關卡
+ mnc:[
+  {q:"英文筆試：請解釋 AE、SAE、ADR、SUSAR 的差別。",a:[["四個都正確寫出定義與例子",.14,"考官翻了翻：「寫得很完整。」"],["只寫得出 AE 和 SAE",-.04,"差一點。"],["寫成 SUSAR = Super User",-.15,"考官笑出聲。"]]},
+  {q:"10 分鐘英文短文：分享一次團隊合作遇到困難並解決的經驗。",a:[["用 STAR 架構寫完整一個實習經驗",.12,"結構清楚，時間剛好。"],["寫到第十行時間就到了",-.06,"還沒寫到結論。"],["全部寫中文",-.15,"題目說英文……"]]},
+  {q:"邏輯推理測驗：50 題英文選擇題，40 分鐘。",a:[["先做會的，難題最後回頭",.1,"寫完了，還有時間檢查。"],["一題一題慢慢算",-.06,"寫到第 31 題就收卷了。"],["忘記帶計算機，心算統計圖表",-.04,"勇氣可嘉。"]]},
+  {q:"簡報關卡：請用 5 分鐘說明你為什麼適合這個職位。",a:[["四頁投影片，每頁一個重點，講完留時間問答",.1,"面試官：「就這樣？很簡潔。」"],["準備了 25 頁",-.08,"講到第 9 頁就被請停。"],["隨身碟忘記帶",-.05,"跟 HR 借電腦登信箱救回來。"]]}
+ ],
+ QA:[{q:"SOP 寫的跟現場做的不一樣，你會怎麼處理？",a:[["以現場為準，SOP 只是參考",-.2,"面試官的表情凝固了。"],["開偏差、評估影響，走變更管制修訂 SOP",.15,"教科書等級的答案。"],["先問學長平常怎麼做",0,"還算老實。"]]}],
+ QC:[{q:"HPLC 跑出一根不明的峰，你會？",a:[["積分時把它略過",-.22,"Data integrity 警報響起。"],["確認系統適用性、空白與標準品，必要時啟動調查",.15,"主管眼睛亮了。"],["先重開機再跑一次",-.04,"……工程師的直覺，但不夠。"]]}],
+ RD:[{q:"溶離曲線跟原廠藥對不上，f2 只有 42，怎麼辦？",a:[["調整崩散劑與打錠壓力，用 DoE 找設計空間",.15,"研發處長開始問你什麼時候能報到。"],["多做幾批，挑最好看的那批",-.15,"這叫 cherry picking。"],["換溶離介質換到相似為止",-.05,"有點小聰明，但審查會被打槍。"]]}],
+ RA:[{q:"查驗登記收到補件通知，期限只剩一週？",a:[["列缺件清單、分工，先跟審查單位釐清問題",.15,"沉穩，像做過的人。"],["先放著等主管指示",-.1,"主管：「我就是要你處理啊。」"],["整週睡公司趕出來",.02,"精神可嘉。"]]}],
+ MR:[{q:"醫師說：「我只有 30 秒。」你會講什麼？",a:[["一句話講臨床差異，留下文獻",.15,"業務經理：「明天能來嗎？」"],["先遞上一杯咖啡",.04,"很懂人情世故。"],["把整份 detailing aid 背完",-.1,"30 秒到了，你才講到第二頁。"]]}],
+ CRA:[{q:"發現受試者同意書簽署日期晚於第一次給藥？",a:[["記錄為 protocol deviation，通報並追蹤矯正",.15,"GCP 觀念正確。"],["請研究護理師補簽一個早一點的日期",-.3,"這叫造假，面試結束。"],["當作沒看到",-.22,"……"]]}],
+ PV:[{q:"收到一件疑似嚴重藥物不良反應，通報時限？",a:[["死亡或危及生命 7 天、其他嚴重的 15 天內",.15,"答得又快又準。"],["月底一起整理",-.22,"主管默默把你的履歷放下。"],["先問醫師是不是真的",0,"有求證精神，但時限還是在跑。"]]}],
+ MFG:[{q:"半夜產線停機，你第一通電話打給？",a:[["維修和值班 QA，同時保留現場紀錄",.15,"廠長：「你會輪三班嗎？」"],["直接打給老闆",-.06,"老闆半夜被叫醒，不太開心。"],["不打，明天再說",-.22,"整批報廢的那種。"]]}],
+ MSL:[{q:"醫師主動問你仿單外用法的研究數據？",a:[["在醫師主動詢問時，客觀提供科學資料並記錄",.15,"醫學處長很滿意。"],["直接推薦他這樣用",-.25,"這是 off-label promotion。"],["說不能講，然後掛電話",-.05,"太保守了。"]]}],
+ PM:[{q:"新藥上市預算被砍一半，你會？",a:[["聚焦一個核心族群和兩個關鍵訊息",.15,"總經理笑了。"],["每個通路都灑一點",-.05,"結果每個都不夠。"],["去跟老闆吵",-.1,"勇氣可嘉。"]]}],
+ RPh:[{q:"客人沒有處方箋，指定要買抗生素？",a:[["說明需處方並建議就醫，順便衛教",.15,"督導：「明天上班。」"],["偷偷賣他一盒",-.3,"違反藥事法。"],["推薦他買保健食品",0,"業績導向。"]]}]
+};
+
+// ======================= 工業藥學題庫（出自課堂講義） =======================
+// o[0] 是正解，顯示時會打亂；src = 講義頁碼
+const QZ=[
+ {id:"gmp3",q:"GMP 的三大精神是什麼？",o:["防止人為過失、防止污染與品質降低、建立完善品質系統","降低製造成本、提高生產效率、縮短放行時間並減少庫存","書面紀錄完整、全面電腦化、設備自動化與人員證照化"],exp:"GMP 精神：防止人為過失的產生、防止產品污染及降低品質、獨立的品質管理作業程序。",src:"GMP 講義 p20"},
+ {id:"gmp8",q:"下列哪一項「不屬於」施行 GMP 的內容範圍？",o:["產品廣告與業務推廣","廠房設備與設施","訴怨與退回產品之處置","倉儲與運銷作業"],exp:"GMP 施行內容包含環境衛生、製程管理、廠房設備與設施、人事與組織、品質管制、記錄與報告、倉儲作業、訴怨與退回產品之處置。行銷不在其中。",src:"GMP 講義 p21"},
+ {id:"deg",q:"美國 1938 年通過《食品藥物化妝品法案》，起因是什麼事件？",o:["磺胺醑劑以二甘醇為溶劑，造成上百人死亡","Thalidomide 造成大量海豹肢畸形兒","肝炎疫苗受污染，造成大規模感染"],exp:"藥廠為了讓兒童方便服用，把 Sulfanilamide 加二甘醇做成醑劑，造成腎衰竭等副作用、107 人死亡。FDA 因此成為全球第一個上市前安全監督機構。",src:"GMP 講義 p2"},
+ {id:"thal",q:"1962 年美國修訂法案（因 Thalidomide 事件），要求藥廠做到哪三件事？",o:["證明安全有效、通報不良反應、實施 GMP","證明安全性、公開藥價、限制處方藥的大眾廣告","通報不良反應、公開完整處方、強制專利授權"],exp:"Thalidomide 被用來治療妊娠嘔吐，造成 20 多國上萬名畸形胎兒。修法後要求證明安全有效、向 FDA 提報不良反應、實施 GMP。",src:"GMP 講義 p2"},
+ {id:"twgmp",q:"台灣藥品 GMP 的演進，下列哪一個時間配對正確？",o:["民國 96 年公告 PIC/S GMP 實施時程","民國 71 年公告 PIC/S GMP 實施時程","民國 88 年才開始全面實施 GMP"],exp:"民國 71 年頒布實施 GMP、77 年完成實施、84 年無菌製劑實施滅菌確效、88 年實施 cGMP、96 年 12 月公告 PIC/S GMP 國際標準實施時程。",src:"GMP 講義 p7"},
+ {id:"qv",q:"Qualification（驗證）和 Validation（確效）差在哪？",o:["驗證針對設施設備本身；確效針對程序或製程能持續達到預期結果","驗證針對程序或製程；確效針對設施設備本身的性能","驗證是上市前一次性的工作；確效只在發生偏差後才需要做"],exp:"驗證針對設施、設備本身的性能確認；確效是有文件證明的行動，證實程序、製程、設備、原料或系統能持續穩定導致預期效果。",src:"GMP 講義 p28"},
+ {id:"iq",q:"新的打錠機剛進廠，要先確認它的安裝符合原設計規格與條件。這是哪一項驗證？",o:["安裝驗證 IQ","操作驗證 OQ","性能驗證 PQ","設計驗證 DQ"],exp:"IQ 確認設施或設備符合原設計規格與條件；完成 IQ 並經核可後，才進行 OQ。",src:"GMP 講義 p32、p39"},
+ {id:"oq",q:"確認設備在操作正常範圍內（必要時在極限範圍）能適當運轉，是哪一項驗證？",o:["操作驗證 OQ","安裝驗證 IQ","設計驗證 DQ","性能驗證 PQ"],exp:"OQ 確認設施或設備於操作極限範圍與正常範圍內能適當運轉，包含開關、感應器、壓力計等功能檢查與校正。",src:"GMP 講義 p32、p40"},
+ {id:"pq",q:"在空轉或負載下，確認設備能持續穩定表現應有性能的是？",o:["性能驗證 PQ","操作驗證 OQ","安裝驗證 IQ","回溯性確效"],exp:"PQ 在空轉或負載下進行，確認設施或設備能持續穩定地表現應有的性能。",src:"GMP 講義 p32、p42"},
+ {id:"conc",q:"併行性確效（concurrent validation）是依實際生產規模，連續做幾批？",o:["連續三批","連續五批","連續十批以上","一批即可"],exp:"併行性確效：依實際生產規模及條件，就連續三批產品所作的製程確效。",src:"GMP 講義 p47"},
+ {id:"retro",q:"回溯性確效通常需要連續幾批以上的歷史數據？",o:["十批以上","三批","五批","二十批以上"],exp:"回溯性確效利用以往的生產、測試與管制數據，對已上市產品作製程確效，通常以連續十批以上的數據進行。",src:"GMP 講義 p47"},
+ {id:"prosp",q:"一個新申請查驗登記的產品，上市前要做哪一種確效？",o:["先期性確效","回溯性確效","併行性確效","再確效"],exp:"先期性確效適用於新申請查驗登記的產品，以及更改配方、製造場所、設備、製程等可能重大影響品質的既有產品。",src:"GMP 講義 p46"},
+ {id:"reval",q:"下列哪個狀況需要做「再確效」？",o:["更換原料供應商或製造設備","更換產品外盒的印刷字型","同一批次內更換操作人員","年度教育訓練完成後"],exp:"原料、設施設備、製造場所或製造方法有異動時要再確效；數據不足以做趨勢分析時也要定期再確效。",src:"GMP 講義 p31、p47"},
+ {id:"utensil",q:"查核員指著天平問：「這個要確效嗎？」正確答案是？",o:["天平屬於儀器：不需確效，但要定期標定","天平屬於器皿：不需確效，也不需標定","天平屬於設備：需執行完整 IQ/OQ/PQ"],exp:"器皿（攪拌棒、藥杓）不需確效與標定；機器需要確效；儀器（進行物理測量並呈現數值）不需確效但需標定。",src:"GMP 講義 p44"},
+ {id:"amv",q:"下列哪一項「不是」分析方法確效的參數？",o:["產品的溶離曲線相似度","專一性 Specificity","定量極限 QL","耐變性 Robustness"],exp:"分析方法確效參數包含準確度、精密度、專一性、檢測極限、定量極限、線性、範圍、耐變性、苛酷試驗、溶液安定性。",src:"GMP 講義 p57"},
+ {id:"amvq",q:"做分析方法確效之前，要先完成什麼？",o:["分析儀器的校正與驗證","製程確效的連續三批生產","產品長期安定性試驗","原料供應商稽核"],exp:"進行分析方法確效前，應先完成分析設備的校正及驗證，包括 DQ、IQ、OQ、PQ。",src:"GMP 講義 p53"},
+ {id:"worst",q:"確效計畫中的「最差狀況（worst case）」指的是？",o:["最可能導致製程或產品失敗的上下極限條件","製程參數全部設定在目標值中點的正常操作條件","發生偏差之後，才回頭定義出來的異常製程條件"],exp:"最差狀況是最能導致製程或產品失敗的條件，包含製程與環境的最高與最低極限，以及 SOP 範圍內最能引起失敗的條件。",src:"GMP 講義 p59"},
+ {id:"iso",q:"ISO 9001 和 GMP 最主要的差別是？",o:["GMP 著重生產過程與產品品質；ISO 9001 著重整體管理體系","GMP 著重整體管理體系；ISO 9001 著重生產與產品品質","GMP 是自願性認證；ISO 9001 是藥廠的法定要求"],exp:"GMP 是針對食品、藥品、化妝品、醫療器材生產的製造規範；ISO 9001 是適用所有企業的品質管理體系標準。",src:"GMP 講義 p15–16"},
+ {id:"iso13485",q:"跳槽到醫療器材公司，新同事說要準備 ISO 13485 稽核。ISO 13485 是什麼？",o:["醫療器材品質管理系統","資訊安全管理系統","環境管理系統","職業安全衛生管理系統"],exp:"ISO 13485 是醫療器材品質系統；ISO 27001 是資訊安全；ISO 14001 是環境管理；ISO 22000 是食品安全。",src:"GMP 講義 p17"},
+ {id:"factories",q:"截至 2023 年，台灣國產藥品製造業者有多少家（西藥製劑廠加原料藥廠）？",o:["約 170 家","約 550 家","約 30 家","約 1,000 家"],exp:"145 家西藥製劑廠加 28 家原料藥廠共 173 家；另有 27 家 GMP 物流廠、8 家先導工廠、32 家醫用氣體廠。實施 GMP 前曾有 550 家。",src:"GMP 講義 p9–10"},
+ {id:"cold",q:"冷藏設備在「初次使用前」要做什麼驗證？",o:["空載及滿載驗證","只需滿載驗證","只需空載驗證","不需驗證，直接校正溫度計"],exp:"初次使用前或改造後重新使用前要做空載及滿載驗證；年度定期驗證做滿載驗證。也要評估開門和斷電對溫度分佈的影響。",src:"GMP 講義 p33"},
+ {id:"critical",q:"什麼樣的製程步驟稱為「關鍵單元操作步驟」？",o:["失控或受污染時品質無法符合，且無法重製回復的步驟","耗時最長、人力最多，對整體產能與成本影響最大的步驟","最容易發生設備故障、需要頻繁維修與停機的步驟"],exp:"當製程某一步驟失控或受污染，無法符合藥品品質屬性（連重製也不能回復）時，此步驟即為關鍵單元操作步驟。",src:"GMP 講義 p34"},
+ {id:"audit2",q:"國內藥廠 GMP 後續查核，原則上多久一次？",o:["約兩年一次","約五年一次","每年一次","僅新廠設立時查核"],exp:"推行 GMP 藥廠後續查核管理計畫，建立兩年一次後續查核的制度。",src:"GMP 講義 p4"},
+ {id:"import",q:"輸入藥品的國外製造工廠，台灣怎麼管理它的 GMP？",o:["書面審查與實地查核雙軌並行","只認原廠所在國核發的 GMP 證書","只做實地查核，不收書面資料"],exp:"現行輸入藥品製造工廠的 GMP 管理制度，採書面審查與實地查核雙軌方式執行。",src:"GMP 講義 p5"},
+ {id:"cgmp",q:"GMP 和 cGMP 在管理方式上的差別是？",o:["GMP 偏由下往上追溯；cGMP 以確效做由上往下的系統化管理","GMP 以確效做由上往下的管理；cGMP 偏由下往上追溯","GMP 只管製程；cGMP 只管成品檢驗，兩者分工不同"],exp:"GMP 要求建立書面 SOP 並記錄結果，是由下往上的追溯管理；cGMP 藉系統化設計的確效作業，由上往下證實操作與方法的適當性。",src:"GMP 講義 p24"},
+ {id:"tablet",q:"固體劑型製程確效中，打錠步驟（tablet compression）要監測哪些成品品質？",o:["含量均一度、重量、溶離、崩散","顏色、氣味、外觀、包裝完整性","水分、粒徑分布、鬆密度、休止角"],exp:"打錠步驟的參數有速度與壓力，產出要監測 content uniformity、weight、dissolution、disintegration。",src:"GMP 講義 p51"},
+ {id:"cdmo",q:"老闆說公司要轉型做 CDMO。CDMO 是什麼？",o:["委託開發暨製造服務機構","臨床試驗受託研究機構","委託銷售暨行銷機構","原料藥代理經銷商"],exp:"CDMO（Contract Development and Manufacturing Organization）承接藥物的前端製程開發與後端生產製造。",src:"W1 講義 p28"},
+ {id:"excl",q:"新成分新藥核准上市後，有幾年的資料專屬權？",o:["5 年","3 年","10 年","20 年"],exp:"新藥核准上市後有 5 年新成分新藥專屬權，以及 5 年新藥安全監視期；專利權消滅後學名藥才能上市。",src:"W1 講義 p29"},
+ {id:"generic",q:"學名藥為什麼可以取代原廠藥？",o:["專利到期後以同成分同劑型生產，經審核證明與原廠相等","專利到期後可改良配方，不需證明與原廠相等即可上市","因為價格較低，健保規定醫院必須優先使用學名藥"],exp:"學名藥在原廠專利過期後，以相同成分生產，用途、劑型、安全性、療效、給藥途徑、品質等都要與原廠藥相同，並經主管機關審核。",src:"W1 講義 p30–31"},
+ {id:"regen",q:"2026 年施行的「再生醫療雙法」中，《再生醫療製劑條例》管的是什麼？",o:["再生醫療製劑的查驗登記、製造與上市","醫療機構執行再生醫療技術的行為","再生醫療臨床試驗的人體試驗委員會"],exp:"《再生醫療法》管醫療行為與技術；《再生醫療製劑條例》管產品，製造輸入需查驗登記取得許可證。",src:"W1 講義 p43–44"},
+ {id:"regen4",q:"再生醫療製劑分成哪四類？",o:["基因治療、細胞治療、組織工程、複合製劑","基因治療、細胞治療、疫苗製劑、單株抗體","幹細胞製劑、外泌體、生長因子、組織工程"],exp:"法律把再生醫療製劑分成基因治療製劑、細胞治療製劑、組織工程製劑、複合製劑四類。",src:"W1 講義 p44"},
+ {id:"top1",q:"依 2025 年《製藥經理人》排名，全球處方藥銷售額第一名的藥廠是？",o:["強生","輝瑞","諾和諾德","默沙東"],exp:"強生 557 億美元居首，其次是艾伯維、默沙東、羅氏、輝瑞。",src:"W1 講義 p5"},
+ {id:"scale",q:"工業藥學提到：製造批量變大時，會發生什麼事？",o:["單位成本下降，量測準確度相對提高","單位成本下降，但量測準確度相對降低","單位成本上升，但量測準確度相對提高"],exp:"Economic：批量增加，生產成本按比例下降；Accuracy：材料量越大，量測準確度按比例提高。",src:"課程大綱 p5"},
+ {id:"pfizer",co:"pfizer",q:"台灣第一家獲准設立的外商製藥公司是？",o:["輝瑞","羅氏","嬌生","默沙東"],exp:"台灣輝瑞 1962 年在淡水設立分公司，是台灣第一家獲准設立的外商製藥公司。",src:"W1 講義 p13"},
+ // ---------- 各家藥廠（co：只在面試該公司、或在該公司上班時出現）----------
+ {id:"jnj_kenvue",co:"jnj",q:"嬌生 2023 年把露得清、嬌生嬰兒等消費保健品牌分拆成哪家公司？",o:["Kenvue","Haleon","Organon","Viatris"],exp:"嬌生分拆出 Kenvue；Haleon 來自 GSK，Organon 來自默沙東，Viatris 是輝瑞 Upjohn 和 Mylan 合併。",src:"W1 講義 p9"},
+ {id:"jnj_janssen",co:"jnj",q:"嬌生旗下知名的製藥子公司是？",o:["楊森（Janssen）","山德士（Sandoz）","大塚（Otsuka）","安斯泰來（Astellas）"],exp:"楊森大藥廠是嬌生的製藥事業；山德士原屬諾華，大塚、安斯泰來是日商。",src:"W1 講義 p9"},
+ {id:"jnj_itci",co:"jnj",q:"嬌生 2025 年併購 Intra-Cellular Therapies，拿到的 Caplyta 用在哪個領域？",o:["思覺失調症與雙極性憂鬱症","HER2 陽性轉移性乳癌","HER2 陽性乳癌","慢性 C 型肝炎"],exp:"Caplyta（lumateperone）是精神科用藥，這筆約 146 億美元的併購強化了嬌生的神經科學線。",src:"產業新聞（2025）"},
+ {id:"abbvie_abbott",co:"abbvie",q:"AbbVie 是 2013 年從哪家公司分割獨立出來的？",o:["亞培（Abbott）","百特（Baxter）","輝瑞（Pfizer）","嬌生（J&J）"],exp:"AbbVie 2013 年自亞培分割，亞培留下醫材、診斷與營養品。",src:"W1 講義 p10"},
+ {id:"abbvie_humira",co:"abbvie",q:"Humira 專利到期後，AbbVie 主要靠哪兩個免疫藥接棒？",o:["Skyrizi 與 Rinvoq","Opdivo 與 Eliquis","Taltz 與 Olumiant","Cosentyx 與 Entresto"],exp:"Skyrizi（IL-23 抗體）與 Rinvoq（JAK 抑制劑）是 AbbVie 的免疫新主力；其他選項分屬 BMS、禮來、諾華。",src:"W1 講義 p10"},
+ {id:"abbvie_allergan",co:"abbvie",q:"AbbVie 2020 年完成併購 Allergan，台灣分公司在哪一年正式整併？",o:["2023 年 8 月","2020 年 5 月","2021 年 1 月","2024 年 6 月"],exp:"收購 2020 年 5 月完成，台灣兩家分公司 2023 年 8 月才正式整併；Botox 也因此成為 AbbVie 產品。",src:"W1 講義 p10"},
+ {id:"msd_name",co:"msd",q:"默沙東在美國和加拿大用的公司名稱是？",o:["Merck & Co.","Merck KGaA","Sharp & Dohme","Schering-Plough"],exp:"與德國默克（Merck KGaA）同源、一戰後分家，所以北美以外的地區稱 MSD。",src:"W1 講義 p11"},
+ {id:"msd_keytruda",co:"msd",q:"默沙東的 Keytruda 作用在哪個標的？",o:["PD-1","CTLA-4","HER2","CDK4/6"],exp:"Keytruda（pembrolizumab）是 PD-1 抗體，屬免疫檢查點抑制劑。",src:"W1 講義 p11"},
+ {id:"msd_qlex",co:"msd",q:"Keytruda 2025 年在美國核准的新劑型是？",o:["皮下注射劑型","每日口服錠劑","長效植入劑","吸入式乾粉"],exp:"皮下注射版（Keytruda Qlex）幾分鐘就能打完，比靜脈輸注省下不少診間時間，也延長了產品生命週期。",src:"產業新聞（2025）"},
+ {id:"msd_verona",co:"msd",q:"默沙東 2025 年併購 Verona Pharma，取得的 Ohtuvayre 用於？",o:["慢性阻塞性肺病維持治療","思覺失調症急性期治療","肥胖症長期體重管理","第二型糖尿病控糖"],exp:"Ohtuvayre（ensifentrine）是吸入型 PDE3/4 抑制劑，用於 COPD。",src:"產業新聞（2025）"},
+ {id:"roche_hq",co:"roche",q:"羅氏 1896 年創立於哪個城市？",o:["瑞士巴塞爾","瑞士日內瓦","德國法蘭克福","法國里昂"],exp:"羅氏和諾華的總部都在巴塞爾。",src:"W1 講義 p12"},
+ {id:"roche_dx",co:"roche",q:"羅氏除了處方藥，另一個核心事業是？",o:["體外診斷","消費保健","動物用藥","學名藥"],exp:"台灣有台灣羅氏大藥廠與台灣羅氏醫療診斷設備兩家公司，血糖機也是診斷事業的一部分。",src:"W1 講義 p12"},
+ {id:"roche_89bio",co:"roche",q:"羅氏 2025 年宣布併購 89bio，是為了進軍哪個疾病？",o:["代謝性脂肪肝炎（MASH）","阿茲海默症（AD）","第一型糖尿病（T1D）","類風濕性關節炎（RA）"],exp:"89bio 的 pegozafermin 是 FGF21 類似物，開發中用於 MASH。",src:"產業新聞（2025）"},
+ {id:"pfizer_tamsui",co:"pfizer",q:"台灣輝瑞 1962 年設立時，據點在哪裡？",o:["淡水","中壢","新營","湖口"],exp:"當年位於淡水，現在總部在台北信義區；它也是台灣第一家獲准設立的外商藥廠。",src:"W1 講義 p13"},
+ {id:"pfizer_year",co:"pfizer",q:"輝瑞是哪一年、在哪裡創立的？",o:["1849 年，紐約","1876 年，印第安納","1886 年，紐澤西","1896 年，巴塞爾"],exp:"其他選項分別是禮來、嬌生、羅氏的創立年與地點。",src:"W1 講義 p13"},
+ {id:"pfizer_metsera",co:"pfizer",q:"輝瑞 2025 年在競購戰中拿下肥胖症新藥公司 Metsera，對手是哪家？",o:["諾和諾德","嬌生","默沙東","艾伯維"],exp:"輝瑞和諾和諾德搶 Metsera，2025 年 11 月由輝瑞以最高約 100 億美元勝出，切入減重藥市場。",src:"產業新聞（2025 年 11 月）"},
+ {id:"az_merge",co:"az",q:"AstraZeneca 是 1999 年哪兩家公司合併而成？",o:["瑞典 Astra 與英國 Zeneca","瑞士 Ciba 與 Sandoz","英國 Glaxo 與 Wellcome","美國 Bristol 與 Squibb"],exp:"阿斯特（瑞典）加捷利康（英國），總部設在英國劍橋生物醫學園區。",src:"W1 講義 p14"},
+ {id:"az_hq",co:"az",q:"AZ 的全球總部在哪裡？",o:["英國劍橋","英國倫敦","瑞典斯德哥爾摩","美國波士頓"],exp:"AZ 總部在劍橋生物醫學園區；GSK 總部才是在倫敦。",src:"W1 講義 p14"},
+ {id:"az_nyse",co:"az",q:"AZ 2025 年宣布股票要直接在哪裡掛牌，與倫敦、斯德哥爾摩並行？",o:["紐約證券交易所","香港交易所","東京證券交易所","法蘭克福交易所"],exp:"AZ 把美國存託憑證改成在 NYSE 直接上市，更貼近美國投資人和市場。",src:"產業新聞（2025）"},
+ {id:"nov_kisqali",co:"novartis",q:"諾華的 Kisqali 屬於哪一類乳癌用藥？",o:["CDK4/6 抑制劑","HER2 單株抗體","PARP 抑制劑","芳香環酶抑制劑"],exp:"Kisqali（ribociclib）是口服 CDK4/6 抑制劑；禮來的 Verzenio 也是同一類。",src:"W1 講義 p15"},
+ {id:"nov_zolg",co:"novartis",q:"諾華的 Zolgensma 用來治療什麼？",o:["脊髓性肌肉萎縮症","乾癬與僵直性脊椎炎","射出分率降低的心衰竭","轉移性前列腺癌"],exp:"Zolgensma 是 SMA 的基因治療；其他選項分別是諾華的 Cosentyx、Entresto、Pluvicto。",src:"W1 講義 p15"},
+ {id:"nov_avidity",co:"novartis",q:"諾華 2025 年宣布併購 Avidity Biosciences，主要看上什麼技術？",o:["抗體與 RNA 藥物的複合體","口服 GLP-1 小分子","自體 CAR-T 細胞治療","C 肝 NS5A 抑制劑"],exp:"Avidity 的 AOC 平台把抗體接上寡核苷酸（RNA 藥物），把藥送進以前很難打進去的肌肉細胞，開發杜氏肌肉失養症等神經肌肉疾病用藥；交易約 120 億美元。",src:"產業新聞（2025 年 10 月）"},
+ {id:"bms_merge",co:"bms",q:"必治妥施貴寶是哪一年由兩家藥廠合併而成？",o:["1989 年","1999 年","2000 年","1973 年"],exp:"1989 年 Bristol-Myers 與 Squibb 合併；1999 是 AZ、2000 是 GSK、1973 是賽諾菲創立。",src:"W1 講義 p16"},
+ {id:"bms_eliquis",co:"bms",q:"BMS 的 Eliquis（apixaban）是哪一類藥？",o:["Xa 因子抑制劑","P2Y12 抑制劑","維生素 K 拮抗劑","直接凝血酶抑制劑"],exp:"apixaban 是口服 Xa 因子抑制劑，屬 NOAC；dabigatran 才是直接凝血酶抑制劑。",src:"W1 講義 p16"},
+ {id:"bms_cobenfy",co:"bms",q:"BMS 2024 年在美國上市、機轉不走多巴胺 D2 阻斷的思覺失調新藥是？",o:["Cobenfy","Caplyta","Rexulti","Vraylar"],exp:"Cobenfy（xanomeline-trospium）作用在蕈毒鹼受體；Caplyta 屬嬌生、Rexulti 屬大塚、Vraylar 屬 AbbVie。",src:"產業新聞（2024 年 9 月）"},
+ {id:"sanofi_hq",co:"sanofi",q:"賽諾菲的總部在哪裡？",o:["法國巴黎","瑞士日內瓦","德國柏林","比利時布魯塞爾"],exp:"賽諾菲 1973 年在巴黎創立。",src:"W1 講義 p17"},
+ {id:"sanofi_vax",co:"sanofi",q:"賽諾菲最有名的事業之一是？",o:["疫苗","體外診斷","學名藥","醫學美容"],exp:"賽諾菲是全球最大的疫苗廠之一，例如流感疫苗 Vaxigrip、高劑量 Efluelda。",src:"W1 講義 p17"},
+ {id:"sanofi_bpmc",co:"sanofi",q:"賽諾菲 2025 年併購 Blueprint Medicines，取得的 Ayvakit 治療哪種病？",o:["全身性肥大細胞增生症","復發型多發性硬化症","第一型糖尿病","慢性阻塞性肺病"],exp:"Ayvakit（avapritinib）是 KIT 抑制劑，用於全身性肥大細胞增生症，屬罕見疾病與免疫領域。",src:"產業新聞（2025）"},
+ {id:"novo_sema",co:"novo",q:"諾和諾德的 Ozempic 和 Wegovy，主成分都是？",o:["semaglutide","tirzepatide","liraglutide","dulaglutide"],exp:"兩者同成分，劑量與適應症不同；liraglutide 是 Victoza、Saxenda，tirzepatide 屬禮來。",src:"W1 講義 p18"},
+ {id:"novo_hq",co:"novo",q:"諾和諾德的總部在哪個國家？",o:["丹麥","瑞典","荷蘭","挪威"],exp:"1923 年創立，總部在丹麥哥本哈根。",src:"W1 講義 p18"},
+ {id:"novo_pill",co:"novo",q:"2025 年底美國 FDA 核准的第一個「減重用」口服 GLP-1 是？",o:["口服 Wegovy","口服 Mounjaro","口服 Saxenda","口服 Trulicity"],exp:"口服 semaglutide 早有糖尿病用的 Rybelsus；減重用的口服 Wegovy（25 mg）2025 年 12 月 22 日才核准，是第一個減重用的 GLP-1 口服藥。",src:"產業新聞（2025 年 12 月）"},
+ {id:"lilly_tirz",co:"lilly",q:"禮來的 tirzepatide 用於糖尿病與減重的商品名分別是？",o:["Mounjaro 與 Zepbound","Ozempic 與 Wegovy","Victoza 與 Saxenda","Trulicity 與 Taltz"],exp:"Ozempic/Wegovy、Victoza/Saxenda 都是諾和諾德的產品。",src:"W1 講義 p19"},
+ {id:"lilly_mech",co:"lilly",q:"tirzepatide 和 semaglutide 最大的機轉差別是？",o:["同時活化 GIP 與 GLP-1 受體","只活化 GLP-1 一種受體","抑制腎臟的 SGLT2 轉運體","抑制 DPP-4，延長腸泌素作用"],exp:"Mounjaro 是雙靶點（GIP/GLP-1）促效劑，semaglutide 只作用在 GLP-1。",src:"W1 講義 p19"},
+ {id:"lilly_kisunla",co:"lilly",q:"禮來的 Kisunla（donanemab）用來治療？",o:["早期阿茲海默症","中重度乾癬","類風濕性關節炎","HR 陽性乳癌"],exp:"Kisunla 是清除類澱粉蛋白的抗體；Taltz 治乾癬、Olumiant 治類風濕、Verzenio 治乳癌。",src:"W1 講義 p19"},
+ {id:"lilly_1t",co:"lilly",q:"2025 年 11 月，哪家藥廠成為第一家市值突破 1 兆美元的藥廠？",o:["禮來","諾和諾德","嬌生","輝瑞"],exp:"2025 年 11 月 21 日禮來市值一度突破 1 兆美元，是第一家進入兆元俱樂部的藥廠，主要靠 Mounjaro 和 Zepbound。",src:"產業新聞（2025 年 11 月）"},
+ {id:"gsk_haleon",co:"gsk",q:"舒酸定、普拿疼現在屬於哪家公司？",o:["Haleon（赫力昂）","GSK（葛蘭素史克）","Kenvue","Opella"],exp:"GSK 2022 年把消費保健分拆成 Haleon，所以這些品牌已經不屬於 GSK。",src:"W1 講義 p20"},
+ {id:"gsk_merge",co:"gsk",q:"GSK 是 2000 年哪兩家公司合併而成？",o:["Glaxo Wellcome 與 SmithKline Beecham","Glaxo 與 Burroughs Wellcome","SmithKline Beckman 與 Beecham","Ciba-Geigy 與 Sandoz"],exp:"葛蘭素威康加史克美占；這兩家本身也是更早合併來的（Glaxo 加 Burroughs Wellcome、SmithKline Beckman 加 Beecham），Ciba-Geigy 和 Sandoz 則合併成諾華。",src:"W1 講義 p20"},
+ {id:"amgen_name",co:"amgen",q:"Amgen 原本的公司全名是？",o:["Applied Molecular Genetics","American Gene Technologies","Advanced Medical Genomics","Antibody Molecular Engineering"],exp:"1980 年在加州成立，名字取自 Applied Molecular Genetics。",src:"W1 講義 p21"},
+ {id:"amgen_repatha",co:"amgen",q:"Amgen 的 Repatha 是哪一類降血脂藥？",o:["PCSK9 單株抗體","HMG-CoA 還原酶抑制劑","膽固醇吸收抑制劑","CETP 抑制劑"],exp:"evolocumab 抑制 PCSK9，讓肝臟保留更多 LDL 受體。",src:"W1 講義 p21"},
+ {id:"amgen_maritide",co:"amgen",q:"Amgen 研發中的減重藥 MariTide，和 tirzepatide 最大的不同是？",o:["拮抗 GIP 受體，約每月打一次","促效 GIP 受體，每週打一次","抑制 SGLT2，每天口服","抑制 DPP-4，每天口服"],exp:"MariTide 是 GLP-1 促效加 GIP 受體拮抗的抗體-胜肽複合物，打的頻率比每週一次更低。",src:"W1 講義 p21"},
+ {id:"gilead_tamiflu",co:"gilead",q:"吉利德發現的克流感（Tamiflu），授權給哪家公司開發銷售？",o:["羅氏","輝瑞","GSK","默沙東"],exp:"Tamiflu 由吉利德發現，授權給羅氏。",src:"W1 講義 p22"},
+ {id:"gilead_hcv",co:"gilead",q:"吉利德 2011 年以 110 億美元併購 Pharmasset，得到哪個領域的藥？",o:["C 型肝炎","愛滋病","新冠肺炎","CAR-T 細胞治療"],exp:"拿到 Sovaldi 與 Harvoni，C 肝治癒率超過 90%。",src:"W1 講義 p22"},
+ {id:"gilead_len",co:"gilead",q:"吉利德 2025 年獲 FDA 核准、一年只打兩次的 HIV 暴露前預防藥是？",o:["lenacapavir（Yeztugo）","cabotegravir（Apretude）","emtricitabine/tenofovir（Truvada）","dolutegravir（Tivicay）"],exp:"lenacapavir 是 capsid 抑制劑，2025 年 6 月核准，半年打一次；Apretude 是 ViiV 的兩個月一次針劑。",src:"產業新聞（2025 年 6 月）"},
+ // ---------- 全球藥廠排名（一般題）----------
+ {id:"rank_rx",q:"依 2025 年《製藥經理人》排名，處方藥銷售額全球第一的是？",o:["嬌生","輝瑞","羅氏","默沙東"],exp:"嬌生約 557 億美元居首，AbbVie、默沙東、羅氏緊追在後。",src:"W1 講義 p5"},
+ {id:"rank_rd",q:"同一份 2025 年排名裡，研發投入最多的是哪家？",o:["默沙東","嬌生","羅氏","阿斯特捷利康"],exp:"默沙東研發約 179 億美元，比嬌生的 170 億還多。",src:"W1 講義 p5"},
+ {id:"rank_jp",q:"2025 年處方藥銷售前 15 大藥廠裡，唯一的日本藥廠是？",o:["武田（Takeda）","第一三共（Daiichi Sankyo）","安斯泰來（Astellas）","大塚（Otsuka）"],exp:"武田排第 14；第一三共、安斯泰來、大塚都在 16 到 30 名。",src:"W1 講義 p5–6"},
+ {id:"spinoff",q:"Kenvue、Haleon、Organon 這三家公司的共同點是？",o:["都是從大藥廠分拆出來的","都是日本的學名藥廠","都是國際大型 CDMO","都是生物相似藥新創"],exp:"分別來自嬌生、GSK、默沙東，大藥廠把消費保健或成熟產品切出去，專心做創新藥。",src:"W1 講義 p9–20"},
+ // ---------- 固體劑型處方設計 ----------
+ {id:"glidant",q:"壓錠時錠重差異很大，想改善顆粒流動性，應該加哪一類賦形劑？",o:["滑動劑（glidant）","崩散劑（disintegrant）","黏合劑（binder）","充填劑（filler）"],exp:"滑動劑增加顆粒流動性，以降低壓錠時的重量差異；潤滑劑則是增加錠片與衝模壁之間的潤滑。",src:"固體劑型講義 p31"},
+ {id:"lube",q:"錠片一直黏在衝模壁上、退錠困難，應該調整哪一類賦形劑？",o:["潤滑劑（lubricant）","充填劑（filler）","崩散劑（disintegrant）","滑動劑（glidant）"],exp:"潤滑劑在錠片與衝模壁間形成隔離層，最常用的是硬脂酸與其鎂鹽或鈣鹽，常用濃度 1–4%。",src:"固體劑型講義 p31、p52"},
+ {id:"overlube",q:"新一批錠片硬度下降、崩散變慢，查紀錄發現硬脂酸鎂混合時間比 SOP 多了 20 分鐘。最可能的原因是？",o:["潤滑劑過度混合包覆顆粒，降低錠片強度與崩散","混合時間過長使主成分降解，產生不溶性雜質","混合過久讓顆粒吸濕結塊，造成錠重差異變大"],exp:"不溶性潤滑劑會明顯降低錠片機械強度，與崩散劑一起在最終步驟混合也會降低孔洞性與崩散效能，所以用量與混合時間應維持在最低。",src:"固體劑型講義 p52"},
+ {id:"recipe",q:"主管請你設計一個一般速放錠的起始處方，下列哪個比例最符合講義建議？",o:["主成分 50–70%、MCC 充填、崩散劑 5–10%、助滑劑 2–4%","主成分 10–20%、乳糖充填、崩散劑 1–2%、潤滑劑 10%","主成分 50–70%、澱粉充填、崩散劑 20–30%、助滑劑 10%"],exp:"常用錠劑處方：主成分約佔 50–70%，充填劑以 MCC 為首選，崩散劑 5–10%，助滑劑 2–4%；有特殊需求再選 PVP K30 或 HPMC 6 cps（2%）當黏合劑。",src:"固體劑型講義 p45"},
+ {id:"mccwater",q:"研發同事想用 MCC 當阿斯匹靈錠的主要賦形劑。你會提醒他什麼？",o:["MCC 不適合對水分敏感的藥物，例如阿斯匹靈","MCC 壓縮性太差，不適合用在直接壓片處方","MCC 會與酸性藥物反應，讓阿斯匹靈變成黃色"],exp:"MCC 的配伍禁忌是不能與對水分敏感之藥物使用，例如阿斯匹靈、青黴素、維生素類。",src:"固體劑型講義 p25"},
+ {id:"mcclhpc",q:"MCC 溶脹性差，講義建議常搭配 L-HPC 一起當崩解劑。MCC 和 L-HPC 的比例大約是？",o:["9 : 1","1 : 1","1 : 9","3 : 1"],exp:"MCC 溶脹度只有 3.4 mL/g，常與溶脹性強的 L-HPC 以約 9:1 併用，提高錠劑孔隙率與毛細作用，讓錠片在少量水中快速崩解。",src:"固體劑型講義 p25"},
+ {id:"mccmake",q:"實習生問你：MCC（Avicel）是怎麼做出來的？",o:["纖維素以稀鹽酸高溫酸水解","澱粉加熱糊化後噴霧乾燥","纖維素以氫氧化鈉鹼化後醚化"],exp:"MCC 由精製木漿纖維素以 2 M HCl、105°C 酸水解 15 分鐘製得，化學上是惰性物質，不被消化吸收。",src:"固體劑型講義 p23"},
+ {id:"avicel",q:"依直壓填充劑比較表，Avicel（MCC）的壓錠性很好，但哪一項表現最差？",o:["流動性","安定性","壓錠性","稀釋容量"],exp:"表中 Avicel 壓錠性 5 分、安定性 5 分，但流動性只有 1 分，所以直壓時常需要搭配滑動劑。",src:"固體劑型講義 p17"},
+ {id:"effer",q:"發泡錠用檸檬酸加碳酸氫鈉，靠什麼機轉讓錠片崩散？",o:["產生二氧化碳氣體，撐破錠片結構","增強毛細作用，加速水分滲入錠片","吸水膨脹體積增加，把錠片撐開"],exp:"崩散劑機轉包括增強毛細作用、觸水膨脹、釋出氣體（檸檬酸或酒石酸加碳酸鹽，與發泡錠原理相同）、酵素作用破壞黏合劑。",src:"固體劑型講義 p20–22"},
+ {id:"super",q:"下列哪一個「不是」超級崩散劑？",o:["硬脂酸鎂","Crospovidone","Croscarmellose sodium","Sodium starch glycolate"],exp:"超級崩散劑包含 crosslinked PVP（crospovidone）、crosslinked CMC（Ac-Di-Sol）、sodium starch glycolate（Primojel）。硬脂酸鎂是潤滑劑。",src:"固體劑型講義 p22"},
+ {id:"ssg",q:"Sodium starch glycolate（CMS-Na）吸水後體積可以膨脹多少？一般用量是？",o:["200–300 倍；4–8%","20–30 倍；10–20%","2–3 倍；1–2%"],exp:"CMS-Na 吸水膨脹為原體積的 200–300 倍，粒子本身不破碎，特別適合難溶性藥物；一般用量 4–8%。",src:"固體劑型講義 p27"},
+ {id:"ssgvc",q:"處方裡有維生素 C（抗壞血酸），哪個崩散劑要避開？",o:["Sodium starch glycolate","微晶纖維素（Avicel PH-101）","Crospovidone（Kollidon CL）","預糊化澱粉（Starch 1500）"],exp:"羧甲基澱粉鈉（CMS-Na）與抗壞血酸有配伍禁忌。",src:"固體劑型講義 p27"},
+ {id:"lhpc",q:"含鹼性物質的處方用了 L-HPC，長期儲存後可能發生什麼事？",o:["崩散時間延長","錠片硬度明顯下降","主成分含量升高","溶離速率變快"],exp:"L-HPC 的配伍禁忌是會與鹼性物質反應，處方若含鹼性物質，長時間儲存後崩散時間可能延長。一般用量 5–25%。",src:"固體劑型講義 p29"},
+ {id:"crospov",q:"Crospovidone 當崩散劑，一般處方用量是？",o:["2–5%","10–20%","0.1–0.5%","20–30%"],exp:"Crospovidone 不溶但能迅速溶脹 150–200%，毛細作用與水合能力高，一般用量 2–5%。",src:"固體劑型講義 p30"},
+ {id:"ccs",q:"Croscarmellose sodium（Ac-Di-Sol）在直接壓片的用量大約是？",o:["5–10%","15–25%","0.5% 以下","30% 以上"],exp:"Ac-Di-Sol 是 CMC-Na 的交聯聚合物，吸水膨脹而不溶解，直壓用量約 5–10%；遇強氧化劑、強酸強鹼會氧化水解。",src:"固體劑型講義 p28"},
+ {id:"pregel",q:"預糊化澱粉當崩散劑，一般處方含量是？",o:["5–10%","1–2%","20–30%","40–50%"],exp:"預糊化澱粉只改變物理性質，具流動性、直接可壓性與自潤滑性，作為崩散劑一般含量 5–10%。",src:"固體劑型講義 p26"},
+ {id:"gelatin",q:"客戶想做一款口含錠（lozenge），需要硬度高、溶得慢、口感平滑。哪一種黏合劑最適合？",o:["明膠","澱粉糊","PVP 酒精溶液","甲基纖維素"],exp:"明膠當黏合劑會讓錠片硬度過高、崩散過慢，這個性質配合平滑感，正好適用於口含錠。",src:"固體劑型講義 p36"},
+ {id:"pvp",q:"要對一個「水溶性」藥物做濕式造粒，PVP 應該怎麼用？",o:["用 PVP 的酒精溶液","用 PVP 的水溶液","用 PVP 乾粉直接混合","改用澱粉糊取代 PVP"],exp:"PVP 水溶液或酒精水溶液用於水不溶性藥物造粒；酒精溶液用於水溶性藥物造粒。一般用量 0.5–5%。",src:"固體劑型講義 p35"},
+ {id:"mc",q:"甲基纖維素 5% 的黏合效果，大約相當於多少澱粉？",o:["約 10% 澱粉","約 2% 澱粉","約 5% 澱粉","約 25% 澱粉"],exp:"甲基纖維素 5% 相當於 10% 澱粉的硬度，硬度適中且不老化，較適合作為水溶性賦形劑（乳糖、甘露醇）的黏合劑。",src:"固體劑型講義 p37"},
+ {id:"hpmcprep",q:"HPMC 水溶液要怎麼配才不會結塊？",o:["先用少量熱水分散，再加冷水補足溶解","先用冷水濕潤，再加熱到沸騰使其溶解","直接加入大量熱水，持續加熱至完全溶解"],exp:"HPMC 先與所需水量的 20–30% 在 80–90°C 下濕潤並劇烈攪拌，再加入冷水使達所需體積。",src:"固體劑型講義 p39"},
+ {id:"disintpos",q:"崩散劑加在「造粒後的顆粒間（顆粒外）」，主要目的是？",o:["確保錠片快速崩散成顆粒","讓顆粒內部更快溶解","提高錠片硬度與抗磨性","改善顆粒流動性"],exp:"加在顆粒內會讓錠片硬度較高並確保分散後的細顆粒分佈；加在顆粒外確保快速崩散。也可以內外同時添加，一般 20–50% 放在顆粒外。",src:"固體劑型講義 p51"},
+ {id:"scaleup",q:"濕式造粒放大到量產規模時，溶離結果跟小量試製不一樣。講義說造粒液與黏合劑用量變異的最主要因素是？",o:["藥物本身性質（晶型與表面濕潤性）","造粒設備的廠牌、型號與攪拌槳設計","操作人員的經驗與加液手法","廠房的溫濕度與空調換氣次數"],exp:"造粒製程放大時常出現很大變異，藥物本身常是最主要因素；同一藥物的不同晶型表面濕潤性也不同，會影響溶離與生體可用率。",src:"固體劑型講義 p50"},
+ {id:"rld",q:"開發學名藥時，下列哪一項「可以」跟原廠藥（RLD）不同？",o:["非活性成分（賦形劑）","活性成分","劑型與給藥途徑","含量（strength）"],exp:"學名藥必須與 RLD 有相同活性成分、含量、劑型、給藥途徑與適應症，並具生體相等性；非活性成分可以不同。",src:"固體劑型講義 p7"},
+ {id:"anda",q:"學名藥（ANDA）審查流程不包含下列哪一項？",o:["第三期臨床療效試驗","化學與微生物審查","生體相等性審查","查廠與 GMP 檢查"],exp:"ANDA 審查包含化學與微生物、標示、生體相等性審查，以及上市前查廠；學名藥不需要重做療效臨床試驗。",src:"固體劑型講義 p57"},
+ {id:"betalactam",q:"為什麼 β-lactam 抗生素的生產要特別防止交叉污染？",o:["屬於高致敏性物質，微量就可能引發過敏","屬於細胞毒性物質，微量就可能傷害骨髓","屬於高活性荷爾蒙，微量就可能干擾內分泌"],exp:"製造可行性要考慮職業安全、清潔性與交叉污染，高致敏性物質（如 β-lactam 抗生素）與活菌生物製劑都要特別防範。",src:"固體劑型講義 p5"},
+ {id:"pet",q:"安定性評估時要注意塑膠的氣體穿透性。講義舉例 PET 小瓶在室溫下兩年會失去多少水分？",o:["約 6%","約 0.5%","約 20%","約 50%"],exp:"PET vials 在室溫兩年會失去 6% 水分，所以要了解藥品的分解機轉、吸附現象與包材的氣體穿透性。",src:"固體劑型講義 p6"},
+ {id:"drugvsfood",q:"跟食品、健康食品相比，開發藥品的特性是？",o:["研發久、成本高、門檻高，但利潤與療效也高","研發快、成本低、門檻低，但利潤與療效較低","研發久、成本高、門檻高，但利潤比食品低"],exp:"講義比較表：藥品研發時間長、產品壽命長、利潤高、治療效果高、開發金額高、技術門檻高、上市時間長。",src:"固體劑型講義 p3"},
+ // ---------- 依職位出題：法規（RA） ----------
+ {id:"lic5",r:["RA"],q:"台灣的藥品許可證有效期間是幾年？到期還要賣怎麼辦？",o:["五年，期滿前申請展延","十年，期滿前申請展延","五年，期滿後自動延長","永久有效，只需每年備查"],exp:"藥事法規定藥品許可證有效期間為五年，期滿仍須繼續製造或輸入者，應事先申請核准展延。",src:"藥事法 第 47 條"},
+ {id:"be80",r:["RA","RD"],q:"學名藥的生體相等性（BE）試驗，AUC 和 Cmax 幾何平均比值的 90% 信賴區間要落在哪個範圍？",o:["80%–125%","90%–110%","70%–143%","85%–115%"],exp:"一般口服製劑的 BE 判定標準：主要藥動參數 AUC 與 Cmax 比值的 90% 信賴區間需落在 80.00%–125.00%。",src:"TFDA 藥品生體可用率及生體相等性試驗準則"},
+ {id:"ctd",r:["RA"],q:"ICH CTD 格式的查驗登記文件分成幾個 Module？哪一個是各國不同的行政資料？",o:["5 個；Module 1 是區域行政資料","5 個；Module 5 是區域行政資料","3 個；Module 3 是區域行政資料","4 個；Module 1 是區域行政資料"],exp:"CTD 分五個模組：M1 各國行政資料、M2 摘要、M3 品質、M4 非臨床、M5 臨床。M2–M5 國際共通，M1 依各國規定。",src:"ICH M4（CTD）"},
+ {id:"patlink",r:["RA","PM"],q:"台灣專利連結制度下，學名藥廠聲明新藥專利無效或未侵權後，新藥藥商在期限內提起侵權訴訟，TFDA 會暫停核發學名藥許可證多久？",o:["12 個月","6 個月","24 個月","3 個月"],exp:"專利連結制度於 2019 年上路。新藥藥商接獲通知 45 日內提起侵權訴訟者，中央衛生主管機關自接獲通知起 12 個月內暫停核發學名藥許可證。",src:"藥事法 第 48-13 條"},
+ {id:"dataex",r:["RA","PM"],q:"新成分新藥在台灣取得許可證後，有幾年的資料專屬保護期？",o:["5 年","3 年","8 年","10 年"],exp:"新成分新藥許可證核發之日起 5 年內，其他藥商非經許可證所有人同意，不得引據其申請資料申請查驗登記；3 年後可提出申請，但 5 年期滿才能核發。20 年是專利期，不是資料專屬期。",src:"藥事法 第 40-2 條"},
+ {id:"accel",r:["RA","MSL"],q:"美國 FDA 的加速核准（Accelerated Approval）是根據什麼核准，核准後還要做什麼？",o:["依可合理預測臨床效益的替代指標核准，上市後須完成驗證性試驗","依第二期臨床的完整療效數據核准，上市後不必再做確認試驗","依國外已核准的證明核准，上市後只需提交定期安全性報告"],exp:"加速核准可依替代指標（surrogate endpoint）提早核准治療嚴重疾病的藥品，但必須完成上市後驗證性試驗確認臨床效益，否則可能撤銷適應症。",src:"FDA Accelerated Approval Program"},
+ {id:"cde",r:["RA","PM"],q:"台灣新藥申請健保給付時，負責做醫療科技評估（HTA）的單位是？",o:["醫藥品查驗中心（CDE）","健保署醫審及藥材組","財團法人藥害救濟基金會","國家衛生研究院（國衛院）"],exp:"財團法人醫藥品查驗中心（CDE）設有醫藥科技評估組，提供新藥納入健保給付的 HTA 報告，再由共同擬訂會議討論。",src:"CDE 醫藥科技評估組"},
+ // ---------- 醫學（MSL）：臨床證據 ----------
+ {id:"hr",r:["MSL","PM","MR"],q:"試驗結果寫 HR 0.75（95% CI 0.65–0.86），醫師問你這代表什麼？",o:["治療組事件風險相對降低約 25%，達統計顯著","治療組事件風險相對降低約 75%，達統計顯著","治療組事件風險相對降低約 25%，未達統計顯著"],exp:"Hazard ratio 0.75 表示事件風險相對降低 25%；信賴區間不跨過 1，代表統計上顯著。",src:"臨床試驗統計基本概念"},
+ {id:"nnt",r:["MSL","RPh","MR"],q:"某藥讓事件發生率從 15% 降到 10%，NNT 是多少？",o:["20","5","10","33"],exp:"絕對風險降低 ARR = 15% − 10% = 5%，NNT = 1 / ARR = 20，也就是治療 20 人可多預防 1 次事件。",src:"實證醫學：NNT 計算"},
+ {id:"sglt2hf",r:["MSL","PM","MR"],q:"DAPA-HF 與 EMPEROR-Reduced 試驗讓 SGLT2 抑制劑跨進哪個領域？",o:["射出分率降低的心衰竭，不論有無糖尿病","射出分率降低的心衰竭，但僅限糖尿病人","射出分率保留的心衰竭，但僅限糖尿病人"],exp:"Dapagliflozin 與 empagliflozin 在 HFrEF 病人降低心血管死亡或心衰竭住院，且效果與是否有糖尿病無關，成為心衰竭的基石治療之一。",src:"DAPA-HF（NEJM 2019）、EMPEROR-Reduced（NEJM 2020）"},
+ {id:"select",r:["MSL","PM"],q:"SELECT 試驗中，semaglutide 用在「沒有糖尿病」但已有心血管疾病的肥胖或過重病人，主要結果是？",o:["主要心血管事件降低約 20%","主要心血管事件沒有顯著差異","全因死亡率降低約 50%","主要心血管事件降低約 50%"],exp:"SELECT 試驗顯示 semaglutide 2.4 mg 讓既有心血管疾病、無糖尿病的過重或肥胖病人 MACE 降低約 20%（HR 0.80）。",src:"SELECT 試驗（NEJM 2023）"},
+ {id:"tirz",r:["MSL","PM","MR"],q:"Tirzepatide 的作用機轉是？",o:["GIP 與 GLP-1 受體雙重促效劑","GLP-1 與升糖素受體雙重促效劑","長效型 GLP-1 受體單一促效劑","DPP-4 抑制劑合併 SGLT2 抑制劑"],exp:"Tirzepatide 同時活化 GIP 與 GLP-1 受體，在血糖與減重試驗中表現優於單一 GLP-1 促效劑。",src:"SURPASS／SURMOUNT 試驗"},
+ {id:"itt",r:["MSL","CRA"],q:"隨機分派試驗的 ITT（intention-to-treat）分析是指？",o:["依原本隨機分派的組別分析，不論後來是否遵從","只分析完全依照試驗計畫書完成用藥的受試者","依受試者實際接受的治療重新分組後再分析"],exp:"ITT 保留隨機分派的平衡，避免排除病人造成偏差，是優效性試驗的主要分析方式。",src:"ICH E9 統計原則"},
+ {id:"noninf",r:["MSL","CRA","RA"],q:"不劣性試驗（non-inferiority trial）想證明什麼？",o:["新藥療效不比對照藥差超過預設界限","新藥療效在統計上顯著優於對照藥","新藥與對照藥療效在統計上完全相同","新藥療效優於安慰劑"],exp:"不劣性試驗用預先定義的 non-inferiority margin，證明新藥療效不比標準治療差太多，常用於新藥有安全性、便利性或價格優勢時。",src:"ICH E9／E10"},
+ {id:"offlabel",r:["MSL","MR"],q:"醫師主動問你某藥在仿單外適應症的資料，你該怎麼做？",o:["由醫學部以科學資料回應這個主動詢問，並留紀錄","由業務提供公司核准的仿單外推廣簡報給醫師","由業務口頭簡述資料，不留任何書面紀錄"],exp:"仿單外用途不能主動推廣；醫師主動詢問（unsolicited request）時，由醫學部門以平衡、科學的方式回應，與業務推廣分開。",src:"IFPMA／IRPMA 藥品行銷倫理規範"},
+ // ---------- 行銷（PM）：市場與競爭 ----------
+ {id:"cliff",r:["PM","MR"],q:"大家常說的「專利懸崖（patent cliff）」是什麼？",o:["專利到期後學名藥進場，原廠營收與價格大幅下滑","新藥臨床試驗失敗，研發投資一次認列損失","健保藥價調降後，藥廠退出市場造成缺藥"],exp:"重磅藥專利到期後，學名藥或生物相似藥快速搶市，原廠營收可在一兩年內腰斬，所以行銷部門要提早規劃生命週期管理。",src:"產業分析常識"},
+ {id:"biosim",r:["PM","RA","MR"],q:"生物相似藥（biosimilar）和小分子學名藥最大的差別是？",o:["只需證明與原廠高度相似、無臨床意義差異，不會完全相同","必須證明與原廠分子結構完全相同，才能取得許可證","只需做生體相等性試驗，與小分子學名藥審查方式相同"],exp:"生物藥結構複雜、製程影響大，biosimilar 要以分析比對、非臨床與臨床資料證明高度相似；小分子學名藥則可做到相同活性成分並以 BE 試驗銜接。",src:"TFDA 生物相似性藥品查驗登記基準"},
+ {id:"glp1mkt",r:["PM","MR"],q:"近年帶動全球減重藥市場爆發、讓藥廠市值暴衝的藥物類別是？",o:["GLP-1 受體促效劑","SGLT2 抑制劑","PCSK9 單株抗體","DPP-4 抑制劑"],exp:"Semaglutide 與 tirzepatide 等藥在減重適應症大放異彩，供不應求，也讓相關藥廠成為全球市值最高的藥廠之一。",src:"全球醫藥市場趨勢"},
+ {id:"pd1",r:["PM","MSL","MR"],q:"Pembrolizumab（Keytruda）這幾年都是全球營收最高的藥之一，它屬於哪一類藥？",o:["PD-1 免疫檢查點抑制劑","PD-L1 免疫檢查點抑制劑","CTLA-4 免疫檢查點抑制劑","EGFR 酪胺酸激酶抑制劑"],exp:"Pembrolizumab 阻斷 PD-1，讓 T 細胞重新攻擊癌細胞，適應症涵蓋多種癌別。",src:"全球醫藥市場趨勢"},
+ {id:"twpayer",r:["PM","MR"],q:"台灣處方藥市場最主要的付錢方是？",o:["全民健康保險","病人自費","商業保險","醫院自籌預算"],exp:"台灣以健保為單一主要支付者，所以新藥能不能進健保、給付條件和藥價，決定了大部分處方藥的市場規模。",src:"台灣醫藥市場結構"},
+ {id:"pricesurvey",r:["PM","MR"],q:"健保署定期調降藥價，主要是依據什麼？",o:["藥價調查得到的市場實際交易價","藥廠申報的生產與研發成本","十大參考國家藥價的中位數","各醫院申報的年度採購預算"],exp:"健保署定期做藥價調查，依醫院實際採購價格調整支付價，價差越大的藥越容易被砍價。",src:"全民健康保險藥物給付項目及支付標準"},
+ {id:"rxad",r:["PM","MR"],q:"台灣的處方藥可以在電視上打廣告給一般民眾看嗎？",o:["不行，只能刊登在醫藥學術性刊物","可以，只要事先經衛生局核准","可以，只要內容與仿單一致","不行，連學術刊物也不能刊登"],exp:"藥事法規定，須由醫師處方或經指定的藥物，其廣告以登載於學術性醫療刊物為限。",src:"藥事法 第 67 條"},
+ {id:"4p",r:["PM"],q:"行銷 4P 是指哪四個？",o:["Product、Price、Place、Promotion","Product、Price、People、Promotion","Product、Process、Place、Positioning","Plan、Price、Place、Partnership"],exp:"行銷組合 4P：產品、價格、通路、推廣。藥品行銷還要再加上法規與健保給付這一層。",src:"行銷學基本概念"},
+ // ---------- 業務（MR） ----------
+ {id:"ptc",r:["MR","RPh"],q:"新藥要進醫院，通常要先通過什麼？",o:["醫院藥事委員會審核","醫院感染管制委員會審核","人體試驗委員會審核","醫院採購委員會議價"],exp:"醫院新藥進用需經藥事委員會（P&T committee）評估療效、安全性與成本後決定是否收載。",src:"醫院藥事作業實務"},
+ {id:"prior",r:["MR","PM","RPh"],q:"很多高價生物製劑，醫師要先向健保署申請什麼才能給付？",o:["事前審查","藥品專案進口","藥價調整","療效評估登記"],exp:"部分高價或需嚴格控管適應症的藥品，須經健保事前審查核准後才能使用並申報給付。",src:"全民健康保險藥物給付項目及支付標準"},
+ {id:"ethics",r:["MR","PM"],q:"下列哪個做法最可能違反藥品行銷倫理規範？",o:["招待醫師與家人出國旅遊","在學術研討會提供平衡的產品資料","提供醫師仿單與核准的衛教資料","贊助醫學會舉辦繼續教育課程"],exp:"行銷倫理規範禁止以招待旅遊、現金或高價禮品影響處方；學術活動與正確的產品資訊則是正當交流。",src:"IRPMA 藥品行銷倫理規範"},
+ {id:"pricegap",r:["MR","PM"],q:"醫院採購價和健保支付價之間的差額，業界叫什麼？",o:["藥價差","藥品折讓","價量協議","藥品回饋金"],exp:"藥價差是醫院的重要收入來源之一，也是健保藥價調查會砍價的原因。",src:"台灣醫藥市場結構"},
+ // ---------- 臨床研究（CRA） ----------
+ {id:"gcp",r:["CRA"],q:"臨床試驗執行的國際規範是哪一份 ICH 指引？",o:["ICH E6","ICH Q7","ICH M7","ICH E9"],exp:"ICH E6 優良臨床試驗規範（GCP）規定試驗設計、執行、紀錄與報告，保護受試者並確保資料可信。Q7 是原料藥 GMP，M7 是致突變性不純物。",src:"ICH E6"},
+ {id:"icf",r:["CRA","MSL"],q:"受試者同意書（ICF）應該在什麼時候簽？",o:["任何試驗相關程序開始之前","篩選檢查完成、確認符合資格之後","第一次給藥之前即可","隨機分派完成之後"],exp:"受試者必須在任何試驗特定程序前，充分理解並簽署經 IRB 核准的同意書。",src:"ICH E6 GCP"},
+ {id:"susar",r:["CRA","PV"],q:"試驗中發生「致死或危及生命」的非預期嚴重藥物不良反應（SUSAR），要在幾天內通報主管機關？",o:["7 天內，8 天內補完整報告","15 天內，30 天內補完整報告","30 天內，不需補報告","3 天內，7 天內補完整報告"],exp:"致死或危及生命的 SUSAR 應在得知後 7 日內通報，並於之後 8 日內提交完整報告；其他 SUSAR 為 15 日內。",src:"ICH E2A"},
+ {id:"sdv",r:["CRA"],q:"CRA 訪視時做 SDV（source data verification）是在做什麼？",o:["比對 CRF 資料與病歷等原始文件是否一致","確認受試者是否符合納入與排除條件","檢查試驗藥品的儲存溫度與發藥紀錄","審查試驗中心人員的資格與訓練紀錄"],exp:"SDV 確認個案報告表與原始資料一致，是監測（monitoring）的核心工作。",src:"ICH E6 GCP"},
+ {id:"irb",r:["CRA","RA"],q:"臨床試驗開始收案前，一定要先取得什麼？",o:["IRB 核准，以及主管機關核准或備查","醫院院長同意，以及廠商合約簽署","主管機關核准，IRB 可於收案後補審","IRB 核准即可，不需主管機關"],exp:"試驗計畫須經 IRB／IEC 審查核准，並依法規取得主管機關核准後才能開始收案。",src:"ICH E6 GCP、人體試驗管理辦法"},
+ {id:"alcoa",r:["CRA","QA","QC"],q:"資料完整性的 ALCOA 原則中，「C」代表什麼？",o:["Contemporaneous（同步紀錄）","Complete（完整）","Consistent（前後一致）","Confidential（保密）"],exp:"ALCOA：Attributable、Legible、Contemporaneous、Original、Accurate；後來延伸為 ALCOA+，加入 Complete、Consistent、Enduring、Available。",src:"PIC/S 資料完整性指引"},
+ // ---------- 藥物安全（PV） ----------
+ {id:"tw7",r:["PV","RPh"],q:"台灣規定，藥品引起「死亡或危及生命」的嚴重不良反應，藥商要在幾天內通報？",o:["7 日內","15 日內","30 日內","3 日內"],exp:"嚴重藥物不良反應中，死亡或危及生命者應於得知 7 日內通報，其他嚴重不良反應於 15 日內通報。",src:"嚴重藥物不良反應通報辦法"},
+ {id:"spont",r:["PV"],q:"自發性不良反應通報系統最大的限制是？",o:["通報不足，無法算出真正發生率","通報過多，訊號容易被雜訊淹沒","只接受醫師通報，不收藥師通報","資料只能由藥廠內部使用"],exp:"自發通報適合偵測罕見與新的訊號，但通報不足且缺乏分母，無法直接算出發生率，需要搭配其他研究確認。",src:"藥物安全監視基本概念"},
+ {id:"pbrer",r:["PV","RA"],q:"藥商定期向主管機關提交、評估上市藥品效益風險的報告是？",o:["定期安全性報告（PSUR／PBRER）","研究者手冊（Investigator's Brochure）","藥品風險管理計畫（RMP）","年度產品品質檢討（APR）"],exp:"PSUR／PBRER 定期彙整上市後安全性資料，重新評估藥品的效益與風險。",src:"ICH E2C(R2)"},
+ {id:"adrcenter",r:["PV","RPh"],q:"台灣的全國藥物不良反應通報中心是由誰受託營運？",o:["財團法人藥害救濟基金會","各縣市政府衛生局","衛福部中央健康保險署","財團法人醫藥品查驗中心"],exp:"TFDA 委託藥害救濟基金會辦理全國藥物不良反應通報中心，接收醫療人員、藥商與民眾的通報。",src:"TFDA 藥物安全監視"},
+ {id:"relief",r:["PV","RPh"],q:"病人「正當使用合法藥物」卻發生嚴重不良反應，可以申請什麼？",o:["藥害救濟","醫療糾紛調解","健保部分負擔減免","藥品回收補償"],exp:"藥害救濟制度針對正當使用合法藥物而導致死亡、障礙或嚴重疾病者給予救濟。",src:"藥害救濟法"},
+ // ---------- 品質與研發補充（ICH） ----------
+ {id:"q1a",r:["QC","QA","RD","RA"],q:"依 ICH Q1A，加速安定性試驗的儲存條件是？",o:["40°C／75% RH，至少 6 個月","30°C／65% RH，至少 6 個月","40°C／75% RH，至少 12 個月","25°C／60% RH，至少 12 個月"],exp:"長期試驗為 25°C/60% RH 或 30°C/65% RH；加速試驗為 40°C/75% RH，至少 6 個月。",src:"ICH Q1A(R2)"},
+ {id:"oos",r:["QC","QA"],q:"QC 驗出 OOS（超出規格）結果，第一步應該怎麼做？",o:["先做實驗室調查，確認有無分析錯誤","直接重新取樣重測，以合格結果為準","立即判定整批不合格並啟動回收","先送外部實驗室複驗再決定"],exp:"OOS 調查先進行第一階段實驗室調查（儀器、標準品、計算、操作）；確認非實驗室錯誤才擴大到製程調查。不可「測到過為止」。",src:"FDA OOS Guidance"},
+ {id:"qbd",r:["RD","QA","MFG"],q:"ICH Q8 提出的「品質源於設計（QbD）」核心概念是？",o:["先定義目標品質概況，找出關鍵屬性與參數，建立設計空間","先完成製程，再以加嚴的成品檢驗規格確保每一批的品質","先固定所有製程參數，任何變更都必須重新做三批確效"],exp:"QbD 從 QTPP 出發，找出 CQA、CMA 與 CPP，以風險評估與實驗設計建立 design space，把品質設計進產品。",src:"ICH Q8(R2)"},
+ {id:"q9",r:["QA","MFG","QC"],q:"ICH Q9 談的是什麼？",o:["品質風險管理","藥品品質系統","製劑開發","安定性試驗"],exp:"ICH Q9 品質風險管理，提供 FMEA、HACCP 等工具評估與控制品質風險；Q10 是藥品品質系統。",src:"ICH Q9"},
+ {id:"capa",r:["QA","MFG"],q:"偏差調查找到根本原因後，要建立什麼來防止再發生？",o:["CAPA（矯正與預防措施）","變更管制（Change Control）","年度產品品質檢討（APR）","偏差分級（Deviation Classification）"],exp:"CAPA 針對根本原因採取矯正措施並預防再發生，還要追蹤有效性。",src:"ICH Q10、PIC/S GMP"},
+ // ---------- 社區／醫院藥師（RPh） ----------
+ {id:"chronic",r:["RPh"],q:"慢性病連續處方箋，每次調劑最多給幾天份？",o:["一次最多 30 天，最多可調劑 3 次","一次最多 90 天，可一次領完","一次最多 28 天，最多可調劑 2 次","一次最多 30 天，最多可調劑 4 次"],exp:"慢性病連續處方箋每次給藥日數不超過 30 日，可分次調劑，總共最多 3 次（90 天）。",src:"全民健康保險醫療辦法"},
+ {id:"ce",r:["RPh"],q:"藥師要更新執業執照，每 6 年需要完成多少繼續教育積分？",o:["150 點","120 點","180 點","90 點"],exp:"醫事人員執業執照每 6 年更新一次，藥師須完成繼續教育積分達 150 點（含專業、品質、倫理、法規課程）。",src:"醫事人員執業登記及繼續教育辦法"},
+ {id:"warfarin",r:["RPh","MSL"],q:"吃 warfarin 的阿嬤問你能不能每天喝一大碗綠色蔬菜精力湯，你會提醒她？",o:["維生素 K 攝取大且不穩定會降低抗凝效果，飲食要穩定並追蹤 INR","綠色蔬菜會增強抗凝效果、容易出血，所以應該完全避免食用","兩者交互作用不大，只要和服藥時間間隔兩小時以上就可以"],exp:"維生素 K 拮抗 warfarin 的作用。重點不是完全不吃，而是攝取量穩定，並定期監測 INR。",src:"臨床藥學：warfarin 交互作用"},
+ {id:"morphine",r:["RPh"],q:"嗎啡在台灣屬於第幾級管制藥品？",o:["第一級","第二級","第三級","第四級"],exp:"管制藥品管理條例將嗎啡、海洛因等列為第一級；fentanyl 屬第二級。管制藥品需專冊登錄、專櫃加鎖。",src:"管制藥品管理條例"}
+];
+// 題目被誰問、答對能換到什麼：主管好感、客戶與同事的人脈、或績效
+const QCTX=[
+ {t:"TFDA 查核員翻著你的文件，突然抬頭問：",who:"查核員",win:{perf:6,boss:3},lose:{perf:-3,boss:-2},r:["QA","QC","MFG","RD"]},
+ {t:"客戶派來的外國稽核員透過翻譯問你：",who:"客戶",win:{net:5,perf:4},lose:{net:-3},r:["QA","QC","MFG","RD","RA"]},
+ {t:"主管在週會上點你：",who:"主管",win:{boss:6,perf:3},lose:{boss:-4}},
+ {t:"總經理在電梯裡隨口考你：",who:"主管",win:{boss:5,perf:4},lose:{boss:-3}},
+ {t:"隔壁組同事卡關了，跑來問你：",who:"同事",win:{net:5,san:2},lose:{net:-2}},
+ {t:"新來的實習生拿著筆記本問你：",who:"同事",win:{net:4,san:3},lose:{san:-2}},
+ {t:"產線組長拿著一批有問題的錠片跑來：",who:"同事",win:{net:4,perf:4},lose:{net:-2,perf:-2},r:["MFG","QA","QC","RD"]},
+ {t:"醫師在門診空檔問你：",who:"客戶",win:{net:6,perf:4},lose:{net:-4},r:["MR","MSL","PM","CRA"]},
+ {t:"經銷商的採購在電話裡問你：",who:"客戶",win:{net:5,perf:3},lose:{net:-3},r:["MR","PM"]},
+ {t:"TFDA 審查員在補件會議上問你：",who:"審查員",win:{perf:6,boss:2},lose:{perf:-3},r:["RA"]},
+ {t:"藥局常客拿著藥盒問你：",who:"客戶",win:{net:5,san:2},lose:{net:-2},r:["RPh"]}
+];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function qTag(q){return q.src.startsWith("固體")?"form":q.src.startsWith("GMP")?"gmp":"ind"}
+// 依職位決定比較常被問哪一類：研發／生產偏處方設計，品質偏 GMP，業務行銷偏產業
+const TAGW={RD:{form:4,gmp:1.5,ind:.5},MFG:{form:3,gmp:2,ind:.5},QC:{form:2,gmp:3,ind:.5},QA:{form:1.5,gmp:4,ind:.5},RA:{form:1.5,gmp:2,ind:2},MR:{form:.7,gmp:.5,ind:3},PM:{form:.8,gmp:.5,ind:3},MSL:{form:1,gmp:.7,ind:3},CRA:{form:.7,gmp:1.5,ind:2},PV:{form:.7,gmp:1.5,ind:2},RPh:{form:2,gmp:.7,ind:1.5}};
+// 有標職位（r）的題目優先考該職位；課堂題依職位比重出題
+const ROLEQ={RA:.75,MSL:.85,PM:.8,MR:.8,CRA:.8,PV:.8,RPh:.75,QA:.35,QC:.35,RD:.25,MFG:.25}; // 職位專屬題的比例，其餘考課堂講義
+function coQs(k,ex){return k?QZ.filter(q=>q.co===k&&(!ex||!ex.has(q.id))):[]}
+function pickQuiz(r,ex,k){const seen=s.quiz.seen,pen=q=>1/(1+(seen[q.id]||0)*3),ok=q=>!ex||!ex.has(q.id);
+ const cq=coQs(k,ex);if(cq.length&&R()<.25)return wpick(cq,pen);const mine=QZ.filter(q=>q.r&&q.r.includes(r)&&ok(q));
+ if(mine.length&&R()<(ROLEQ[r]??.5))return wpick(mine,pen);
+ const w=TAGW[r]||{form:1,gmp:1,ind:1};const gen=QZ.filter(q=>!q.r&&!q.co&&ok(q));
+ return gen.length?wpick(gen,q=>w[qTag(q)]*pen(q)):(mine.length?wpick(mine,pen):pick(QZ))}
+// 面試：每個職缺考 IVQ 題專業題，答對題數達門檻才錄取（不再是選答案調機率）
+const IVQ=3;
+// used：同一輪面試已經出過的題目，跨公司也不重複
+function pickQuizN(r,n,used=new Set()){const out=[];let g=0;while(out.length<n&&g++<60){const q=pickQuiz(r,used);if(!used.has(q.id)){used.add(q.id);out.push(q)}}return out}
+function mkIvQs(r,used,ci){const k=ci!=null&&COMPANIES[ci].k,seen=s.quiz.seen,cs=[];
+ if(k){const n=R()<.35?2:1;for(let i=0;i<n;i++){const cq=coQs(k,used);if(!cq.length)break;const q=wpick(cq,q=>1/(1+(seen[q.id]||0)*3));used.add(q.id);cs.push(q)}}
+ return shuffle([...cs,...pickQuizN(r,IVQ-cs.length,used)]).map(q=>({id:q.id,order:shuffle(q.o.map((_,k)=>k)),ans:null,ok:null}))}
+function ivQN(p){return s.demo&&p.dq?p.dq.length:IVQ}
+function ivNeedN(p){return s.demo&&p.dq?Math.max(1,p.dq.length-(IVQ-ivNeed(p))):ivNeed(p)}
+function ivNeed(p){return (COMPANIES[p.ci].t==="mnc"||ROLES[p.r].master||(s.careerYears>0&&p.lv>s.level))?IVQ:IVQ-1}
+function pickCtx(){const ok=QCTX.filter(c=>!c.r||isR(...c.r));return pick(ok)}
+// 卡片翻到時才決定是誰來問，跳槽換職位後也不會錯置
+function ctxOf(c){if(c.cx==null||!QCTX[c.cx])c.cx=QCTX.indexOf(pickCtx());return QCTX[c.cx]}
+function quizToQS(qz){const ord=shuffle(qz.o.map((_,i)=>i));return {q:qz.q,a:ord.map(i=>[qz.o[i],i===0?.18:-.1,i===0?"答對了，面試官眼睛一亮：「看得出來你有做功課。」":`答錯了。正解：${qz.o[0]}（${qz.src}）`])}}
+
+// ======================= 工具 =======================
+let RNG=Math.random;const R=()=>RNG();
+// 課堂展示模式用的固定種子亂數：同樣的點法會跑出同一段人生
+function seeded(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}};
+const pick=a=>a[Math.floor(R()*a.length)];
+const wpick=(a,wf)=>{const ws=a.map(wf);let t=ws.reduce((x,y)=>x+y,0)*R();for(let i=0;i<a.length;i++){t-=ws[i];if(t<=0)return a[i]}return a[a.length-1]};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const rint=(a,b)=>a+Math.floor(R()*(b-a+1));
+const nm=()=>pick(SUR)+pick(GIV);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtW=v=>(Math.round(v*10)/10).toLocaleString("zh-TW")+" 萬";
+let s=null; // state
+let auto=false, autoTimer=null;
+
+const role=()=>ROLES[s.role];
+const comp=()=>COMPANIES[s.co];
+const typ=()=>comp()?TYPES[comp().t]:null;
+const isR=(...a)=>s&&a.includes(s.role);
+const isT=(...a)=>s&&comp()&&a.includes(comp().t);
+function title(lv=s.level,r=s.role){if(r==="RPh")return RPH_LEVELS[lv];if(lv===0)return ROLES[r].n;return ROLES[r].dept+LEVELS[lv]}
+function monthly(lv=s.level,r=s.role,c=s.co,yrs=s.coYears){const t=COMPANIES[c].t;let m=ROLES[r].s*TYPES[t].m*Math.pow(1.17,lv)*(1+.025*Math.min(yrs,10))*(s.master?1.06:1);if(ROLES[r].lic&&(t==="local"||t==="cdmo"))m+=.6;return m}
+function nextIdx(c,from){let i=from;while(i<c.apps.length&&c.apps[i].ghost)i++;return i}
+function need(){return 18+s.level*11}
+
+// ======================= 事件庫 =======================
+// 每個選項：p=成功率(可省略=必定)，win/lose = {txt,eff,tag:'win'|'fail'|'fun',note}
+const EV=[
+// ---------- 通用・啼笑皆非 ----------
+{id:"sick",k:"fun",w:5,title:"請病假，主管開始情緒勒索",cnt:"guilt",
+ text:()=>`你燒到 38.7 度，傳 LINE 跟${s.boss}請病假。三分鐘後回覆：「大家都很拚耶，你這樣團隊怎麼辦？我以前燒到 39 度照樣來。」`,
+ ch:[
+ {t:"冷靜回覆：「依勞工請假規則，病假是我的權利，診斷證明明天補上。」",p:()=>.45+s.st.pro/300+(s.st.boss>60?.08:0),
+  win:{txt:"主管已讀了二十分鐘，最後回「好啦，保重」。你在棉被裡躺得理直氣壯。",eff:{hp:8,san:6,boss:-4},tag:"fun",note:"搬出勞工請假規則成功請到病假，主管已讀二十分鐘",cnt:"sickOk"},
+  lose:{txt:"假是請到了。回來之後，所有沒人要的會議都排給你。",eff:{hp:6,san:-6,boss:-8},tag:"fun",note:"請了病假，回來後被排滿所有沒人要的會議"}},
+ {t:"用魔法打敗魔法：「我就是為了團隊，怕傳染給大家才不敢去。」",p:()=>.38+s.st.net/250,
+  win:{txt:"主管一時語塞：「……也是，那你好好休息。」情勒反彈成功。",eff:{hp:8,san:9,net:2},tag:"fun",note:"用「怕傳染團隊」把主管的情勒原封不動送回去",cnt:"sickOk"},
+  lose:{txt:"主管：「那你戴口罩來就好啊！」你戴著 N95 撐完一天。",eff:{hp:-8,san:-6,perf:2},tag:"fun",note:"病假沒請成，被要求戴 N95 上班"}},
+ {t:"「好……我吃顆退燒藥就進公司。」",
+  win:{txt:"你在會議裡咳了一整個早上。一週後，半個部門都請了病假。",eff:{hp:-12,san:-5,perf:3,boss:4},tag:"fun",note:"帶病上班，一週後半個部門跟著倒下"}}
+ ]},
+{id:"line",k:"fun",w:4,title:"週六晚上十點：「在嗎？」",cnt:"guilt",
+ text:()=>`你正在吃火鍋，手機跳出${s.boss}的訊息：「在嗎？禮拜一要的那份報告，可以先給我看一下嗎？」`,
+ ch:[
+ {t:"已讀不回，禮拜一早上再說",p:()=>.5+(s.st.boss-50)/200,
+  win:{txt:"禮拜一主管完全沒提這件事。原來他只是喝醉了。",eff:{san:6},tag:"fun",note:"週末已讀不回，主管禮拜一完全忘了這件事"},
+  lose:{txt:"禮拜一晨會，主管當眾說：「有些人假日都聯絡不到。」",eff:{boss:-8,san:-6}}},
+ {t:"放下火鍋，打開筆電",win:{txt:"你一邊改報告一邊看著肉片煮老。主管回了一個讚的貼圖。",eff:{boss:5,perf:3,san:-7},tag:"fun",note:"週六晚上在火鍋店打開筆電改報告"}},
+ {t:"回一個「收到🙏」貼圖，假裝收訊不好",p:.55,
+  win:{txt:"拖延戰術成功，主管自己找到檔案了。",eff:{san:3}},
+  lose:{txt:"主管：「你貼圖都傳得出去，檔案傳不出去？」",eff:{boss:-6,san:-4},tag:"fun",note:"用貼圖假裝收訊不好，被主管當場拆穿"}}
+ ]},
+{id:"meeting",k:"daily",w:4,title:"一小時的會議，開到第三個小時",
+ text:()=>`週會原定一小時。現在是第三個小時，大家在討論簡報的字型要用微軟正黑體還是思源黑體。`,
+ ch:[
+ {t:"舉手：「我們要不要先把結論定下來？」",p:()=>.35+s.st.pro/250+s.level*.04,
+  win:{txt:"全場安靜，然後大家開始收東西。你成為部門的會議終結者。",eff:{perf:4,boss:3,net:3},tag:"win",note:"一句話終結三小時會議，被封為「會議終結者」"},
+  lose:{txt:"主管：「那就你來整理結論，明天給我。」",eff:{san:-5,perf:2}}},
+ {t:"在桌子底下偷偷做自己的工作",p:.7,win:{txt:"你在會議中完成了三份文件。效率之王。",eff:{perf:4}},lose:{txt:"主管突然問你意見，你答非所問。",eff:{boss:-6,san:-3},tag:"fun",note:"開會偷做事被點名，答了上一題的問題"}},
+ {t:"專心聽，投票支持思源黑體",win:{txt:"思源黑體勝出。這是你今年最有影響力的決策。",eff:{san:-2,boss:1},tag:"fun",note:"在三小時的會議中，決定了簡報要用思源黑體"}}
+ ]},
+{id:"fridge",k:"fun",w:2,title:"冰箱裡的便當被偷吃了",
+ text:()=>`你放在茶水間冰箱的媽媽牌滷肉便當不見了，只剩一個空盒和一雙用過的筷子。`,
+ ch:[
+ {t:"下次在便當上貼標籤：「QC 留樣，請勿食用」",win:{txt:"從此再也沒人敢動你的便當。有人還真的拿去登記留樣。",eff:{san:5},tag:"fun",note:"便當貼上「QC 留樣」標籤，從此無人敢碰"}},
+ {t:"在群組發文追查",p:()=>.4+s.st.net/300,win:{txt:"兇手是隔壁部門的處長。他請你吃了一個月的午餐。",eff:{net:5,san:4},tag:"fun",note:"抓到偷吃便當的處長，換來一個月免費午餐"},lose:{txt:"群組一片安靜，你被貼上「為了便當發文的人」標籤。",eff:{net:-4,san:-3}}},
+ {t:"算了，去樓下買雞排",win:{txt:"雞排很好吃。你的肝指數不這麼想。",eff:{hp:-2,san:2}}}
+ ]},
+{id:"party",k:"fun",w:3,title:"尾牙抽獎",
+ text:()=>`${comp().n}尾牙，部門被指定要上台表演。頭獎是一台最新款手機。`,
+ ch:[
+ {t:"自告奮勇上台跳舞",p:()=>.35+s.st.net/220,
+  win:{txt:"全場尖叫，老闆加碼紅包一萬元。",eff:{net:8,money:1,boss:4,san:4},tag:"win",note:"尾牙跳舞炸翻全場，老闆加碼一萬"},
+  lose:{txt:"你在台上跌倒，影片在公司群組流傳了三年。",eff:{net:2,san:-6},tag:"fun",note:"尾牙表演跌倒，影片在公司群組流傳三年"}},
+ {t:"低調吃飯，等抽獎",p:.15,win:{txt:"你抽中頭獎！同事說你這輩子的運氣都用光了。",eff:{san:8,money:3},tag:"fun",note:"尾牙抽中頭獎手機"},lose:{txt:"你抽中公司自家的維他命一箱。",eff:{hp:1},tag:"fun",note:"尾牙抽中自家公司維他命一箱"}}
+ ]},
+{id:"blame",k:"daily",w:3,title:"同事把鍋甩給你",
+ text:()=>{s._c=nm();return `專案延誤，${s._c}在主管面前說：「我那時候有交給他了，是他沒跟進。」但你明明沒收到。`},
+ ch:[
+ {t:"冷靜拿出 email 和 LINE 紀錄",p:()=>.55+s.st.pro/300,win:{txt:"時間戳記不會說謊。主管默默把目光轉向別人。",eff:{boss:4,san:3},tag:"win",note:"拿出 email 時間戳記，成功把鍋還回去"},lose:{txt:"主管：「好了，不要內鬨，你們自己私下處理。」",eff:{san:-6,net:-2}}},
+ {t:"吞下來，自己加班補救",win:{txt:"專案救回來了。功勞是那位同事的。",eff:{perf:3,san:-8,hp:-3},tag:"fail",note:"幫甩鍋同事收拾殘局，功勞還被拿走"}}
+ ]},
+{id:"credit",k:"daily",w:3,when:()=>s.level<6,title:"主管在大老闆面前搶功",
+ text:()=>`你熬了兩個月做出來的成本分析，${s.boss}在總經理面前說：「這是我帶團隊做的。」從頭到尾沒提到你。`,
+ ch:[
+ {t:"在會議上「補充一下細節」，順便讓大家知道是你做的",p:()=>.4+s.st.net/250,win:{txt:"總經理問：「這位同事叫什麼名字？」",eff:{perf:6,net:4,boss:-6},tag:"win",note:"在總經理面前「補充細節」，讓大家知道誰做的"},lose:{txt:"主管會後把你叫進辦公室：「你剛剛是什麼意思？」",eff:{boss:-12,san:-6}}},
+ {t:"算了，記在心裡",win:{txt:"你在筆記本上寫下：「有一天……」",eff:{san:-5,boss:2}}}
+ ]},
+{id:"raise",k:"career",w:3,title:"年度考核：談加薪",
+ text:()=>`考核季到了。人資說今年的調薪預算是 3%，但「表現特別好的可以爭取」。`,
+ ch:[
+ {t:"準備一份成果簡報，正式爭取 10%",p:()=>.25+s.perf/80+s.st.boss/300,win:{txt:"主管被你的簡報說服，幫你爭取到 9%。",eff:{money:3,san:5,perf:-3},tag:"win",note:"準備成果簡報，談到 9% 加薪",raise:.06},lose:{txt:"「預算真的很緊，明年再看看。」你只拿到 2%。",eff:{san:-6}}},
+ {t:"暗示自己有其他 offer",p:()=>.3+s.st.net/250,win:{txt:"主管緊張了，直接幫你調 12%。",eff:{money:4,boss:-3},tag:"win",note:"暗示有其他 offer，換到 12% 調薪",raise:.09},lose:{txt:"主管：「那祝你順利喔。」氣氛很尷尬。",eff:{boss:-10,san:-6},tag:"fail",note:"用假 offer 談加薪，主管直接祝你順利"}},
+ {t:"不爭取，拿 3% 就好",win:{txt:"你安靜地拿了 3%，剛好被通膨吃掉。",eff:{san:-1}}}
+ ]},
+{id:"newboss",k:"career",w:2,title:"空降新主管",
+ text:()=>{s._nb=pick(SUR)+pick(BOSSES);return `${s.boss}被調走，新主管${s._nb}從外面空降。第一天就說：「我要先了解每個人在做什麼。」`},
+ ch:[
+ {t:"主動約一對一，整理一份工作清單給他",win:{txt:"新主管對你印象深刻。",eff:{boss:10,perf:2,san:-2}},then:()=>{s.boss=s._nb;s.st.boss=clamp(s.st.boss,45,70)}},
+ {t:"觀望，看他是什麼樣的人",win:{txt:"三個月後你發現，他比上一個還難搞。",eff:{san:-4}},then:()=>{s.boss=s._nb;s.st.boss=45}}
+ ]},
+{id:"ai",k:"daily",w:3,once:true,when:()=>s.year>=2027,title:"老闆問：AI 會不會取代你？",
+ text:()=>`總經理在全員大會說：「AI 很強，我們要思考每個職位的價值。」會後主管私下問你：「你覺得你的工作 AI 能做嗎？」`,
+ ch:[
+ {t:"主動用 AI 改造部門流程，寫成提案",p:()=>.4+s.st.pro/200,win:{txt:"你的流程把文件審閱時間砍掉一半，被選為全公司示範。",eff:{perf:10,pro:6,boss:6},tag:"win",note:"用 AI 改造部門流程，審閱時間砍半，成為全公司示範"},lose:{txt:"AI 在報告裡編了一篇不存在的文獻，被法規部抓到。",eff:{perf:-4,boss:-5},tag:"fail",note:"用 AI 寫報告，引用了一篇不存在的文獻"}},
+ {t:"「AI 不懂 GMP 的人情世故。」",win:{txt:"主管笑了，但沒說什麼。",eff:{san:-2}}}
+ ]},
+{id:"relatives",k:"fun",w:2,title:"過年親戚包圍",
+ text:()=>`除夕夜，三姑問你月薪多少；六婆拿出一罐網購的「排毒酵素」：「你是藥師，幫我看這個有沒有效？」`,
+ ch:[
+ {t:"專業模式：解釋這是食品不是藥，沒有排毒效果",p:.5,win:{txt:"六婆聽完，把酵素送給了三姑。",eff:{pro:2,san:2},tag:"fun",note:"除夕向六婆解釋酵素不能排毒，酵素被轉送給三姑"},lose:{txt:"六婆：「你們藥廠都想賣藥啦！」",eff:{san:-5},tag:"fun",note:"被六婆指控「藥廠都想賣藥」"}},
+ {t:"「月薪喔……還可以啦。」然後去洗碗",win:{txt:"你洗了四十個碗，躲過了所有問題。",eff:{san:3,hp:-1}}}
+ ]},
+{id:"exodus",k:"crisis",w:2,title:"部門離職潮",
+ text:()=>`一個月內部門走了三個人。${s.boss}說：「先由大家分擔，很快會補人。」`,
+ ch:[
+ {t:"接下所有工作，順便爭取升遷承諾",p:()=>.4+s.st.boss/200,win:{txt:"你撐過去了，主管答應明年幫你提升遷。",eff:{perf:10,san:-10,hp:-5},tag:"win",note:"離職潮中一個人扛三個人的工作"},lose:{txt:"你撐過去了，「很快會補人」補了一年半。",eff:{perf:6,san:-14,hp:-7},tag:"fail",note:"「很快會補人」，結果補了一年半"}},
+ {t:"把事情排優先順序，做不完的白紙黑字回報",win:{txt:"主管不太高興，但你守住了底線。",eff:{boss:-4,san:2,perf:2}}}
+ ]},
+{id:"thanks",k:"daily",w:2,title:"一張病人寫的卡片",
+ text:()=>`公司轉來一張手寫卡片，是一位病人家屬寫的：「謝謝你們讓這個藥穩定供應，我媽媽才能撐過這個冬天。」`,
+ ch:[{t:"把卡片貼在螢幕旁邊",win:{txt:"在很累的時候，你會看它一眼。",eff:{san:12},tag:"win",note:"收到病人家屬的手寫感謝卡"}}]},
+{id:"checkup",k:"daily",w:3,when:()=>s.age>=33,title:"健康檢查一片紅字",
+ text:()=>`年度健檢報告：肝指數 GPT 78、三酸甘油酯過高、頸椎曲度變直。醫師說：「你是藥師，應該知道吧？」`,
+ ch:[
+ {t:"開始每天走路一萬步、戒手搖飲",p:.6,win:{txt:"半年後指數全部回到正常範圍。",eff:{hp:15,san:4},tag:"win",note:"健檢紅字後成功戒掉手搖飲"},lose:{txt:"你走了三天，然後開始用走路的時間回 email。",eff:{hp:3}}},
+ {t:"自己開保肝的保健食品給自己吃",win:{txt:"你是你自己最不聽話的病人。",eff:{hp:-4,money:-2},tag:"fun",note:"健檢肝指數紅字，自己吃保肝保健食品了事"}}
+ ]},
+{id:"mentor",k:"daily",w:2,when:()=>s.level>=2,title:"帶新人",
+ text:()=>{s._c=nm();return `部門來了新人${s._c}，主管指派你當他的 mentor。`},
+ ch:[
+ {t:"認真帶，教他所有眉角",p:.7,win:{txt:()=>`${s._c}半年後就能獨立作業，還在部門會議上感謝你。`,eff:{net:6,perf:4,san:2},tag:"win",note:"帶出一個能獨立作業的新人"},lose:{txt:()=>`${s._c}學會之後，三個月就跳槽到競爭對手。`,eff:{san:-5},tag:"fun",note:"認真帶的新人，學成後跳槽去對手公司"}},
+ {t:"丟一疊 SOP 給他自己看",p:.4,win:{txt:"他自己摸索出來了，還挺厲害。",eff:{}},lose:{txt:()=>`${s._c}照著舊版 SOP 做，闖了一個大禍，鍋是你的。`,eff:{perf:-6,boss:-6},tag:"fail",note:"丟舊版 SOP 給新人，新人照做闖禍"}}
+ ]},
+{id:"midlife",k:"career",w:4,once:true,when:()=>s.age>=42&&s.age<=52,title:"中年危機",
+ text:()=>`四十幾歲的某個深夜，你突然想：「我就這樣做到退休嗎？」`,
+ ch:[
+ {t:"報名在職 EMBA",win:{txt:"兩年的週末都在上課，但你的人脈圈整個打開了。",eff:{net:12,pro:6,money:-60,san:-4},tag:"win",note:"中年危機時去讀了 EMBA"}},
+ {t:"買一台重機",win:{txt:"你騎了三次，現在它是陽台上最貴的曬衣架。",eff:{san:6,money:-45},tag:"fun",note:"中年危機買的重機，成為陽台上最貴的曬衣架"}},
+ {t:"跟自己說：「再撐一下。」",win:{txt:"你又撐了一下。",eff:{san:-6}}}
+ ]},
+{id:"hr_leave",k:"fun",w:2,title:"年假用不完",cnt:"guilt",
+ text:()=>`人資通知你還有 12 天特休沒用完。${s.boss}說：「現在專案這麼忙，你應該不會想在這時候休假吧？」`,
+ ch:[
+ {t:"一次請五天去日本",p:()=>.5+(s.st.boss-50)/150,win:{txt:"你在北海道泡溫泉的時候，公司群組安靜得很奇怪。",eff:{san:14,hp:4,money:-6},tag:"fun",note:"頂著主管的情勒，休了五天去北海道"},lose:{txt:"你在北海道接了四通工作電話，還在溫泉旅館開了一次視訊會議。",eff:{san:2,money:-6},tag:"fun",note:"在北海道溫泉旅館開視訊會議"}},
+ {t:"讓特休默默過期",win:{txt:"公司依法要折現給你，但人資說你「自願放棄」。",eff:{san:-6,boss:3},tag:"fail",note:"12 天特休被「自願放棄」"}}
+ ]},
+// ---------- 品保 / 品管 / 生產 ----------
+{id:"tfda",k:"crisis",w:5,when:()=>isR("QA","QC","MFG")&&!isT("chain"),title:"TFDA 來查廠了",cnt:"audit",
+ text:()=>`食藥署 PIC/S GMP 查核，明天早上九點到。${s.boss}說：「今晚大家把文件再順過一遍。」`,
+ ch:[
+ {t:"熬夜把批次紀錄、偏差、CAPA 全部對一遍",p:()=>.4+s.st.pro/180,win:{txt:"查核員翻了一整天，最後說：「這次沒有開缺失。」",eff:{perf:12,boss:8,san:-6,hp:-4},tag:"win",note:"TFDA GMP 查核零缺失",cnt:"auditWin"},lose:{txt:"查核員還是在一份三年前的設備清潔紀錄找到漏簽。開了一項主要缺失。",eff:{perf:-4,san:-8,hp:-4},tag:"fail",note:"TFDA 查核被抓到三年前漏簽的清潔紀錄"}},
+ {t:"相信平常的品質系統，正常下班",p:()=>.25+s.st.pro/220,win:{txt:"系統平常就做得扎實，查核順利通過。你睡得很好。",eff:{perf:8,san:4},tag:"win",note:"TFDA 查核前一晚正常下班，查核照樣通過",cnt:"auditWin"},lose:{txt:"現場被問到一個你答不出來的問題，查核員在筆記本上寫了很久。",eff:{perf:-6,boss:-8},tag:"fail",note:"TFDA 查核現場被問倒"}}
+ ]},
+{id:"fda",k:"crisis",w:4,when:()=>isR("QA","QC","MFG")&&isT("cdmo","mnc","bio"),title:"美國 FDA 查廠",cnt:"audit",
+ text:()=>`美國 FDA 的查核員要來五天。英文、資料完整性、每一張紙都要經得起問。`,
+ ch:[
+ {t:"自願擔任前台室（front room）主答",p:()=>.3+s.st.pro/200+(s.trait.n==="英文流利"?.1:0),win:{txt:"五天結束，沒有收到 Form 483。總經理在全員信裡點名感謝你。",eff:{perf:16,net:8,boss:10,san:-8},tag:"win",note:"擔任 FDA 查核主答，零 483"},lose:{txt:"你緊張到把 deviation 說成 deviance。收到一張 483，有三項觀察事項。",eff:{perf:-5,san:-10},tag:"fail",note:"FDA 查核收到 483，還把 deviation 說成 deviance"}},
+ {t:"在後台室（back room）調文件",p:.75,win:{txt:"你在十五分鐘內調出所有文件，被稱為「後台閃電俠」。",eff:{perf:8,net:4,hp:-5},tag:"win",note:"FDA 查核後台室 15 分鐘調出所有文件"},lose:{txt:"有一份文件找不到。後來發現它被拿去墊咖啡機。",eff:{perf:-3},tag:"fun",note:"FDA 查核要的文件，被拿去墊咖啡機"}}
+ ]},
+{id:"oos",k:"crisis",w:4,when:()=>isR("QC","QA"),title:"OOS：含量測出來不合格",
+ text:()=>`一批出貨在即的錠劑，含量測出 93.1%（規格 95.0–105.0%）。業務那邊已經在催。`,
+ ch:[
+ {t:"依 SOP 啟動 OOS 調查，先查實驗室有沒有錯誤",p:()=>.5+s.st.pro/250,win:{txt:"調查找到是標準品稀釋錯誤，重測後合格，有完整紀錄可查。",eff:{perf:8,pro:4,boss:2},tag:"win",note:"OOS 調查找到真正原因，紀錄完整"},lose:{txt:"確認是真的不合格，整批報廢，損失兩百萬。但你做對了。",eff:{perf:2,san:-6,boss:-3}}},
+ {t:"偷偷重測到合格為止",p:.35,win:{txt:"這次沒被發現。你心裡毛毛的。",eff:{san:-12,perf:3}},lose:{txt:"兩年後稽核員翻出被刪掉的原始數據。這叫 testing into compliance。",eff:{perf:-18,boss:-15,san:-15},tag:"fail",note:"OOS 偷偷重測到合格，兩年後被稽核抓到資料完整性問題"}}
+ ]},
+{id:"deviation",k:"crisis",w:3,when:()=>isR("MFG","QA"),title:"半夜十一點，產線停了",
+ text:()=>`打錠機出現異音，製程中的錠重開始飄。值班的作業員打電話給你。`,
+ ch:[
+ {t:"馬上進廠，停線、隔離、開偏差",p:()=>.55+s.st.hp/300,win:{txt:"你在凌晨三點找到問題：沖模磨損。整批只隔離了一小段。",eff:{perf:9,hp:-8,boss:6},tag:"win",note:"凌晨三點進廠，抓出打錠機沖模磨損"},lose:{txt:"你在廠裡待到早上，原因還是沒找到。",eff:{hp:-10,san:-6,perf:2}}},
+ {t:"電話指揮，叫他們先繼續跑",p:.3,win:{txt:"後來沒事。運氣站在你這邊。",eff:{san:-3}},lose:{txt:"整批錠重不均，報廢。QA 把你寫進偏差報告裡。",eff:{perf:-10,boss:-10},tag:"fail",note:"半夜電話指揮產線繼續跑，結果整批報廢"}}
+ ]},
+{id:"recall",k:"crisis",w:2,when:()=>isR("QA","RA","MR","PV"),title:"產品回收",
+ text:()=>`一個上市產品被驗出不純物超標，需要啟動二級回收。醫院、藥局、經銷商都要通知。`,
+ ch:[
+ {t:"扛起回收專案統籌",p:()=>.4+(s.st.pro+s.st.net)/400,win:{txt:"兩週內回收率 98%，衛生主管機關在報告上寫了「處理得宜」。",eff:{perf:14,net:6,san:-10},tag:"win",note:"統籌產品回收，兩週回收率 98%"},lose:{txt:"有一家藥局一直聯絡不上，最後是你開車去南投把藥收回來。",eff:{perf:6,hp:-6,san:-8},tag:"fun",note:"產品回收時親自開車去南投收藥"}}
+ ]},
+// ---------- 研發 ----------
+{id:"f2",k:"daily",w:4,when:()=>isR("RD"),title:"溶離曲線不相似",
+ text:()=>`學名藥開發，你的處方和原廠藥比溶離曲線，f2 = 41。上市時程只剩八個月。`,
+ ch:[
+ {t:"用實驗設計（DoE）系統性找原因",p:()=>.4+s.st.pro/180,win:{txt:"你找到是崩散劑粒徑的問題，f2 = 68。處長說要把你的報告當教材。",eff:{perf:12,pro:6},tag:"win",note:"用 DoE 救回溶離曲線，f2 從 41 到 68"},lose:{txt:"跑了 32 組實驗，f2 最高 49.8。差 0.2。",eff:{perf:-2,san:-10},tag:"fail",note:"跑了 32 組實驗，f2 停在 49.8"}},
+ {t:"問前輩有沒有「祕方」",p:()=>.3+s.st.net/250,win:{txt:"前輩看了一眼：「打錠壓力太大了吧。」問題解決。",eff:{perf:8,net:4},tag:"fun",note:"卡了三個月的溶離問題，被前輩一眼看穿"},lose:{txt:"前輩的祕方是十年前的處方，現在那個賦形劑已經停產了。",eff:{san:-4}}}
+ ]},
+{id:"stab",k:"crisis",w:3,when:()=>isR("RD","QC"),title:"加速安定性試驗出現降解物",
+ text:()=>`40°C／75% RH 放了三個月，HPLC 冒出一個新的降解物峰，已經超過鑑定閾值。`,
+ ch:[
+ {t:"做強制降解試驗，找出降解路徑",p:()=>.4+s.st.pro/200,win:{txt:"你發現是水解，換成鋁箔包裝就解決了。",eff:{perf:10,pro:5},tag:"win",note:"找出降解路徑，改包材救回安定性"},lose:{txt:"結構解不出來，送外部 LC-MS 又排隊兩個月。",eff:{perf:-3,san:-6}}}
+ ]},
+{id:"be",k:"crisis",w:3,when:()=>isR("RD","RA","CRA"),title:"生體相等性試驗解盲",
+ text:()=>`公司押寶的學名藥 BE 試驗今天解盲。Cmax 的 90% 信賴區間必須落在 80–125%。`,
+ ch:[{t:"屏住呼吸打開報告",p:()=>.55+s.st.pro/400,win:{txt:"90% CI：91.2–108.7%。會議室爆出歡呼，老闆訂了二十盒披薩。",eff:{perf:14,san:10,boss:6},tag:"win",note:"押寶的 BE 試驗解盲成功"},lose:{txt:"Cmax 上限 127.3%。全場安靜，老闆走出會議室沒有說話。",eff:{perf:-6,san:-12},tag:"fail",note:"BE 試驗 Cmax 超出 125%，失敗"}}]},
+// ---------- 法規 ----------
+{id:"supp",k:"daily",w:5,when:()=>isR("RA"),title:"查驗登記補件通知",
+ text:()=>`食藥署來函：「請於文到 30 日內補正。」附件列了 17 項問題，其中一題是：「請說明貴公司的說明。」`,
+ ch:[
+ {t:"逐題回覆，先打電話跟審查員釐清模糊問題",p:()=>.45+(s.st.pro+s.st.net)/400,win:{txt:"一次補正就核准了。藥證下來那天，你把公文拍照傳給爸媽。",eff:{perf:12,net:4,san:5},tag:"win",note:"一次補正就拿到藥證"},lose:{txt:"第二次補件通知又來了，這次 21 題。",eff:{perf:-2,san:-10},tag:"fail",note:"補件之後收到更多補件"}},
+ {t:"整個月睡公司，把資料全部重做",win:{txt:"核准了。你的睡袋從此放在辦公桌下面。",eff:{perf:8,hp:-10,san:-5},tag:"fun",note:"為了補件在辦公室睡了一個月"}}
+ ]},
+{id:"ectd",k:"daily",w:3,when:()=>isR("RA","PV"),title:"新的法規格式要上路",
+ text:()=>`主管機關公告：明年起送件全面改用新的電子格式。整個部門沒人用過。`,
+ ch:[
+ {t:"自願當種子講師，先去上課",p:.7,win:{txt:"你成為全公司唯一搞懂新格式的人。各部門排隊來問你。",eff:{pro:8,net:6,perf:6},tag:"win",note:"成為全公司唯一搞懂新送件格式的人"},lose:{txt:"上完課你還是不太懂，但已經被指派去教別人了。",eff:{san:-6},tag:"fun",note:"還沒搞懂新格式，就被指派去教全公司"}},
+ {t:"等外部顧問公司處理",win:{txt:"顧問費一年三百萬，老闆在月會上念了一次。",eff:{boss:-3}}}
+ ]},
+// ---------- 業務 / PM / MSL ----------
+{id:"bento",k:"fun",w:4,when:()=>isR("MR"),title:"醫師請你「順便」買便當",
+ text:()=>`門診結束，醫師說：「你要回去了喔？那順便幫我們診間買六個便當，一個不要香菜。」`,
+ ch:[
+ {t:"買！還多買一杯手搖飲",win:{txt:"醫師記住你了。下週他開了你們家的藥。",eff:{net:6,perf:5,money:-.1},tag:"fun",note:"幫診間買便當，換到醫師開處方"}},
+ {t:"委婉說明公司的法遵規定",p:()=>.5+s.st.pro/300,win:{txt:"醫師笑說：「你們公司很嚴格喔。」反而更信任你了。",eff:{net:3,pro:2},tag:"win",note:"守住法遵底線，醫師反而更信任你"},lose:{txt:"下週醫師說他很忙，沒空見你。",eff:{perf:-4}}}
+ ]},
+{id:"quota",k:"crisis",w:5,when:()=>isR("MR","PM"),title:"Q4 業績還差 30%",
+ text:()=>`十二月第一週，你的業績達成率 70%。${s.boss}在群組說：「這個月沒達標的，年終自己看著辦。」`,
+ ch:[
+ {t:"排滿所有醫院拜訪，跑到最後一天",p:()=>.3+s.st.net/180,win:{txt:"12 月 31 日晚上，系統顯示 101%。你在便利商店門口哭了。",eff:{perf:14,hp:-8,money:8},tag:"win",note:"12 月 31 日晚上衝到 101% 業績"},lose:{txt:"最後停在 92%。年終少了兩個月。",eff:{perf:-4,money:-6,san:-8},tag:"fail",note:"業績停在 92%，年終少兩個月"}},
+ {t:"拜託經銷商先進一批貨（塞貨）",p:.5,win:{txt:"數字好看了。明年第一季，你要面對一倉庫的退貨。",eff:{perf:6,san:-6},tag:"fun",note:"年底塞貨達標，隔年第一季收到一倉庫退貨"},lose:{txt:"稽核部門發現異常出貨，你被約談。",eff:{perf:-10,boss:-10},tag:"fail",note:"年底塞貨被稽核部門約談"}}
+ ]},
+{id:"golf",k:"fun",w:3,when:()=>isR("MR","PM","MSL"),title:"醫學會的攤位",
+ text:()=>`年度醫學會，你顧了兩天攤位。主任醫師晃過來：「你們今年的贈品是什麼？」`,
+ ch:[
+ {t:"跟他聊最新的臨床試驗數據",p:()=>.35+s.st.pro/200,win:{txt:"他聽得很認真，最後邀你去科內演講。",eff:{net:8,perf:6},tag:"win",note:"在醫學會攤位用數據圈粉主任醫師"},lose:{txt:"他聽完說：「所以沒有贈品喔？」",eff:{san:-3},tag:"fun",note:"跟主任醫師講完臨床數據，他只問有沒有贈品"}},
+ {t:"拿出最後一個保溫杯",win:{txt:"保溫杯成功送出。據說他家已經有 47 個藥廠保溫杯。",eff:{net:3},tag:"fun",note:"送出了主任醫師家第 48 個藥廠保溫杯"}}
+ ]},
+{id:"offlabel",k:"crisis",w:3,when:()=>isR("MSL","MR","PM"),title:"仿單外用途的灰色地帶",
+ text:()=>`業務部希望你在演講時「稍微提一下」產品在其他適應症的數據，「醫師都想知道」。`,
+ ch:[
+ {t:"拒絕，只在醫師主動提問時客觀回答",win:{txt:"業務部不太開心，但法遵部門在年度會議上點名表揚你。",eff:{pro:4,boss:-3,perf:3},tag:"win",note:"拒絕做仿單外宣傳，被法遵點名表揚"}},
+ {t:"在投影片最後偷偷放一頁",p:.4,win:{txt:"沒人注意到。你心裡有點不踏實。",eff:{perf:4,san:-6}},lose:{txt:"有醫師拍照傳到網路上，公司被主管機關約談。",eff:{perf:-15,boss:-12,san:-12},tag:"fail",note:"演講偷放仿單外適應症的投影片，被拍照外流"}}
+ ]},
+{id:"launch",k:"career",w:3,when:()=>isR("PM","MSL"),title:"新藥上市記者會",
+ text:()=>`新藥核准了，總部要台灣辦一場上市會，預算只有去年的一半。`,
+ ch:[
+ {t:"聚焦一個病人故事，做成短影片",p:()=>.4+s.st.net/220,win:{txt:"影片在醫療圈被分享了上萬次，亞太區總部拿去當範本。",eff:{perf:14,net:8},tag:"win",note:"新藥上市影片被亞太區總部拿去當範本"},lose:{txt:"影片的病人說錯了藥名，上市前一天整支重剪。",eff:{perf:-3,san:-8},tag:"fun",note:"上市影片的病人把藥名念錯，前一天整支重剪"}}
+ ]},
+// ---------- 臨床 / PV ----------
+{id:"sae",k:"crisis",w:4,when:()=>isR("CRA","PV"),title:"週五晚上的嚴重不良事件",
+ text:()=>`週五晚上八點，試驗中心通報一件疑似嚴重不良事件。你已經在回家的捷運上。`,
+ ch:[
+ {t:"下車回公司，今晚完成評估和通報",win:{txt:"時限內完成通報。你的週末從週六下午才開始。",eff:{perf:8,pro:3,san:-6},tag:"win",note:"週五晚上回公司完成嚴重不良事件通報"}},
+ {t:"禮拜一再處理，還有時間",p:.45,win:{txt:"週一處理完，剛好趕上時限。驚險。",eff:{san:-3}},lose:{txt:"週一才發現個案其實是致死性的，時限只有 7 天，而且已經過了一半。整個週一你都在寫逾時說明。",eff:{perf:-10,boss:-8},tag:"fail",note:"延到週一處理不良事件，差點逾時"}}
+ ]},
+{id:"recruit",k:"daily",w:4,when:()=>isR("CRA"),title:"受試者招募進度落後",
+ text:()=>`試驗預計收 120 人，六個月了只收到 31 人。贊助商說下週要開會「了解狀況」。`,
+ ch:[
+ {t:"親自跑各中心，跟研究護理師們搏感情",p:()=>.35+s.st.net/180,win:{txt:"三個月後收案追上進度，贊助商在會議上說你是「救火隊」。",eff:{perf:12,net:8,hp:-5},tag:"win",note:"親自跑中心，把落後的收案進度追回來"},lose:{txt:"護理師們很喜歡你送的蛋糕，但收案還是很慢。",eff:{perf:-2,money:-1},tag:"fun",note:"送了三十盒蛋糕，收案速度沒變"}},
+ {t:"寫一份很漂亮的進度報告",win:{txt:"報告很漂亮，數字還是 31。",eff:{san:-4}}}
+ ]},
+{id:"monitor",k:"daily",w:3,when:()=>isR("CRA"),title:"監測訪視發現問題",
+ text:()=>`你在試驗中心核對原始資料，發現有三份病歷的血壓值和電子病例報告表對不上。`,
+ ch:[
+ {t:"逐筆列出疑義，請中心更正並記錄",win:{txt:"中心有點不耐煩，但數據乾淨了。",eff:{pro:4,perf:5,net:-2}}},
+ {t:"跟中心打好關係，這次先放過",p:.5,win:{txt:"中心很感謝你。之後收案變快了。",eff:{net:6}},lose:{txt:"總部稽核發現了，你被要求重新監測全部個案。",eff:{perf:-8,san:-8},tag:"fail",note:"監測時放水，被總部稽核要求全部重做"}}
+ ]},
+// ---------- 新藥生技 ----------
+{id:"unblind",k:"crisis",w:5,once:true,when:()=>isT("bio")&&s.coYears>=2,title:"二期臨床試驗解盲",
+ text:()=>`${comp().n}的明星新藥，今天公布二期臨床結果。你手上有一些員工認股。`,
+ ch:[{t:"打開股票 App，等開盤",p:.38,win:{txt:"主要療效指標達標！股價連漲八根漲停，你的員工認股翻了好幾倍。",eff:{money:320,san:15,perf:8},tag:"win",note:"新藥二期解盲成功，員工認股翻了好幾倍"},lose:{txt:"解盲失敗，股價腰斬。公司宣布「聚焦核心管線」，也就是裁員。",eff:{money:-15,san:-15},tag:"fail",note:"經歷新藥解盲失敗與股價腰斬",then:()=>{s.forceLayoff=true}}}]},
+{id:"funding",k:"crisis",w:3,when:()=>isT("bio"),title:"公司現金只剩十個月",
+ text:()=>`財務長在全員會議上說：「我們正在積極洽談下一輪募資。」大家都聽懂了。`,
+ ch:[
+ {t:"留下來一起拚",p:.6,win:{txt:"募資成功，公司活下來了，你被當成革命夥伴。",eff:{perf:8,boss:8,san:-4},tag:"win",note:"新藥公司現金見底時留下來，募資成功"},lose:{txt:"募資失敗，公司開始減薪 20%。",eff:{money:-10,san:-10}}},
+ {t:"開始投履歷",win:{txt:"你更新了 LinkedIn。",eff:{net:3}},then:()=>{s.forceHop=true}}
+ ]},
+// ---------- 連鎖藥局 ----------
+{id:"rx",k:"daily",w:5,when:()=>isR("RPh"),title:"客人要買抗生素",
+ text:()=>`一位大叔說：「我喉嚨痛，給我抗生素，我以前都這樣吃。」他沒有處方箋。`,
+ ch:[
+ {t:"說明抗生素需要處方，建議就醫",p:.6,win:{txt:"大叔被你說服去看醫生，隔週還回來謝謝你。",eff:{pro:3,san:4},tag:"win",note:"說服大叔不亂吃抗生素，他回來道謝"},lose:{txt:"大叔在 Google 給你們門市一顆星：「藥師態度很差」。",eff:{san:-6},tag:"fun",note:"堅持不賣抗生素，換來 Google 一顆星評論"}},
+ {t:"推薦喉糖和保健食品",win:{txt:"業績達標了。大叔三天後喉嚨還是痛。",eff:{perf:4}}}
+ ]},
+{id:"kpi",k:"daily",w:4,when:()=>isR("RPh"),title:"保健食品業績",
+ text:()=>`總部說每位藥師每個月要賣出 50 罐自有品牌的魚油。`,
+ ch:[
+ {t:"做一份很有誠意的衛教單張",p:.55,win:{txt:"客人覺得你很專業，魚油賣了 62 罐。",eff:{perf:8,pro:2},tag:"win",note:"用衛教單張賣出 62 罐魚油"},lose:{txt:"客人看完單張，覺得他不需要吃魚油。",eff:{perf:-3},tag:"fun",note:"衛教單張寫得太誠實，客人決定不買魚油"}},
+ {t:"自己買 10 罐補業績",win:{txt:"你家現在有 10 罐魚油。",eff:{money:-1,perf:3},tag:"fun",note:"自掏腰包買 10 罐魚油補業績"}}
+ ]},
+// ---------- 網友真實經驗改編 ----------
+{id:"release",k:"crisis",w:4,when:()=>isR("QA","MFG")&&isT("local","cdmo"),title:"主管請假，LINE 叫你簽放行",
+ text:()=>`這批的檢驗數據你昨天才提出疑問。今天${s.boss}臨時請假，LINE 傳來：「客戶在等，你先簽放行，有事我負責。」但監製藥師的章是你的。`,
+ ch:[
+ {t:"拒簽：「調查結束前不能放行，我們明天一起看數據。」",p:()=>.45+s.st.pro/250,win:{txt:"隔天調查發現是真的有問題。主管默默把那批貨撤了，之後對你客氣很多。",eff:{pro:4,boss:2,perf:6},tag:"win",note:"拒絕在 LINE 上簽放行，後來證明那批真的有問題"},lose:{txt:"貨晚了三天出，主管在全廠會議上說「有人卡住出貨」。",eff:{boss:-12,san:-6},tag:"fail",note:"堅持不簽放行，被主管在全廠會議上點名卡出貨"}},
+ {t:"先簽了，相信主管",p:.55,win:{txt:"這次沒事。但你知道，下次出事的時候章是你蓋的。",eff:{san:-8,boss:4}},lose:{txt:"三個月後客訴回來，稽查時大家都說：「是藥師簽的。」",eff:{perf:-15,san:-15,boss:-5},tag:"fail",note:"聽主管的話先簽放行，出事後變成「是藥師簽的」"}}
+ ]},
+{id:"devver",k:"fun",w:3,when:()=>isR("QA","QC","MFG"),title:"偏差報告的第四個版本",
+ text:()=>`你寫的偏差報告被${s.boss}退了三次。兩天內出現四個版本，每個版本的修改意見都互相矛盾。`,
+ ch:[
+ {t:"把四個版本的修改意見整理成對照表，請主管拍板",p:()=>.4+s.st.pro/250,win:{txt:"主管看了對照表，沉默了一下說：「就用第一版吧。」",eff:{san:2,pro:2},tag:"fun",note:"偏差報告改了四版，最後主管說用第一版"},lose:{txt:"主管：「你在質疑我嗎？」你寫了第五版。",eff:{san:-8,boss:-5}}},
+ {t:"照改，交第五版",win:{txt:"最後送出去的版本，跟你兩天前寫的第一版一模一樣。署名是主管。",eff:{san:-8,perf:2},tag:"fun",note:"改了五版的偏差報告，最終版和第一版一模一樣，署名是主管"}}
+ ]},
+{id:"nomail",k:"fun",w:2,when:()=>isT("local"),title:"「你為什麼要寄 email？」",
+ text:()=>`你把會議決議寫成 email 寄給${s.boss}，想留個紀錄。主管直接走到你座位：「有事當面講就好，你寄 email 是什麼意思？」`,
+ ch:[
+ {t:"「這樣稽核時才有書面紀錄。」",p:()=>.4+s.st.pro/300,win:{txt:"主管愣了一下，後來部門開始用 email 留紀錄了。",eff:{pro:3,perf:3},tag:"win",note:"在沒有 email 文化的藥廠，推動了書面紀錄"},lose:{txt:"主管：「我們這裡不需要這種東西。」",eff:{boss:-6,san:-4}}},
+ {t:"道歉，改用口頭報告，自己偷偷記在筆記本",win:{txt:"你的筆記本後來在一次查核救了你一命。",eff:{san:-2,pro:2},tag:"fun",note:"主管不准寄 email，只好自己偷偷寫工作日誌"}}
+ ]},
+{id:"weigh",k:"daily",w:3,when:()=>isR("QA","MFG")&&isT("local"),title:"「藥師要在現場監督秤料」",
+ text:()=>`品保主管說法規課上講過，藥師一定要全程在現場看秤料。今天有 40 種原料要秤。`,
+ ch:[
+ {t:"去秤料室待一整天",win:{txt:"你看完了 40 種原料，桌上的文件堆成一座小山。",eff:{hp:-4,perf:2,san:-6},tag:"fun",note:"為了監督秤料，在秤料室站了一整天"}},
+ {t:"提議用雙人覆核和電子秤紀錄取代全程監督",p:()=>.35+s.st.pro/250,win:{txt:"主管被說服了，你每天多出三個小時做真正的品保工作。",eff:{perf:8,pro:3},tag:"win",note:"用雙人覆核取代藥師全程監督秤料"},lose:{txt:"主管：「你懂還是我懂？」",eff:{boss:-6}}}
+ ]},
+{id:"nhi",k:"crisis",w:4,when:()=>isR("MR","PM")||(isT("mnc")&&isR("RA","MSL")),title:"健保藥價又調降了",
+ text:()=>`今年的藥價調整公告出來，你負責的抗生素健保價又被砍了 12%。這支藥剛上市時一劑超過一千元，現在不到五十元。`,
+ ch:[
+ {t:"轉攻自費市場和新適應症",p:()=>.35+s.st.net/220,win:{txt:"你找到一群需要自費劑型的病人，業績反而成長。",eff:{perf:10,net:4},tag:"win",note:"健保砍價後轉攻自費市場，業績反而成長"},lose:{txt:"自費市場太小，總部開始評估這條產品線要不要撤出台灣。",eff:{perf:-6,san:-8},tag:"fail",note:"負責的產品被健保砍價，總部評估撤出台灣"}},
+ {t:"繼續跑醫院，用量補價差",win:{txt:"你多跑了 30% 的拜訪，業績持平。健保明年還會再砍。",eff:{hp:-6,perf:3,san:-4}}}
+ ]},
+{id:"reloc",k:"career",w:3,when:()=>isR("MR")&&isT("mnc"),title:"區域又調動了",
+ text:()=>`業績沒成長，${s.boss}宣布調整區域：「讓大家熟悉不同醫院的生態。」你剛跟北部醫學中心的醫師混熟，下個月要改跑中南部。`,
+ ch:[
+ {t:"接受，重新開始經營新區域",p:.5,win:{txt:"新區域的主任很欣賞你，半年後業績第一。",eff:{net:6,perf:8,hp:-4},tag:"win",note:"被調區後，半年做到區域業績第一"},lose:{txt:"半年後，區域又調了。",eff:{san:-8,hp:-4},tag:"fun",note:"區域「半年一小輪、一年一大換」"}},
+ {t:"爭取留在原區域",p:()=>.3+s.st.boss/200,win:{txt:"主管同意了，但你要多扛 15% 的業績。",eff:{perf:4,san:-3}},lose:{txt:"主管：「這是公司的決定。」",eff:{boss:-5,san:-6}}}
+ ]},
+{id:"probation",k:"crisis",w:5,once:true,when:()=>isR("MR")&&s.coYears<=1&&isT("local"),title:"試用期：每天要跑十家",
+ text:()=>`試用期三個月只領底薪三萬，業績獎金要過試用期才一次補發。公司規定每天拜訪 8 到 10 家，包含陌生開發。你還沒買車，每天騎機車在大太陽下跑。`,
+ ch:[
+ {t:"咬牙撐到試用期結束，領那筆補發獎金",win:{txt:"你撐過去了，補發的獎金拿去頭期款買了一台二手車。",eff:{hp:-8,san:-6,money:4,net:5},tag:"win",note:"騎機車撐過業務試用期，用獎金買了第一台車"}},
+ {t:"整理客戶名單，先跑高潛力的藥局和診所",p:()=>.45+s.st.pro/250,win:{txt:"你的拜訪轉換率是同期第一，主管說你很有方法。",eff:{perf:8,net:6,hp:-3},tag:"win",note:"試用期用名單分析，拜訪轉換率同期第一"},lose:{txt:"主管：「規定是十家，你今天只跑六家。」",eff:{boss:-6,san:-5}}}
+ ]},
+{id:"ib",k:"daily",w:4,when:()=>isR("CRA","MSL"),title:"三天後啟動訪視，600 頁英文要看完",
+ text:()=>`新案子要做 site initiation visit。試驗計畫書加主持人手冊共 600 頁英文，三天後你要在主持人面前講解，還可能被醫師問倒。`,
+ ch:[
+ {t:"熬夜把 protocol 讀熟，自己做 Q&A 小抄",p:()=>.45+s.st.pro/200,win:{txt:"醫師問了五個刁鑽問題，你全部答得出來。",eff:{pro:6,perf:6,hp:-5},tag:"win",note:"三天讀完 600 頁英文試驗計畫書，被醫師問了五題全部答出"},lose:{txt:"醫師問到併用藥禁忌，你翻了三分鐘手冊。",eff:{san:-8,perf:-2},tag:"fun",note:"啟動訪視時被醫師問倒，當場翻了三分鐘手冊"}},
+ {t:"只讀摘要和流程圖，其他現場再說",p:.4,win:{txt:"醫師很忙，沒問什麼問題。",eff:{san:2}},lose:{txt:"醫師：「你們公司派來的人連計畫書都沒讀？」",eff:{perf:-8,net:-4},tag:"fail",note:"沒讀完試驗計畫書，被醫師當場質疑"}}
+ ]},
+{id:"tcon",k:"fun",w:3,when:()=>isT("mnc","cro")||isR("CRA","PV"),title:"晚上十點的跨國會議",
+ text:()=>`總部在美國，每週三晚上十點固定開 global TC。你每天收 30 封 email、寫 20 封，今天還沒回完。`,
+ ch:[
+ {t:"開視訊但關鏡頭，一邊敷面膜一邊聽",p:.75,win:{txt:"沒人發現。你的皮膚狀況是部門裡最好的。",eff:{san:4},tag:"fun",note:"在跨國電話會議上關鏡頭敷面膜"},lose:{txt:"主持人突然點名：「Taiwan, any update?」你面膜掉進鍵盤裡。",eff:{san:-4,perf:-2},tag:"fun",note:"跨國會議被點名，面膜掉進鍵盤"}},
+ {t:"爭取改成亞太時區友善的時段",p:()=>.3+s.st.net/250,win:{txt:"總部同意輪流換時段，亞太同事都很感謝你。",eff:{net:8,san:6},tag:"win",note:"爭取到跨國會議輪流換時段"},lose:{txt:"總部回：「We all have to make sacrifices.」",eff:{san:-5}}}
+ ]},
+{id:"wishjd",k:"fun",w:3,when:()=>s.level>=1&&isT("local","cdmo","bio"),title:"職缺內容變成許願池",
+ text:()=>`公司要補一個組長的缺，人資請你幫忙看 JD：分析方法確效、OOS 調查、日常檢驗、帶 8 個人、管實驗室、應付查廠、順便兼研發。你發現這就是你現在的工作。`,
+ ch:[
+ {t:"建議拆成兩個職缺",p:()=>.35+s.st.boss/200,win:{txt:"公司真的多開了一個缺，你的工作量少了一半。",eff:{san:10,perf:3},tag:"win",note:"成功把「許願池」職缺拆成兩個人做"},lose:{txt:"人資：「預算只有一個人。」職缺照原樣刊登，三個月都沒人來面試。",eff:{san:-6},tag:"fun",note:"公司開出許願池職缺，三個月沒人來面試"}},
+ {t:"幫忙潤稿，讓它看起來不像許願池",win:{txt:"新人來了，做了兩週就離職，留言說「跟 JD 寫的一樣多」。",eff:{san:-4},tag:"fun",note:"幫忙潤飾的職缺，新人兩週就離職"}}
+ ]},
+{id:"dcard",k:"fun",w:2,once:true,title:"你在 Dcard 的心得文被公司看到了",
+ text:()=>`你匿名在 Dcard 寫了一篇面試和薪資心得，被推爆了。某天${s.boss}在會議上說：「最近網路上有些文章，大家發文要注意保密喔。」然後看了你一眼。`,
+ ch:[
+ {t:"若無其事，繼續低頭做筆記",p:.6,win:{txt:"主管沒再追究。你的文章已經被收進精華區。",eff:{san:-2,net:3},tag:"fun",note:"匿名心得文被推爆，主管在會議上意有所指"},lose:{txt:"人資約你喝咖啡，聊了一小時「資訊安全」。",eff:{boss:-8,san:-6},tag:"fun",note:"匿名心得文被公司認出，被人資約去聊資訊安全"}},
+ {t:"當天晚上把文章刪掉",win:{txt:"文章刪了，但已經被轉貼到 PTT 了。",eff:{san:-5},tag:"fun",note:"刪了 Dcard 文章，但早就被轉貼到 PTT"}}
+ ]},
+{id:"bonus3",k:"fun",w:3,when:()=>isT("local"),title:"三節獎金",
+ text:()=>`人力銀行上寫著「年終、三節獎金」。端午節到了，你打開薪資單：三節獎金 500 元，備註「依考績發放」。`,
+ ch:[
+ {t:"去問人資年終怎麼算",p:.4,win:{txt:"人資說今年營收不錯，年終保障一個月。",eff:{san:3},tag:"fun",note:"端午節三節獎金領到 500 元"},lose:{txt:"人資：「年終看老闆。」今年年終不到半個月。",eff:{san:-8,money:-2},tag:"fail",note:"三節獎金 500 元，年終不到半個月"}},
+ {t:"拿 500 元請同事喝手搖",win:{txt:"剛好夠買六杯半糖少冰。",eff:{net:4,san:2},tag:"fun",note:"用 500 元三節獎金請同事喝手搖飲"}}
+ ]},
+{id:"freeze",k:"crisis",w:3,when:()=>isT("mnc"),title:"人事凍結，遇缺不補",
+ text:()=>`亞太區宣布今年人事凍結。隔壁同事離職了，他的兩個產品線要由你接手。`,
+ ch:[
+ {t:"接下來，順便要求職稱和加薪",p:()=>.3+s.perf/80,win:{txt:"主管幫你爭取到「資深」頭銜和 8% 調薪。",eff:{perf:8,san:-6},tag:"win",note:"人事凍結期間接下同事業務，換到調薪",raise:.08},lose:{txt:"「今年凍結，加薪也凍結喔。」",eff:{perf:6,san:-10},tag:"fail",note:"人事凍結期間一個人做兩個人的事，加薪也凍結"}},
+ {t:"只接一半，另一半寫信請主管排優先順序",win:{txt:"主管不太開心，但你保住了下班時間。",eff:{boss:-4,san:2}}}
+ ]},
+{id:"gradschool",k:"career",w:14,when:()=>!s.master&&!s.study&&s.focus==="learn"&&s.age<=48,title:"研究所招生簡章寄來了",
+ text:()=>`你這一年都在進修，${comp().p?.includes("edu")?"公司還有進修補助，":""}學長姐說：「想做 MSL 或往外商醫學部走，碩士幾乎是門票。」研究所招生開始了。`,
+ ch:[
+ {t:"報考在職專班，邊工作邊讀（約三年）",p:()=>.45+s.st.pro/220,
+  win:{txt:"你考上了在職專班！之後只要年度重心放在「進修充電」，每年都會往畢業前進一步；選其他重心也會慢慢前進，但比較慢。",eff:{pro:3,san:-2},tag:"win",note:"考上在職碩士專班",then:()=>{s.study={y:0}}},
+  lose:{txt:"筆試差了幾分，備取沒遞補上。明年再試試？",eff:{san:-5},tag:"fail",note:"報考在職碩士落榜"}},
+ {t:"辭職，全職讀兩年碩士",p:()=>.5+s.st.pro/200,
+  win:{txt:"你考上了！遞出辭呈的那一刻，主管說：「讀完記得回來喔。」你笑笑沒回答。",eff:{pro:4,san:6},tag:"win",note:"辭職全職回學校讀碩士",then:()=>{s.fullGrad=true}},
+  lose:{txt:"沒考上。還好辭呈還沒遞出去。",eff:{san:-5},tag:"fail",note:"想全職讀碩士但落榜"}},
+ {t:"先不要，繼續累積實務經驗",win:{txt:"你決定先把手上的工作做好，研究所之後再說。",eff:{perf:2}}}
+ ]},
+{id:"master",k:"career",w:4,once:true,when:()=>!s.master&&!s.study&&s.focus!=="learn"&&s.careerYears>=2&&s.careerYears<=7,title:"要不要回去讀碩士？",
+ text:()=>`你發現想去外商、做 RA 或當 MSL，職缺大多寫著「碩士以上」。同事說：「不讀也可以，只是會慢一點。」`,
+ ch:[
+ {t:"報考在職專班，邊工作邊讀",p:()=>.5+s.st.hp/300,win:{txt:"你考上在職專班了！接下來三年，下班後和週末都要上課。（把年度重心設成「進修充電」讀得最快）",eff:{pro:3,san:-3},tag:"win",note:"考上在職碩士專班",then:()=>{s.study={y:0}}},lose:{txt:"筆試差了幾分，備取第五名，沒有遞補上。",eff:{san:-6},tag:"fail",note:"報考在職碩士落榜"}},
+ {t:"不讀，靠經驗和跳槽往上爬",win:{txt:"你決定用年資換資歷。",eff:{net:3}}}
+ ]},
+{id:"burnout_mr",k:"career",w:3,once:true,when:()=>isR("MR")&&s.age>=46,title:"業務是透支未來的行業",
+ text:()=>`新的業務處長上任，第一季全區業績少了幾千萬。會議室的氣氛很差，有人小聲說：「這次要開刀了。」你今年 ${s.age} 歲。`,
+ ch:[
+ {t:"主動申請轉調行銷或訓練部門",p:()=>.35+s.st.net/220,win:{txt:"你轉任業務訓練經理，把二十年的經驗教給新人。",eff:{san:8,perf:4},tag:"win",note:"資深業務轉任訓練經理"},lose:{txt:"沒有缺。你回去繼續跑醫院。",eff:{san:-6}}},
+ {t:"拚一季給新處長看",p:()=>.3+s.perf/60,win:{txt:"你做出全區第二，新處長記住你的名字了。",eff:{perf:10,hp:-8},tag:"win",note:"46 歲以上業務在新處長上任後拚出全區第二"},lose:{txt:"你的名字出現在組織調整名單上。",eff:{san:-10},then:()=>{s.forceLayoff=true}}}
+ ]},
+// ---------- 公司層級 ----------
+{id:"merge",k:"crisis",w:2,once:true,when:()=>isT("local","bio","cdmo")&&s.careerYears>=6,title:"公司被併購",
+ text:()=>`新聞快訊：一家跨國藥廠宣布收購${comp().n}。全公司都在群組裡猜誰會被留下來。`,
+ ch:[
+ {t:"積極參與整合專案，爭取在新組織的位置",p:()=>.4+(s.st.pro+s.st.net)/400,win:{txt:"你被留下來，職級還往上調了一階。",eff:{perf:6,san:-4},tag:"win",note:"公司被併購後在新組織升了一階",then:()=>{s.level=Math.min(8,s.level+1)}},lose:{txt:"你被列在「組織調整」名單上。",eff:{san:-10},then:()=>{s.forceLayoff=true}}},
+ {t:"低調做事，等結果",p:.55,win:{txt:"你被留下來了，但多了三個要匯報的對象。",eff:{san:-6}},lose:{txt:"你被列在「組織調整」名單上。",eff:{san:-10},then:()=>{s.forceLayoff=true}}}
+ ]},
+// ---------- 跨產業職場小劇場（PTT／Dcard 常見題材改編） ----------
+{id:"backseat",k:"fun",w:2,title:"主管把你調到他正前方",
+ text:()=>`辦公室重新排位，${s.boss}說「方便討論」，把你調到他正前方 50 公分。沒有隔板，他一抬頭就能看到你的螢幕，像一尊背後靈。`,
+ ch:[
+ {t:"買一個超大螢幕防窺片＋桌上放仙人掌",p:.35,
+  win:{txt:"防窺片對正後方完全沒用，但仙人掌意外成為主管最愛的話題。你們的關係變好了。",eff:{boss:5,san:2},tag:"fun",note:"背後靈主管沒擋住，但仙人掌成了破冰神器"},
+  lose:{txt:"主管：「你那個防窺片是在防我嗎？」",eff:{boss:-5,san:-4},tag:"fun",note:"在主管正前方貼防窺片，被問「是在防我嗎」"}},
+ {t:"把螢幕永遠開著 SOP 和 Excel，認真當模範生",win:{txt:"你連逛蝦皮都不敢。年中考核：「工作態度積極」。你的靈魂少了一塊。",eff:{perf:5,boss:4,san:-8}}},
+ {t:"跟主管說：「其實我坐這裡比較緊張，效率會變差。」",p:()=>.3+s.st.boss/250,
+  win:{txt:"主管愣了一下，把座位換給了實習生。實習生用眼神殺了你。",eff:{san:7,net:-2},tag:"fun",note:"成功把背後靈座位讓給實習生"},
+  lose:{txt:"主管：「緊張就對了，人要有壓力才會成長。」",eff:{san:-6,boss:-2}}}
+ ]},
+{id:"sunbian",k:"fun",w:3,title:"「你等一下『順便』幫我…」",
+ text:()=>`${s.boss}的口頭禪是「順便」。順便整理客戶合約、順便更新雲端表格、順便包一下尾牙禮物。你提早做完份內工作，換來的是更多「順便」。`,
+ ch:[
+ {t:"笑著接下，順便全部做完",win:{txt:"主管很滿意，然後順便又給了你三件事。你的「順便」已經排到下個月。",eff:{boss:5,perf:3,san:-8,hp:-3},tag:"fun",note:"主管的「順便」排到下個月"}},
+ {t:"「好啊，那我手上的 A 案要延後，您決定優先順序？」",p:()=>.4+s.st.pro/300+s.level*.03,
+  win:{txt:"主管想了想：「那這個我請別人好了。」你學會了職場最強咒語：請您排優先順序。",eff:{san:6,boss:1},tag:"win",note:"用「請您排優先順序」擋下主管的順便文化"},
+  lose:{txt:"主管：「兩個都很重要啊，你加油。」",eff:{san:-6,perf:2}}},
+ {t:"故意做慢一點，讓主管下次找別人",p:.45,
+  win:{txt:"三次之後，主管開始找隔壁的新人「順便」。你感到一絲愧疚，然後準時下班。",eff:{san:6,boss:-2},tag:"fun",note:"順便的工作故意做慢，成功轉移給新人"},
+  lose:{txt:"主管：「你是不是最近能力退步了？」考核上多了一句評語。",eff:{boss:-7,perf:-3}}}
+ ]},
+{id:"sharebonus",k:"fun",w:2,when:()=>s.level>=1,title:"主管在會議上「建議」你分享獎金",
+ text:()=>`你因為專案表現領到一筆額外獎金。部門會議上，${s.boss}當眾說：「這次大家都有幫忙，我建議你可以拿一點出來感謝一下同事喔～」全場看向你。`,
+ ch:[
+ {t:"「好啊！我請大家喝手搖！」",win:{txt:"二十杯半糖少冰，花掉獎金的十分之一。大家很開心，主管很滿意。",eff:{net:6,boss:3,money:-.2},tag:"fun",note:"被主管當眾「建議」分享獎金，請了全部門手搖"}},
+ {t:"會後私下找處長反映，請他重新分配",p:()=>.35+s.st.net/250,
+  win:{txt:"處長覺得這樣不妥，私下提醒了你的主管。之後再也沒有類似的「建議」。",eff:{san:5,boss:-3,net:2},tag:"win",note:"私下反映被要求分獎金，處長出面制止"},
+  lose:{txt:"處長：「這種小事你們自己處理就好。」你的主管知道你去告狀了。",eff:{boss:-10,san:-6}}},
+ {t:"微笑裝傻：「好的，我會好好感謝大家的❤️」然後什麼也沒做",p:.5,
+  win:{txt:"大家很快就忘了這件事。錢包完好無缺。",eff:{san:3,money:.1}},
+  lose:{txt:"茶水間開始流傳「某人很會吃獨食」。",eff:{net:-6,san:-4},tag:"fun",note:"獎金沒分，被茶水間封為「吃獨食的人」"}}
+ ]},
+{id:"mlm",k:"fun",w:2,title:"同事上班時間拉直銷",
+ text:()=>{s._c=nm();return `${s._c}最近加入某保健品直銷，上班時間都在打電話衝業績，自己的工作丟給大家。今天他把一罐「量子益生菌」放在你桌上：「你是學藥的，一定懂它的好。」`},
+ ch:[
+ {t:"拿出專業，逐條唸成分表跟法規給他聽",p:()=>.4+s.st.pro/250,
+  win:{txt:"你從食品廣告不得宣稱療效講到「量子」根本不是一種菌。他默默收回那罐益生菌。",eff:{pro:3,san:5},tag:"win",note:"用藥學專業和廣告法規，當場拆解同事的量子益生菌"},
+  lose:{txt:"他：「你們藥廠就是怕天然的東西搶生意。」之後在群組傳了五篇養生文章給你。",eff:{san:-5},tag:"fun",note:"拆解直銷產品失敗，被傳了五篇養生文"}},
+ {t:"禮貌婉拒，然後默默把他的工作做完",win:{txt:"他的直銷業績達標升級了。你的工作量也升級了。",eff:{perf:3,san:-7,hp:-2}}},
+ {t:"跟主管反映他的工作都沒做",p:.5,
+  win:{txt:"主管約談了他。原來他的上線就是…主管的老婆。你決定不再追問。",eff:{san:-2,boss:-2},tag:"fun",note:"檢舉同事上班拉直銷，發現上線是主管的老婆"},
+  lose:{txt:"主管：「大家都是同事，不要那麼計較。」他順手送了你一罐益生菌。",eff:{san:-4}}}
+ ]},
+{id:"copycat",k:"fun",w:2,title:"同事變成大主管的複製人",
+ text:()=>{s._c=nm();return `${s._c}最近非常上進，完全模仿大主管：一樣的口頭禪「我們回到初衷」、一樣的手勢、一樣的冷笑話，連襯衫顏色都一樣。跟他開會像在跟大主管的盜版開會。`},
+ ch:[
+ {t:"不說破，看戲就好",win:{txt:"某天大主管看到他，愣了三秒：「你這件衣服不錯。」辦公室的空氣凝結了。",eff:{san:5},tag:"fun",note:"看同事完美模仿大主管，被本尊撞見"}},
+ {t:"偷偷學他，反正有用",p:.35,
+  win:{txt:"你也開始說「回到初衷」，大主管覺得你們部門很有共識。年終多了 0.3 個月。",eff:{boss:4,money:.3,san:-3},tag:"fun",note:"跟著同事一起模仿大主管，年終多了 0.3 個月"},
+  lose:{txt:"大主管：「你們部門怎麼講話都一個樣？很像在演戲。」",eff:{boss:-4,san:-3}}},
+ {t:"私下提醒他：「你最近有點太像了啦。」",p:()=>.4+s.st.net/300,
+  win:{txt:"他嚇了一跳：「真的嗎？我自己都沒發現。」你們變成好朋友。",eff:{net:5,san:2}},
+  lose:{txt:"他用大主管的冷笑聲回你：「呵，你不懂。」",eff:{net:-3,san:-3},tag:"fun",note:"提醒同事別模仿大主管，被回以大主管的招牌冷笑"}}
+ ]},
+{id:"100calls",k:"fun",w:2,title:"休假日醒來，LINE 有 100 通未接",
+ text:()=>{s._c=nm();return `你排休在家睡到中午，手機開了勿擾。醒來一看：${s._c}從早上七點開始打了 107 通 LINE 給你，因為他發燒想找人代班。`},
+ ch:[
+ {t:"回撥說明：「我休假當天沒辦法，前一天說都好商量。」",p:.6,
+  win:{txt:"他其實已經找到人了，只是想跟你確認。主管也沒說什麼。你重新躺回床上。",eff:{san:3}},
+  lose:{txt:"他回：「好吧……」之後在群組裡對你的訊息都只按讚不回話。",eff:{net:-4,san:-4},tag:"fun",note:"休假被 LINE 打了 107 通沒去代班，被同事冷處理"}},
+ {t:"嘆口氣，換衣服去公司",win:{txt:"你救了全組。主管說下次會補你一天假，然後就忘了。",eff:{boss:4,net:4,san:-8,hp:-4},tag:"fun",note:"休假日被叫去代班，主管答應補假後就忘了"}},
+ {t:"截圖 107 通未接，貼到 PTT 問大家",p:.5,
+  win:{txt:"文章上了熱門，推文一面倒支持你。你覺得被療癒了。",eff:{san:8},tag:"fun",note:"把 107 通未接截圖發到 PTT，推文一面倒挺你"},
+  lose:{txt:"同事看到了那篇文章。辦公室氣氛降到冰點。",eff:{net:-8,san:-5},tag:"fun",note:"PTT 發文抱怨同事，結果被本人看到"}}
+ ]},
+{id:"translate",k:"fun",w:2,when:()=>isT("mnc","cdmo","bio"),title:"尾牙被拉上台當口譯",
+ text:()=>`今年尾牙邀請了日本合作夥伴的社長。福委會知道你英日文都會，請大主管出面：「為了公司國際形象，你上台幫忙翻譯致詞吧！」台下有三百人。`,
+ ch:[
+ {t:"硬著頭皮上台",p:()=>.35+s.st.pro/300+s.st.net/400,
+  win:{txt:"社長講了一個日式冷笑話，你即興翻成台語梗，全場爆笑。社長說下次合作指定要你。",eff:{net:10,boss:6,san:3},tag:"win",note:"尾牙即興口譯把日本社長的冷笑話翻成台語梗，全場爆笑"},
+  lose:{txt:"緊張到把「感謝各位」翻成「對不起各位」。社長一直鞠躬回禮。",eff:{net:3,san:-7},tag:"fun",note:"尾牙口譯緊張到把「感謝」翻成「對不起」"}},
+ {t:"推薦更適合的同事去",p:.5,win:{txt:"同事表現得很好，請你喝了一杯咖啡致謝。",eff:{net:3}},lose:{txt:"同事也拒絕了。最後是大主管自己用 Google 翻譯上台。",eff:{boss:-4,san:2},tag:"fun",note:"推掉尾牙口譯，大主管只好拿 Google 翻譯上台"}},
+ {t:"「我要另外領口譯費喔。」",p:.3,
+  win:{txt:"公司真的給了五千元紅包。你成為業界口譯行情的守護者。",eff:{money:.5,san:4},tag:"fun",note:"尾牙口譯成功談到五千元紅包"},
+  lose:{txt:"大主管：「同事之間談錢就傷感情了。」",eff:{boss:-6}}}
+ ]},
+{id:"luckydraw",k:"fun",w:2,title:"尾牙抽中五位數大獎之後",
+ text:()=>{s._c=nm();return `你在尾牙抽中五萬元現金！你請了全部門飲料，但${s._c}私訊你：「抽到特別獎都不吃紅，會不會做人很重要喔。最近弄你滿剛好的。」`},
+ ch:[
+ {t:"回：「我已經請飲料了，不要只想凹人。」然後封鎖",win:{txt:"他轉戰臉書私訊，最後開價 500 元。你把所有對話截圖存好。",eff:{money:5,net:-3,san:2},tag:"fun",note:"尾牙抽中五萬，同事私訊討分紅還開價 500 元"}},
+ {t:"截圖給 HR，反映職場霸凌",p:.6,
+  win:{txt:"HR 約談了他。他私下跟你道歉，從此繞路走。",eff:{money:5,san:4},tag:"win",note:"同事討尾牙分紅還威脅，截圖交給 HR 處理"},
+  lose:{txt:"HR：「大家開心就好，你要不要就給他一點？」",eff:{money:4.5,san:-6},tag:"fun",note:"同事討分紅，HR 竟然勸你給一點"}},
+ {t:"請部門吃一頓高級燒肉，堵住所有人的嘴",win:{txt:"燒肉很好吃。花掉八千，但部門裡再也沒人說你不會做人。",eff:{money:4.2,net:8,hp:-1}}}
+ ]},
+{id:"trip",k:"fun",w:2,title:"不去員工旅遊，要自己請假？",
+ text:()=>`公司員工旅遊辦在平日，你未滿一年要自費。你說不去，HR 回：「不去的人當天不能進公司，要自己請特休喔。」`,
+ ch:[
+ {t:"翻出勞基法跟 HR 理論",p:()=>.4+s.st.pro/400,
+  win:{txt:"HR 查了一下，改口說可以留在公司「留守」。你一個人享受了安靜的辦公室和整台冷氣。",eff:{san:8,perf:2},tag:"win",note:"不去員旅被要求請假，搬出勞基法換來一整天安靜的辦公室"},
+  lose:{txt:"HR：「這是公司文化，大家都有去。」你的名字被記住了。",eff:{boss:-4,san:-4}}},
+ {t:"算了，自費去",win:{txt:"三天兩夜，花了一萬二，被迫在遊覽車上唱了兩首歌。",eff:{money:-1.2,net:6,san:-3},tag:"fun",note:"自費參加員旅，在遊覽車上被逼唱了兩首歌"}},
+ {t:"乾脆請特休去別的地方玩",win:{txt:"同事在群組發員旅照片的同時，你在花蓮看海。",eff:{san:9,net:-2},tag:"fun",note:"不去員旅改請特休，同事吃合菜時你在花蓮看海"}}
+ ]},
+{id:"linename",k:"fun",w:2,when:()=>isR("MR","PM","RPh")||isT("chain"),title:"公司規定 LINE 名稱與頭像",
+ text:()=>`公司新規定：LINE 名稱一律改成「${comp().n}-你的名字」，頭像要換成套上公司 logo 的形象照。一天之內全辦公室都改完了，只剩你。`,
+ ch:[
+ {t:"乖乖改，順便把私人群組全部靜音",win:{txt:"你的高中同學群組看到你的新頭像，以為你被盜帳號了。",eff:{boss:3,san:-5},tag:"fun",note:"LINE 頭像改成公司形象照，被同學以為帳號被盜"}},
+ {t:"申辦一支公務門號，開第二個 LINE",win:{txt:"從此下班把公務機關進抽屜。這是你今年最好的投資。",eff:{money:-.3,san:8},tag:"win",note:"辦了公務門號，下班把公務機關進抽屜"}},
+ {t:"拖著不改，看看會怎樣",p:.5,
+  win:{txt:"三個月後公司忘了這條規定。新來的人都不知道有這件事。",eff:{san:4}},
+  lose:{txt:"主管在群組 tag 你：「全公司只剩你還沒改喔～」",eff:{boss:-5,san:-5},tag:"fun",note:"拖著不改 LINE 頭像，被主管在群組公開 tag"}}
+ ]},
+{id:"pet",k:"fun",w:2,title:"老闆的愛寵",
+ text:()=>{s._c=nm();return `${s._c}每天上班就開始逛網拍、玩交友軟體，客戶訊息都是你在回。但他很會在群組浮誇吹捧老闆，老闆說他「假日跟颱風天都自願來加班，很認真」。`},
+ ch:[
+ {t:"默默把自己的產出做好，數字會說話",p:()=>.4+s.st.pro/250,
+  win:{txt:"年度考核時，主管看了系統紀錄，發現 80% 的單都是你接的。你升了一階。",eff:{perf:8,boss:5},tag:"win",note:"老闆的愛寵只會吹捧，年度考核數字幫你說話",then:()=>{s.level=Math.min(8,s.level+1)}},
+  lose:{txt:"考核結果他拿 A，你拿 B。理由是「他比較積極」。",eff:{san:-10,boss:-3},tag:"fun",note:"做最多事的你拿 B，會吹捧的愛寵拿 A"}},
+ {t:"加入吹捧，在群組發「老闆英明🙏」",p:.5,
+  win:{txt:"老闆回了一個大拇指。原來這麼簡單。",eff:{boss:5,san:-4},tag:"fun",note:"在群組跟著吹捧老闆「英明」，老闆回了大拇指"},
+  lose:{txt:"愛寵立刻回了一篇三百字的吹捧文，把你的訊息洗掉了。",eff:{san:-5},tag:"fun",note:"想跟愛寵比吹捧，被三百字長文洗版"}},
+ {t:"開始投履歷",win:{txt:"你打開了 104。這不是逃避，是策略性撤退。",eff:{san:4,net:2},tag:"fun",note:"受不了老闆的愛寵，打開了 104"}}
+ ]},
+{id:"drinkshop",k:"fun",w:2,when:()=>s.coYears<=2,title:"才剛到職，同事就約你合夥開店",
+ text:()=>{s._c=nm();return `跟你同梯進來的${s._c}，每天午餐都在聊他朋友要開手搖飲店，細節越講越多：「成本很低，你出 30 萬就能當股東。」`},
+ ch:[
+ {t:"「我的錢都卡在定存，不好意思。」",win:{txt:"他轉而找下一個新人。半年後聽說那間店倒了。",eff:{san:3},tag:"fun",note:"新同事找合夥開飲料店，婉拒後聽說半年就倒了"}},
+ {t:"出於好奇，聽他講完營運計畫",p:.2,
+  win:{txt:"沒想到計畫還挺認真的。你投了 5 萬當小股東，每年領到一點分紅。",eff:{money:-5,san:2,net:3},tag:"fun",note:"真的投資了同事的手搖店，竟然有分紅",then:()=>{s.money+=7}},
+  lose:{txt:"你被說服投了 10 萬。三個月後，他離職了，店也沒開。",eff:{money:-10,san:-10},tag:"fun",note:"被同梯同事說服投資 10 萬手搖店，結果人跟錢都不見"}},
+ {t:"午餐開始找藉口自己吃",win:{txt:"你發現一個人吃飯其實很舒服。還順便發現了公司附近最好吃的麵店。",eff:{san:5,net:-1}}}
+ ]},
+{id:"leavecurse",k:"fun",w:2,title:"每次請假必出大事",
+ text:()=>`你終於請了三天特休去日本。第一天在淺草，手機開始震動：專案出事了，職務代理人只回了一句「我不太清楚耶」。`,
+ ch:[
+ {t:"在咖啡廳打開筆電遠端處理",win:{txt:"你在雷門前開了兩小時視訊會議。旅伴已經自己去吃了一蘭拉麵。",eff:{perf:4,boss:3,san:-9},tag:"fun",note:"去日本玩，在雷門前開了兩小時視訊會議"}},
+ {t:"回：「我在國外，請依交接文件處理。」然後關機",p:()=>.45+s.st.pro/300,
+  win:{txt:"回國後發現事情被解決了，原來交接文件寫得夠清楚。你為自己鼓掌。",eff:{san:8},tag:"win",note:"休假時關機，靠完整的交接文件撐過危機"},
+  lose:{txt:"回國第一天，你被叫進會議室：「你知道你不在的時候發生什麼事嗎？」",eff:{boss:-8,san:-6}}},
+ {t:"立刻教代理人每一步怎麼做",p:.6,
+  win:{txt:"代理人學會了，還順便升級成你真正的 backup。下次請假安心多了。",eff:{net:4,san:-2}},
+  lose:{txt:"教了一小時，他說：「那我等你回來再弄好了。」",eff:{san:-8},tag:"fun",note:"休假遠端教職代一小時，他決定等你回來再弄"}}
+ ]},
+{id:"newbie3",k:"fun",w:2,when:()=>s.level>=1,title:"新人做了三天就消失",
+ text:()=>`你花了三天帶新人，從 SOP 講到茶水間冰箱的潛規則。第四天，他沒來，LINE 傳來一句：「我覺得這裡不適合我，謝謝學長姐照顧。」`,
+ ch:[
+ {t:"回：「祝你找到適合的地方！」然後繼續工作",win:{txt:"你的心有點受傷。主管說：「下一個再麻煩你帶喔。」",eff:{san:-3,boss:2}}},
+ {t:"檢討一下是不是自己教太兇",p:.5,
+  win:{txt:"你把教材整理成一份新人手冊。下一個新人撐過了試用期，還說手冊很好用。",eff:{perf:4,net:3,pro:2},tag:"win",note:"新人三天就離職，你把教學整理成新人手冊"},
+  lose:{txt:"你發現他離職的原因是「茶水間的咖啡太難喝」。",eff:{san:2},tag:"fun",note:"新人三天就離職，理由是茶水間的咖啡太難喝"}},
+ {t:"在部門群組發起「下一個能撐幾天」賭盤",p:.4,
+  win:{txt:"大家下注很踴躍，部門氣氛意外地好。新人撐了兩年，你輸了 200 元。",eff:{net:5,san:4},tag:"fun",note:"在部門發起新人能撐幾天的賭盤，結果新人撐了兩年"},
+  lose:{txt:"主管看到了：「你們這樣新人怎麼會想留下來？」",eff:{boss:-6,net:-2}}}
+ ]},
+{id:"lunchmeet",k:"fun",w:3,title:"中午 12:00 的便當會議",
+ text:()=>`${s.boss}發了會議邀請：12:00–13:30「午餐輕鬆聊」，公司提供便當。議程空白。`,
+ ch:[
+ {t:"準時出席，吃免費便當",win:{txt:"「輕鬆聊」變成檢討上一季每個人的 KPI。你的雞腿便當越吃越苦。",eff:{san:-6,boss:3,hp:-1},tag:"fun",note:"參加「午餐輕鬆聊」，結果是一個半小時的 KPI 檢討"}},
+ {t:"回覆：「中午要去看牙醫，可以會後補看會議記錄嗎？」",p:.55,
+  win:{txt:"主管說好。你在附近公園吃了一份安靜的三明治。",eff:{san:6}},
+  lose:{txt:"下週又是一場「午餐輕鬆聊」，這次主管特別確認你的行程。",eff:{san:-4,boss:-3}}},
+ {t:"出席，但提議：「下次可以先給議程嗎？」",p:()=>.35+s.level*.05,
+  win:{txt:"主管開始發議程了。整個部門都感謝你。",eff:{net:6,boss:1},tag:"win",note:"成功讓主管開會前發議程，全部門感謝你"},
+  lose:{txt:"主管：「那下次的議程就你來整理吧。」",eff:{san:-5,perf:1}}}
+ ]},
+{id:"replyall",k:"fun",w:2,title:"手滑按到「全部回覆」",
+ text:()=>`你本來想私訊好同事抱怨：「這個專案時程根本是在許願，誰排的啊？」按下送出後，你發現收件者是「全部回覆」，包含排時程的處長。`,
+ ch:[
+ {t:"立刻用 Outlook 收回郵件",p:.15,
+  win:{txt:"奇蹟發生了，收回成功。你的心臟還在狂跳。",eff:{san:-2}},
+  lose:{txt:"收回失敗，所有人還多收到一封「XXX 想要收回郵件」，更引人注意。",eff:{boss:-8,san:-8,net:2},tag:"fun",note:"抱怨信手滑全部回覆，收回失敗反而更顯眼"}},
+ {t:"將錯就錯，再寄一封有數據的時程分析",p:()=>.35+s.st.pro/250,
+  win:{txt:"處長看完回信：「你說得對，時程延兩週。」你成為部門英雄。",eff:{perf:6,net:8,boss:-2},tag:"win",note:"抱怨信寄錯人，補上數據分析反而說服處長延期"},
+  lose:{txt:"處長回信只有一句：「來我辦公室一趟。」",eff:{boss:-10,san:-8},tag:"fun",note:"抱怨信寄給全部人，被處長叫進辦公室"}},
+ {t:"親自去處長辦公室道歉",p:.6,
+  win:{txt:"處長笑了：「其實我也覺得很趕，是上面要的。」你們莫名成了戰友。",eff:{net:5,san:2}},
+  lose:{txt:"處長原諒了你，但從此開會都會特別問你：「這樣的時程，你覺得是在許願嗎？」",eff:{san:-5,boss:-3},tag:"fun",note:"抱怨信寄給處長，從此開會都被問「是在許願嗎」"}}
+ ]},
+{id:"roach",k:"fun",w:2,title:"對面同事桌上爬出一隻蟑螂",
+ text:()=>{s._c=nm();return `${s._c}的桌上堆滿零食和三週前的飲料杯。今天一隻蟑螂從他的鍵盤底下爬出來，朝你的方向前進。`},
+ ch:[
+ {t:"以 GMP 防蟲防鼠的專業精神處理",p:()=>.45+s.st.pro/300,
+  win:{txt:"你用一張紙一個杯子完美捕獲，還順便寫了一份「辦公室環境衛生改善建議」。行政部採納了。",eff:{pro:2,perf:3,net:3},tag:"win",note:"用 GMP 防蟲精神捕獲辦公室蟑螂，還寫了改善建議"},
+  lose:{txt:"蟑螂起飛了。你的尖叫聲傳到隔壁三個部門。",eff:{san:-6,net:2},tag:"fun",note:"在辦公室抓蟑螂失敗，蟑螂起飛，尖叫聲傳遍三個部門"}},
+ {t:"委婉地跟他說要清桌子",p:.5,
+  win:{txt:"他很不好意思，桌子清乾淨了。還送你一包沒過期的餅乾當謝禮。",eff:{net:3,san:3}},
+  lose:{txt:"他：「又不是我養的。」隔天桌上多了一個新的飲料杯。",eff:{san:-5}}},
+ {t:"默默把座位往後挪 30 公分",win:{txt:"你現在剛好擋住走道。主管經過時看了你一眼。",eff:{san:-2,boss:-1},tag:"fun",note:"為了躲蟑螂把座位往後挪，結果擋住走道"}}
+ ]},
+{id:"groupbuy",k:"fun",w:3,title:"辦公室團購地獄",
+ text:()=>{s._c=nm();return `${s._c}又在群組揪團購了：這週是韓國洋芋片，上週是鹹酥雞，上上週是某網紅的面膜。不跟好像不合群，跟了錢包會哭。`},
+ ch:[
+ {t:"每團都跟，當作社交費",win:{txt:"你成為辦公室人緣最好的人。月底看信用卡帳單時，你決定開始記帳。",eff:{net:7,money:-.5,hp:-2},tag:"fun",note:"辦公室團購每團都跟，人緣變好但信用卡帳單哭了"}},
+ {t:"自己也開一團：媽媽牌手工滷味",p:.45,
+  win:{txt:"滷味大受好評，全公司都在等下一團。你媽媽很開心，你多賺了一點零用錢。",eff:{net:8,money:.3,san:3},tag:"win",note:"在公司開團購賣媽媽的滷味，全公司排隊"},
+  lose:{txt:"有人吃完拉肚子。你在辦公室的稱號變成「滷味殺手」。",eff:{net:-5,san:-4},tag:"fun",note:"在公司開滷味團購，同事吃完拉肚子"}},
+ {t:"已讀不跟",win:{txt:"沒人在意。原來團購本來就不是每個人都要跟。",eff:{san:2}}}
+ ]},
+{id:"aircon",k:"fun",w:2,title:"辦公室冷氣戰爭",
+ text:()=>`辦公室分成兩派：怕熱派要 22 度，怕冷派要 27 度。遙控器每十分鐘換一次主人。今天有人在遙控器上貼了「請勿調整，違者請飲料」。`,
+ ch:[
+ {t:"提議用投票＋折衷 25 度",p:()=>.4+s.st.net/300,
+  win:{txt:"兩派勉強接受，辦公室重回和平。行政部說你很適合當協調者。",eff:{net:6,san:2},tag:"win",note:"以 25 度折衷方案終結辦公室冷氣戰爭"},
+  lose:{txt:"兩派都覺得你在站另一邊。你被兩邊同時冷落。",eff:{net:-5,san:-3},tag:"fun",note:"想調停冷氣戰爭，結果兩派都冷落你"}},
+ {t:"買一件辦公室專用的外套＋一台小電扇",win:{txt:"你成為辦公室裡唯一能適應各種溫度的人。人稱「恆溫動物」。",eff:{money:-.2,san:5},tag:"fun",note:"外套加小電扇，在冷氣戰爭中成為恆溫動物"}},
+ {t:"偷偷把遙控器藏起來",p:.3,
+  win:{txt:"沒人發現是你。辦公室停在 25 度整整一週，大家竟然都沒抱怨。",eff:{san:6},tag:"fun",note:"偷藏冷氣遙控器一週沒被發現"},
+  lose:{txt:"監視器拍到你了。你請了全辦公室飲料。",eff:{money:-.2,net:2,san:-3},tag:"fun",note:"偷藏冷氣遙控器被監視器拍到，請了全辦公室飲料"}}
+ ]},
+{id:"hindsight",k:"fun",w:2,title:"事後諸葛同事",
+ text:()=>{s._c=nm();return `專案出了點小問題。${s._c}在會議上說：「我早就覺得會這樣了。」但他整個專案期間一句話都沒說過。`},
+ ch:[
+ {t:"「那下次你早點講，我們一起避免。」",p:()=>.45+s.st.net/300,
+  win:{txt:"主管點頭：「對，下次有疑慮的請先提出來。」他沉默了。",eff:{boss:3,san:4},tag:"win",note:"一句「那下次早點講」讓事後諸葛同事沉默"},
+  lose:{txt:"他：「我有講啊，你沒聽到而已。」你開始懷疑自己的記憶。",eff:{san:-6},tag:"fun",note:"同事堅稱「我有講啊」，你開始懷疑人生"}},
+ {t:"會後開始把所有討論都寫成會議記錄寄出",win:{txt:"從此以後，每個人的意見都有證據。事後諸葛再也沒出現過。",eff:{perf:3,san:-2,pro:1},tag:"win",note:"開始寄會議記錄，事後諸葛同事從此消失"}},
+ {t:"不理他，專心解決問題",win:{txt:"問題解決了。他在下一次會議說：「還好有我提醒。」",eff:{perf:3,san:-3},tag:"fun",note:"解決完問題，事後諸葛同事說「還好有我提醒」"}}
+ ]},
+{id:"shortage",k:"crisis",w:2,title:"全台大缺藥",
+ text:()=>`某種常用藥全台缺貨，新聞天天報。公司被要求增產，所有部門支援。`,
+ ch:[
+ {t:"主動支援加班",win:{txt:"三個月內增產了兩倍。你在電視新聞的畫面背景出現了兩秒。",eff:{perf:10,hp:-8,san:-4},tag:"win",note:"缺藥危機時支援增產，還上了兩秒電視新聞"}},
+ {t:"守住自己的工作範圍",win:{txt:"你準時下班，但年終考核被寫了「團隊精神待加強」。",eff:{san:3,boss:-6}}}
+ ]}
+];
+
+// ======================= 狀態 =======================
+function newLife(){
+ const school=wpick(SCHOOLS,x=>x.w);
+ const trait=pick(TRAITS), fam=pick(FAMILY);
+ const gpa=clamp(2.4+R()*1.6,2.4,4.0);
+ const tries=R()<.72?1:2;
+ const master=R()<.35;
+ const mfield=master?pick(["臨床藥學研究所","藥學研究所（製劑組）","藥理學研究所","臨床醫學研究所","生技醫藥產業碩士學程"]):null;
+ const extra=(tries-1)+(master?2:0);
+ s={
+  name:nm(),school,trait,fam,gpa:Math.round(gpa*100)/100,tries,master,mfield,
+  age:24+extra,year:2026+extra,startYear:2026+extra,
+  st:{pro:28+school.t*6+Math.round((gpa-3)*12)+rint(0,8),net:rint(30,55),san:rint(60,80),hp:rint(62,85),boss:50},
+  perf:0,money:fam.money,co:null,role:null,level:0,coYears:0,careerYears:0,boss:"",
+  focus:"net",hist:[],log:[],notes:{win:[],fail:[],fun:[]},
+  cnt:{guilt:0,sickOk:0,audit:0,auditWin:0,offers:0,apps:0,hops:0,promos:0,layoffs:0,ot:0},
+  years:[],queue:[],seen:{},done:false,quiz:{ok:0,n:0,wrong:[],seen:{}},peakSal:0,peakLevel:0,raise:0,lot:"NM-"+rint(100000,999999)
+ };
+ for(const [k,v] of Object.entries(trait.eff))s.st[k]=clamp(s.st[k]+v,0,100);
+ if(tries===2)s.st.san=clamp(s.st.san-8,0,100);
+ s.queue=[{type:"grad"}];
+ addLog(`從${school.n}畢業，${tries===1?"一次考過":"第二次才考過"}藥師國考${master?`，又讀了兩年${mfield}`:""}。`,tries===1?"win":"fun",tries===2?"藥師國考考了兩次":null);
+ save();
+}
+function addLog(txt,tag,note){
+ s.log.unshift({age:s.age,txt,tag:tag||""});
+ if(note&&tag&&s.notes[tag])s.notes[tag].push({age:s.age,t:note});
+}
+function applyEff(eff){
+ const d={};
+ for(const [k,v] of Object.entries(eff||{})){
+  if(!v)continue;
+  if(k==="perf"){s.perf=Math.max(0,s.perf+v);d.perf=v}
+  else if(k==="money"){s.money+=v;d.money=v}
+  else {const before=s.st[k];s.st[k]=clamp(s.st[k]+v,0,100);d[k]=s.st[k]-before}
+ }
+ return d;
+}
+function save(){try{localStorage.setItem("niuma-pharma",JSON.stringify(s))}catch(e){}}
+function load(){try{const t=localStorage.getItem("niuma-pharma");if(!t)return null;const o=JSON.parse(t);if(!o||!o.school)return null;return o}catch(e){return null}}
+
+// ======================= 求職 =======================
+const TW={local:3,mnc:3.6,bio:2,cro:1,cdmo:1.1}; // 每一類公司出現的總比重
+function pickCo(){const n={};COMPANIES.forEach(c=>n[c.t]=(n[c.t]||0)+1);return wpick(COMPANIES.map((_,i)=>i),i=>{const t=COMPANIES[i].t;return (TW[t]||0)/n[t]})}
+const RW={MSL:3,PM:2.6,MR:1.4,PV:1.3,CRA:1.3,QA:.8,QC:.8,RA:.9}; // 醫學、行銷職缺加權，避免全是品管法規
+function genPostings(n,ctx){
+ if(s.demo&&ctx==="first"&&s.careerYears===0&&!s.demo.posted){s.demo.posted=true;return DEMO.posts.map(p=>({...p,sal:monthly(p.lv,p.r,p.ci,0)}))}
+ if(s.demo&&ctx==="hop"&&!s.demo.hopPosted){s.demo.hopPosted=true;return DEMO.hop.filter(p=>p.ci!==s.co).map(p=>({...p,sal:Math.max(monthly(p.lv,p.r,p.ci,0),curPay()*(p.r===s.role?1.18:1.08))}))}
+ const out=[],used=new Set();
+ let guard=0;
+ while(out.length<n&&guard++<200){
+  const ci=pickCo(),c=COMPANIES[ci];
+  if(c.t==="chain")continue;
+  if(ctx!=="first"&&ci===s.co&&R()<.8)continue;
+  const r=(ctx!=="first"&&s.role&&c.r.includes(s.role)&&R()<.75)?s.role:wpick(c.r,x=>RW[x]||1),ro=ROLES[r]; // 獵頭多半找同職位
+  if(ro.senior&&s.careerYears<ro.senior)continue;
+  if(ro.master&&!s.master)continue;
+  if(used.has(ci+r))continue;used.add(ci+r);
+  let lv=0;
+  if(ctx!=="first"){lv=r===s.role?s.level+(R()<.5?1:0):Math.max(0,s.level-1);if(ro.senior&&lv<2)lv=Math.max(lv,2);lv=Math.min(lv,8)}
+  const mk=monthly(lv,r,ci,0),cur=curPay();let sal=mk;
+  if(ctx==="hop"&&cur){sal=(r!==s.role&&R()<.5)?mk*(1+R()*.08):Math.min(Math.max(mk*(1.02+R()*.06),cur*(1.06+R()*.24)),mk*2.4)} // 跳槽通常加薪；換跑道可能降薪
+  else if(ctx==="layoff"&&cur){sal=Math.max(mk,cur*(.88+R()*.17))}
+  out.push({ci,r,lv,sal});
+ }
+ // 有碩士但還不是 MSL：常常會有醫學部職缺找上門
+ if(out.length&&s.master&&s.role!=="MSL"&&!out.some(p=>p.r==="MSL")&&R()<(ctx==="first"?.5:.6)){
+  const cs=COMPANIES.map((c,i)=>i).filter(i=>COMPANIES[i].r.includes("MSL")&&i!==s.co);
+  if(cs.length){const ci=pick(cs),lv=ctx==="first"?0:Math.max(0,Math.min(8,s.level-(s.careerYears>=3?0:1)));const mk=monthly(lv,"MSL",ci,0),cur=curPay();
+   const sal=ctx==="hop"&&cur?Math.max(mk,cur*(1.03+R()*.15)):mk;out[out.length-1]={ci,r:"MSL",lv,sal}}}
+ return out;
+}
+function curPay(){return s.co!==null&&s.role?monthly()*(1+s.raise):0}
+function payDiff(sal){const cur=curPay();if(!cur||!s.role)return "";const d=Math.round((sal/cur-1)*100);return `<span class="pd ${d>=0?"up":"dn"}">${d>=0?"+":"−"}${Math.abs(d)}%</span>`}
+function oddsFor(p){
+ const ro=ROLES[p.r],c=COMPANIES[p.ci];
+ let o=.12+(s.st[ro.k]-45)/100+s.school.t*.025+(s.st.net-40)/400;
+ if(c.t==="mnc")o-=.08-(s.trait.mnc||0);
+ if(c.t==="mnc"&&s.careerYears===0&&!s.master)o-=.12; // 外商新鮮人：碩士或藥廠經驗優先
+ if(s.master)o+=.06;
+ if(ro.lic&&c.t==="local")o+=.1; // 本土藥廠缺監製藥師，常當場錄取
+ if(s.careerYears>0&&p.r===s.role)o+=.12;
+ if(s.careerYears>0)o+=Math.min(.12,s.careerYears*.012);
+ if(p.lv>s.level)o-=.08;
+ return clamp(o,.08,.9);
+}
+function marketCard(ctx,reason){return {type:"market",ctx,reason,posts:genPostings(ctx==="first"?6:4,ctx),picks:[]}}
+function startMarket(ctx,reason){s.queue.unshift(marketCard(ctx,reason))}
+
+// ======================= 年度推進 =======================
+function nextYear(){
+ if(s.queue.length||s.done)return;
+ s.age++;s.year++;s.coYears++;s.careerYears++;
+ const f=FOCUS[s.focus];
+ applyEff(f.eff);
+ if(f.money)s.money+=f.money;
+ s.cnt.ot+=f.ot+rint(0,120);
+ if(s.age>40)s.st.hp=clamp(s.st.hp-1,0,100);
+ if(s.age>52)s.st.hp=clamp(s.st.hp-2,0,100);
+ if(s.fullGrad){ // 全職讀碩士兩年，沒有薪水
+  s.fullGrad=false;s.age++;s.year++;s.master=true;s.study=null;
+  const living=38+(s.age-24)*1.1;s.money-=living*2+20;applyEff({pro:10,hp:3,san:4});
+  addLog(`全職讀了兩年碩士，${s.age} 歲畢業，重新投入職場。`,"win","全職讀完碩士，重新回到職場");
+  finishYear([{type:"info",k:"career",title:"碩士畢業了",txt:`兩年的實驗、報告和論文口試結束了。你 ${s.age} 歲，手上多了一張碩士證書，可以投 MSL 和要求碩士的外商職缺了。`},marketCard("layoff","碩士畢業，重新投履歷")]);return}
+ if(s.study){
+  const sub=(COMPANIES[s.co].p||[]).includes("edu");
+  s.study.y+=s.focus==="learn"?1:.5;
+  applyEff({san:-3,hp:-2,pro:2});if(!sub)s.money-=10;
+  if(s.study.y>=3){s.study=null;s.master=true;addLog(`在職專班畢業，拿到碩士學位${sub?"（學費公司全額補助）":""}。`,"win","邊工作邊讀完在職碩士")}
+  else if(s.st.hp<25&&R()<.25){s.study=null;s.money-=5;addLog("蠟燭兩頭燒，在職碩士讀到一半休學了。","fail","在職碩士讀到一半休學")}
+ }
+ const m=monthly()*(1+s.raise);
+ s.peakSal=Math.max(s.peakSal,m);
+ const living=38+(s.age-24)*1.1;
+ const pk=COMPANIES[s.co].p||[];
+ let bonusM=TYPES[comp().t].b+(s.role==="MR"?(.5+R()*2.5)*(pk.includes("salesbonus")?1.6:1):0); // 業務另有業績獎金
+ if(pk.includes("boss_mood"))bonusM*=.4+R()*1.1;
+ applyPerks(m);
+ s.money+=m*(12+bonusM)-living;
+ s.perf+=f.perf+s.st.pro/30+rint(0,4)+(s.st.boss-50)/25;
+ s.years.push({age:s.age,mood:(s.st.san*.6+s.st.hp*.4),ci:s.co,sal:m});
+ const q=[];
+ // 課堂展示模式：第 1 年獵頭來電（跳槽），第 2 年固定職場事件
+ if(s.demo&&s.demo.steps&&s.demo.steps.length){const st=s.demo.steps.shift();q.push(st==="hop"?{type:"hop"}:{type:"event",id:st,mood:DEMO.moods[st]||0});return finishYear(q)}
+ // 強制事件
+ if(s.st.hp<=6&&s.age<65){q.push({type:"info",k:"crisis",title:"醫師說：你該停下來了",txt:`長年的加班讓身體亮起紅燈。醫師開了診斷證明，建議你停止全職工作。${s.age} 歲，你提早退休了。`,tag:"fail",note:`${s.age} 歲因健康因素提早退休`,end:true});return finishYear(q)}
+ if(s.age>=65){q.push({type:"info",k:"career",title:"屆齡退休",txt:`65 歲生日那天，人資寄來退休通知。你最後一次刷卡下班，在${comp().n}門口站了一分鐘。`,end:true});return finishYear(q)}
+ if(s.st.san<=6){q.push({type:"burnout"});return finishYear(q)}
+ if(s.forceLayoff){s.forceLayoff=false;q.push({type:"layoff"});return finishYear(q)}
+ if(!s.fireAsked&&s.money>=2500&&s.age>=45){s.fireAsked=true;q.push({type:"fire"});return finishYear(q)}
+ // 升遷
+ if(s.perf>=need()&&s.level<8){q.push({type:"promo"})}
+ // 裁員
+ const layoffP=.025+(s.perf<6&&s.coYears>2?.05:0)+(isT("bio")?.03:0)+(s.st.boss<25?.05:0);
+ if(R()<layoffP&&s.coYears>=1&&!q.length){q.push({type:"layoff"});return finishYear(q)}
+ // 跳槽
+ const hopP=s.focus==="hop"?.65:.025+s.st.net/1500;
+ if(s.forceHop||(R()<hopP&&s.coYears>=1)){s.forceHop=false;q.push({type:"hop"})}
+ // 一般事件
+ if(R()<.82){const ev=pickEvent();if(ev)q.push({type:"event",id:ev.id})}
+ // 工作現場被問專業題，依職位出題
+ if(R()<.42){const qz=pickQuiz(s.role,null,s.co!==null&&COMPANIES[s.co].k);q.push({type:"quiz",id:qz.id,order:shuffle(qz.o.map((_,i)=>i))})}
+ if(!q.length)q.push({type:"quiet"});
+ finishYear(q);
+}
+function finishYear(q){
+ s.queue.push(...q.map(c=>c.type==="hop"?marketCard("hop",s.focus==="hop"?"你偷偷投的履歷有回音了":"獵頭打電話來了"):c));
+ save();render();
+}
+function pickEvent(){
+ const ok=EV.filter(e=>(!e.when||e.when())&&!(e.once&&s.seen[e.id])&&(s.seen[e.id]||0)<3);
+ if(!ok.length)return null;
+ return wpick(ok,e=>e.w/(1+(s.seen[e.id]||0)*1.5));
+}
+
+// ======================= 結局替代文字 =======================
+// 每個結局除了原本那一句，再隨機抽一句。字串＝沿用原本的紀錄；[文字, 紀錄]＝換成新的紀錄
+const ALT={
+sick:[
+ {w:["主管回了一個「保重🙏」的貼圖，然後在群組宣布：「某某今天請病假，大家多擔待。」你覺得被公開處刑，但還是躺得很安心。",["主管秒回「好，診斷證明記得補」，態度比你想像中正常。原來搬出法規真的有用。","搬出勞工請假規則，主管秒准病假"]],
+  l:[["假請到了。回來後，主管在週會上說：「最近有些人身體比較不好，大家要注意健康喔。」所有人都看向你。","請了病假，回來被主管在週會上「關心」"],["假請到了，但隔天早上七點主管傳來：「身體好點了嗎？今天下午的會你可以用電話參加嗎？」","病假第二天被叫去電話開會"]]},
+ {w:[["主管：「……你說得對，那你好好休息，不要傳染給大家。」你覺得自己是談判大師。","用「怕傳染團隊」成功請到病假"],"主管沉默了十分鐘，最後回：「好，多喝水。」你把對話截圖存進「職場生存技巧」資料夾。"],
+  l:[["主管：「那你在家開視訊就不會傳染了吧？」你裹著棉被開了四個小時的會。","請病假被要求在家開四小時視訊會議"],["主管：「沒關係，我們辦公室有空氣清淨機。」你到了公司才發現清淨機壞了半年。","病假沒請成，進公司才發現空氣清淨機壞了半年"]]},
+ {w:[["你撐完一整天，回家燒到 39.5 度，結果多請了三天病假。","帶病上班，結果多請了三天病假"],["你在會議上咳到主管默默把座位往後挪。下午他自己說：「你還是回家休息吧。」","帶病上班，被主管自己趕回家"]]}
+],
+sunbian:[
+ {w:[["你順便整理了合約、順便更新了表格、順便包了禮物。年底考核寫著：「配合度高。」就這樣。","順便了一整年，考核只換到「配合度高」"],["主管很滿意，開始在別人面前叫你「我們的萬能小幫手」。你不確定這是不是稱讚。","被主管封為「萬能小幫手」"]]},
+ {w:["主管愣了一下：「喔……那 A 案比較重要，這個先放著。」三個月後，「這個」再也沒被提起。",["主管：「好問題，我想一下。」他想了一個禮拜，最後自己做了。","問主管優先順序，主管最後自己做了"]],
+  l:[["主管：「你很會排優先順序，那你就排一下吧。」你排了，結果兩個都要準時交。","請主管排優先順序，被丟回來自己排"],"主管：「A 案也不能延喔，你加加油。」你看著行事曆，開始考慮週末加班。"]},
+ {w:["主管開始覺得「這種事交給你比較慢」，轉頭去找實習生。你獲得了自由，也獲得了一點罪惡感。",["你慢慢做，主管等不及，自己去做了。他做完還順手做了你的另一份工作。","故意做慢，主管等不及自己做完了"]],
+  l:[["主管：「這麼簡單的事做這麼久？下次我直接找別人好了。」……等等，這不就是你要的嗎？但考核被扣了分。","故意做慢，達到目的但考核被扣分"],"主管在週會上說：「有些人做事效率要加強。」沒說名字，但大家都看向你。"]}
+],
+meeting:[
+ {w:[["大家如釋重負，主管說：「好，那就這樣決定。」散會時有三個人跟你說謝謝。","一句話終結三小時會議，散會後三個人跟你道謝"],"主管點點頭：「對，我們先收斂。」十分鐘後會議結束，你成了全部門的英雄。"],
+  l:[["主管：「好啊，那結論是什麼？」你講了三分鐘，大家又開始討論你的結論。會議延長到第四個小時。","想收斂會議，反而讓會議延長到第四小時"],"主管：「你急什麼？下午沒事吧？」你下午其實有三件事。"]},
+ {w:["你偷偷回完了二十封 email，還順便把報告的格式改好了。",["你完成了一份報告，還順便搶到了週末的高鐵票。","開三小時會議時，偷偷搶到了週末的高鐵票"]],
+  l:[["主管：「你覺得呢？」你抬頭說：「我覺得……微軟正黑體不錯。」大家剛剛在討論的是預算。","開會偷做事被點名，回答了字型問題，但大家在討論預算"],"主管看了你一眼：「筆電可以先闔起來嗎？」全場安靜了三秒。"]},
+ {w:[["思源黑體以一票之差落敗。你今天唯一的貢獻沒有成功。","三小時的會議，你唯一投的一票輸了"],["最後決定兩種字型都用：標題思源，內文正黑。所有人都很滿意，除了設計師。","三小時會議的結論：兩種字型都用"]]}
+],
+credit:[
+ {w:[["總經理說：「這部分做得很細，負責的同事很用心。」你的主管笑得有點僵。","在總經理面前「補充細節」，被總經理稱讚很用心"],"大老闆會後特別來找你：「下次這種案子你直接報給我。」主管的臉色很微妙。"],
+  l:[["主管在走廊上淡淡地說：「下次要補充，先跟我講一聲。」接下來一個月，你都沒被排進重要會議。","搶回功勞後，一個月沒被排進重要會議"],"總經理沒注意到。但你的主管注意到了。"]},
+ {w:["你把這件事寫進了離職筆記。三年後，這份筆記變成你帶人時最重要的教材。",["你決定把每份報告的檔案資訊都寫上自己的名字。下次就沒那麼容易被搶了。","被搶功之後，開始在每份檔案寫上自己的名字"]]}
+],
+line:[
+ {w:[["禮拜一早上，主管說：「週末那個不急，我只是想到就問。」你鬆了一口氣。","週末已讀不回，主管說「只是想到就問」"],"禮拜一主管傳來：「抱歉週末打擾，喝了點酒。」這是你第一次看到主管道歉。"],
+  l:[["禮拜一，主管：「我週末傳的訊息你有看到嗎？」你：「有……剛剛才看到。」他看了看你的已讀時間。","週末已讀不回，被主管查已讀時間"],"禮拜一主管沒提，但禮拜二的會議上，他把報告交給了另一個同事。"]},
+ {w:[["你在火鍋店的角落改完報告，朋友已經把火鍋吃完了。你吃了一碗白飯。","週六晚上改報告，錯過整鍋火鍋"],"主管十二點回覆：「辛苦了！其實禮拜一給也可以。」你看著冷掉的火鍋，陷入沉思。"]},
+ {w:["主管：「OK，那禮拜一再說。」貼圖戰術完美成功。",["主管也回了一個貼圖，然後就沒有然後了。貼圖外交成功。","用貼圖回覆主管的週末訊息，貼圖外交成功"]],
+  l:[["主管秒回：「你在哪？我打給你。」你看著來電顯示，默默把手機翻過去。","假裝收訊不好，主管直接打電話過來"],"主管：「收訊不好？那你等一下回家再傳就好～」你回到家打開了筆電。"]}
+],
+groupbuy:[
+ {w:[["你跟了十二團，冰箱塞滿了韓國泡麵、鹹蛋黃洋芋片和三條吐司。同事都說你最好約。","一個月跟了十二團團購，冰箱塞滿零食"],"你成為團購群組的榮譽會員，連隔壁部門的團都會 tag 你。"]},
+ {w:[["滷味一開團就爆單，你媽連續滷了三個週末。你被稱為「滷味之子」。","在公司開滷味團購爆單，被稱為「滷味之子」"],"大老闆也訂了兩份，還問有沒有在開店。你媽很驕傲。"],
+  l:[["沒人下單。原來大家都在減肥。","在公司開滷味團購，一份都沒賣出去"],"滷味很好吃，但福委會說你在公司開團要先申請，你被約談了十五分鐘。"]},
+ {w:["你錯過了一團傳說中的芋泥麻糬，但錢包感謝你。",["揪團的同事私訊你：「下次要一起嗎？」你說好，然後又已讀不跟。","團購已讀不跟，同事私訊邀約後繼續已讀"]]}
+],
+relatives:[
+ {w:[["六婆聽完，默默把酵素收起來，問你：「那要吃什麼比較好？」你從均衡飲食講到睡眠衛生。","除夕夜幫六婆上了一堂健康課"],"三姑在旁邊說：「對啊，我女兒也是學藥的，她也這樣說。」你突然有了盟友。"],
+  l:[["六婆：「你讀那麼多書，怎麼連這個都不懂？」然後把酵素塞給你媽。","被六婆說「讀那麼多書連這個都不懂」"],"六婆轉頭問你月薪多少。你發現自己救不了任何人。"]},
+ {w:["你洗了碗、擦了桌子、還倒了垃圾。大家都說你懂事。",["你在廚房躲了一整晚，結果被大姑發現：「這麼會洗碗，以後一定很好嫁/娶。」","躲在廚房洗碗，還是被親戚催婚"]]}
+],
+lunchmeet:[
+ {w:[["「輕鬆聊」聊到一半，主管宣布部門要重組。你的便當還沒吃完。","午餐輕鬆聊上宣布部門重組"],"便當是排骨的，會議是三小時的。你吃完排骨，聽完會議，下午覺得非常想睡。"]},
+ {w:[["主管：「好，下次記得早點講。」你在公園裡吃三明治，看鴿子吵架。","躲過午餐會議，在公園看鴿子吵架"],"主管說好。你回到座位時，大家都還在會議室，你獨享了整個辦公室。"],
+  l:["主管：「看牙醫？那改成下午茶時間好了。」你躲過了午餐，沒躲過下午茶。",["主管：「看完牙醫回來剛好可以參加後半場。」你到的時候，便當已經被分完了。","看完牙醫趕回午餐會議，便當已經被分完"]]},
+ {w:[["主管開始用共享文件發議程，會議時間平均縮短了一半。","提議發議程，部門會議時間縮短一半"],"下次會議真的有議程了，雖然議程只有一行：「輕鬆聊」。"],
+  l:[["主管：「議程就是輕鬆聊啊，你想太多了。」大家默默低頭吃便當。","提議午餐會議要有議程，被說想太多"],"主管說好，然後指派你每週負責寫議程跟會議記錄。"]}
+],
+party:[
+ {w:[["你跳完舞，老闆上台跟你一起跳。隔天全公司都在傳你們的合照。","尾牙跳舞，老闆上台一起跳"],"全場大合唱，你被選為最佳表演獎，抽到加碼的五千元禮券。"],
+  l:[["你跳到一半音樂斷了，只好清唱。全場安靜，只有老闆在拍手。","尾牙表演音樂中斷，只好清唱"],"表演很成功，但你扭到腳，接下來一週都要拄拐杖上班。"]},
+ {w:[["你抽中二獎氣炸鍋！同事說：「至少你今年有年終了。」","尾牙抽中二獎氣炸鍋"],"你抽中了特別獎：一天特休。這是你今年收到最好的禮物。"],
+  l:[["你什麼都沒抽中，但吃到了今年最好吃的佛跳牆。","尾牙沒抽中獎，但佛跳牆很好吃"],"你抽中了一張「與總經理共進午餐」券。你決定把它轉送給業務部的同事。"]}
+],
+blame:[
+ {w:["你把截圖投到會議室螢幕上。同事臉紅了，主管說：「好，那就照紀錄處理。」",["主管看完紀錄後，私下跟你說：「辛苦了，我知道是怎麼回事。」","拿出紀錄後，主管私下說「我知道是怎麼回事」"]],
+  l:[["主管：「紀錄是紀錄，但你也有責任跟進啊。」你們兩個都被罵了。","拿出紀錄後，主管說兩個人都有責任"],"同事立刻哭了。主管說：「我們先處理事情，不要追究。」你什麼都沒說，但記住了。"]},
+ {w:[["你連加三天班把專案救回來。同事在慶功宴上舉杯：「謝謝大家的努力！」","幫甩鍋同事救回專案，他在慶功宴上感謝「大家」"],"專案救回來了。同事私下請你喝咖啡：「上次的事謝謝你。」至少他知道。"]}
+],
+leavecurse:[
+ {w:[["你在京都的咖啡廳處理了一整個下午，抹茶拿鐵涼了也沒喝到。","去京都玩，在咖啡廳處理了一整個下午的工作"],"你在新宿的網咖處理完，回到飯店時旅伴已經睡著了。"]},
+ {w:["你回國第一天，主管說：「你的交接文件寫得很好，大家都照著做。」",["回國後發現職代把事情處理得很好，還順便升了職代的好感度。","休假關機，職代把危機處理得很好"]],
+  l:[["回國後發現職代把事情處理得一團亂，你花了兩週收拾。","休假關機，回國後收拾了兩週的爛攤子"],"主管：「下次休假手機要開著喔。」你覺得特休這兩個字好遙遠。"]},
+ {w:[["你邊吃拉麵邊用 LINE 教職代，教完拉麵也冷了。但下次請假，他已經能獨當一面。","在拉麵店遠端教會職代"],"職代學得很快，還把你的 SOP 改得更好了。你有點感動，也有點危機感。"],
+  l:["教了半天，職代說：「我覺得我們還是視訊比較快。」你在溫泉旅館開了視訊。",["教到一半，職代說：「其實主管已經接手了。」你白白教了一個小時。","休假遠端教職代，教完才知道主管已經接手"]]}
+],
+mlm:[
+ {w:[["你從「量子」講到「奈米」再講到「負離子」，他默默把產品收回包包裡。","用藥學專業拆解同事的量子益生菌"],"你講完後，旁邊的同事都說：「原來是這樣，好險沒買。」他當天就沒再推銷了。"],
+  l:[["他：「你們學藥的就是被西藥洗腦了。」然後送了你一本《排毒聖經》。","拆解直銷產品失敗，被送了一本《排毒聖經》"],"他聽完，點點頭：「所以你要不要加入？你這麼懂，一定賣得很好。」"]},
+ {w:[["你默默做完他的工作。月底他升上了「鑽石級」，請大家吃了一頓燒肉。","幫拉直銷的同事做完工作，他升鑽石級後請吃燒肉"],"你默默把工作做完，他私下塞給你一罐益生菌當謝禮。你把它轉送給了六婆。"]},
+ {w:["主管約談了他。隔週他把直銷文宣收起來了，但改在 LINE 上推銷。",["主管約談了他。一個月後，他離職全職做直銷了。","檢舉同事上班拉直銷，同事離職全職做直銷"]],
+  l:["主管：「他的業績也是業績啊。」你開始懷疑主管也買了。",["主管說會處理。隔天，主管的桌上多了一罐量子益生菌。","檢舉同事拉直銷，結果主管也買了"]]}
+],
+replyall:[
+ {w:["收回成功。你決定以後罵人只用嘴巴，不用 email。",["收回成功了……除了處長。處長回了一個「👍」。你不知道這代表什麼。","抱怨信收回失敗，處長只回了一個👍"]],
+  l:[["收回失敗。處長把信轉寄給你的主管，附上一句：「這是你們部門的意見嗎？」","抱怨信收回失敗，處長轉寄給你的主管"],"收回失敗，你的抱怨信成為公司內部最多人看過的 email。"]},
+ {w:[["處長看完分析：「這份做得很好，下次直接跟我討論。」你多了一條通往處長的直線。","抱怨信寄錯人，補上數據後獲得處長賞識"],"處長回信：「謝謝回饋，時程我們重新評估。」整個部門都收到了延期通知。"],
+  l:[["處長回信：「數據很好，但語氣可以再調整。」並副本給 HR。","抱怨信寄錯人，處長回信副本給 HR"],"處長沒有回信。從此以後，你的 email 他都回得特別慢。"]},
+ {w:[["處長說：「你很誠實，我喜歡誠實的人。」你們之後成了很好的工作夥伴。","寄錯抱怨信後親自道歉，和處長成為好夥伴"],"處長說他也常常想罵那個時程。你們聊了半小時，你意外得到了內部消息。"],
+  l:[["處長原諒了你，但每次開會都會說：「我們的時程請大家不要許願喔～」然後看向你。","寄錯抱怨信，處長開會都會特別看向你"],"處長說沒關係，但你在電梯裡遇到他，他按了另一部電梯。"]}
+],
+hindsight:[
+ {w:[["他想了想：「好啊，下次我會早點講。」結果下次他真的早點講了，事情也順利很多。","事後諸葛同事開始提早說出疑慮"],"主管：「大家以後有想法都在會議上講。」事後諸葛同事從此成為最安靜的人。"],
+  l:[["他：「我有在茶水間講啊，你們都沒注意。」你決定以後茶水間也要帶錄音筆。","事後諸葛同事說他有在茶水間講過"],"他翻出三個月前的一則 LINE：「這個好像有點怪。」原來他真的講過，只是沒人看懂。"]},
+ {w:["從此以後，每個人都知道開會的結論是什麼了。連主管都說你的會議紀錄是部門最好用的。",["會議記錄寄出後，事後諸葛同事開始在每封信回「同意」。至少他留下紀錄了。","開始寄會議紀錄，事後諸葛同事每封都回「同意」"]]},
+ {w:["問題解決了。他在 LinkedIn 上寫：「帶領團隊克服專案危機。」",["問題解決了。主管說：「辛苦你了，我知道誰做了什麼。」你覺得夠了。","默默解決問題，主管說「我知道誰做了什麼」"]]}
+],
+newbie3:[
+ {w:["你繼續工作。兩週後，新人在 LinkedIn 上更新：「新的開始！」公司是你們的競爭對手。",["主管說：「沒關係，下一個新人週一報到。」你看著行事曆，又要重新開始了。","新人三天就離職，下一個新人馬上就要報到"]]},
+ {w:[["你整理了一份「新人生存手冊」，從 SOP 到茶水間冰箱的潛規則都寫進去了。下一個新人看完說：「這比員工手冊好用。」","新人三天就離職，你整理出新人生存手冊"],"你調整了教法，下一個新人撐了三年，還說你是他最好的學長姐。"],
+  l:[["你發現他離職的真正原因是「這裡沒有免費咖啡」。你檢討了半天，結果跟你無關。","新人離職的理由是「沒有免費咖啡」"],"他離職後在 Dcard 發文：「第一份工作就遇到超兇的學長姐。」你懷疑是在說你。"]},
+ {w:[["新人撐過了賭盤上所有的選項，最後連主管都下注了。","新人撐過了賭盤上所有選項"],"大家都押一個月，結果新人撐到年底還升職了。全部門都輸了，只有新人自己押了「一年以上」。"],
+  l:[["新人自己看到了賭盤，在群組回：「我押三個月。」大家都很尷尬。","新人能撐多久的賭盤，被新人本人看到"],"主管：「你們這樣霸凌新人，我要跟 HR 報告。」賭盤當天解散。"]}
+],
+luckydraw:[
+ {w:["他在 IG 限動發了一張「有些人中了大獎就忘本」的照片。你按了已讀，然後去買了一台新筆電。",["他後來在部門群組說你「不會做人」，但大家都假裝沒看到。","尾牙中大獎被同事討分紅，同事在群組酸你"]]},
+ {w:[["HR 介入處理，同事被要求寫道歉信。從此他開會都坐離你最遠的位置。","同事討尾牙分紅還威脅，HR 介入處理"],"HR 處理得很迅速，還順便更新了「職場霸凌防治辦法」。你意外推動了公司制度的進步。"],
+  l:["HR：「這種事大家私下溝通就好，不要太計較。」你感覺 HR 是在保護另一邊。",["HR 說會處理，結果三個月後才約談。他早就忘了這件事。","同事討分紅，HR 三個月後才處理"]]},
+ {w:[["燒肉很好吃，連那位要分紅的同事都吃了三盤牛舌。他之後再也沒提分紅的事。","請全部門吃燒肉，討分紅的同事吃了三盤牛舌後不再提"],"你請了燒肉，大家都很開心。只是下個月尾牙，所有人都在說：「今年換誰請？」"]}
+],
+aircon:[
+ {w:[["25 度的投票通過了，你還做了一張「冷氣公約」貼在遙控器旁邊。行政部說要推廣到全公司。","以 25 度冷氣公約終結冷氣戰爭"],"折衷方案通過，但怕冷派還是帶了電暖器。至少大家不吵了。"],
+  l:[["投票結果 22 度派以一票之差勝出。怕冷派從此看你的眼神都很冷。","調停冷氣戰爭失敗，怕冷派看你的眼神很冷"],"兩派都說好，但隔天遙控器就不見了。沒人知道是誰拿的。"]},
+ {w:[["你的辦公室外套和小電扇成為部門標配，連主管都買了一組。","外套加小電扇成為部門標配"],"你的外套上繡著「恆溫」兩個字，是同事送你的生日禮物。"]},
+ {w:[["遙控器藏了一週，有人報警說遙控器被偷了。你默默把它放回去，假裝是自己找到的。","偷藏冷氣遙控器，最後假裝是自己找到的"],"遙控器不見後，大家發現 25 度其實剛剛好。你成了無名英雄。"],
+  l:[["遙控器在你的抽屜被找到，因為它突然響了（電池沒電警告）。","偷藏冷氣遙控器，因為電池沒電警告聲被抓到"],"你藏遙控器的時候被主管看到了。他沒說什麼，但後來他也把遙控器藏起來了。"]}
+],
+fridge:[
+ {w:[["你的便當上貼著「QC 留樣，請勿食用」。有一天你打開冰箱，發現旁邊多了一個貼著「QA 放行前，請勿食用」的便當。","便當貼留樣標籤後，同事也開始跟風"],"從此以後，冰箱裡每個便當都貼著「留樣」標籤，連行政部都跟風了。"]},
+ {w:[["兇手是剛來的實習生，他以為冰箱裡的便當是公司提供的。他哭著道歉，你請他吃了一頓飯。","抓到偷吃便當的實習生，反而請他吃了一頓飯"],"群組追查後，兇手主動自首：是大老闆。他說：「我以為是我老婆幫我準備的。」"],
+  l:[["群組裡有人回：「是不是你自己忘記吃了？」你開始懷疑自己的記憶。","便當被偷吃，被質疑是自己忘記吃"],"群組一片安靜，然後有人發了一張便當貼圖。你被貼上「為了便當發文的人」標籤。"]},
+ {w:["你買了雞排，還加了一杯珍奶。熱量爆表，但心情很好。",["你在雞排店遇到偷吃便當的同事，他心虛地請你喝了一杯飲料。","在雞排店巧遇偷吃便當的人，對方心虛請飲料"]]}
+],
+checkup:[
+ {w:[["半年後，你的指數回到正常，還瘦了五公斤。同事問你秘訣，你說：「不喝手搖飲。」大家都說做不到。","健檢紅字後戒手搖飲，半年後瘦了五公斤"],"你每天走路上班，順便發現了一間超好吃的早餐店。健康和美食兼顧了。"],
+  l:["你走了一週，然後下雨了。然後就沒有然後了。",["你戒了三天手搖飲，然後公司團購了一款新口味。你又開始喝了。","戒手搖飲三天，被公司團購破功"]]},
+ {w:[["你吃了半年的保肝產品，指數沒變，錢包變薄了。","健檢紅字後自己吃保健食品，指數沒變錢包變薄"],"你開始研究保健食品的成分，順便寫了一篇部門分享。你的肝沒變好，但專業知識增加了。"]}
+],
+hr_leave:[
+ {w:[["你在沖繩潛水的時候，手機在飯店房間裡安靜地充電。這是你今年最快樂的五天。","休了五天特休去沖繩潛水"],"你在首爾吃了五天的韓式烤肉，回來後公司一切如常。原來你不在也沒差。"],
+  l:[["你在大阪接了三通電話，在環球影城排隊時還回了一封 email。","在大阪環球影城排隊時回工作 email"],"假期第三天，主管傳了一張照片：「這個是你負責的嗎？」你在溫泉裡回了五封 LINE。"]},
+ {w:[["人資說：「特休過期會折現，但你要簽一份『自願不休』的同意書。」你簽了，然後突然很想哭。","特休過期，簽了「自願不休」同意書"],"特休過期了，但年底你收到一筆特休折現，金額剛好夠買一台新手機。"]}
+],
+trip:[
+ {w:["HR 查了法規後改口：「不去的人可以正常上班。」你一個人在辦公室吃了一整天的零食。",["你在辦公室一個人加班，完成了三個月都做不完的報告。主管回來後非常驚訝。","員旅留守一天，完成了三個月的報告"]],
+  l:["HR：「那你寫一份不參加的理由書。」你寫了三百字，HR 回：「不夠誠懇。」",["HR 說可以不去，但你的名字被列在「團隊精神待加強」名單上。","不去員旅，被列入「團隊精神待加強」名單"]]},
+ {w:[["員旅三天，你在遊覽車上唱了一首〈至少還有你〉，老闆感動到流淚。","員旅在遊覽車上唱歌，老闆感動到流淚"],"員旅很好玩，你還在夜市套圈圈套中一隻大熊。花了一萬二，但值得。"]},
+ {w:[["同事在墾丁曬成紅龍蝦，你在台東騎腳踏車看海。","不去員旅，自己去台東騎腳踏車"],"你請了特休去日本，回來時剛好跟員旅的同事在機場巧遇。大家都很尷尬。"]}
+],
+pet:[
+ {w:["考核時，主管直接說：「這一季的單 80% 都是你接的，辛苦了。」你升了一階，愛寵沒有。",["新主管上任後，第一件事就是看系統紀錄。你的考核從 B 變成 A，愛寵從 A 變成 C。","新主管看系統紀錄，你的考核從 B 變 A"]],
+  l:["考核結果：愛寵 A，你 B。理由：「他很有熱情。」你看著系統紀錄，陷入沉思。",["你拿了 B，愛寵拿了 A，還被選為年度優秀員工。頒獎時他說：「感謝老闆的栽培。」","愛寵被選為年度優秀員工"]]},
+ {w:["老闆回了：「謝謝大家支持！」你覺得自己失去了一點靈魂，但考核好像會好一點。",["你在群組吹捧老闆，愛寵立刻跟上，兩人開始吹捧競賽。老闆很開心。","和愛寵在群組比賽吹捧老闆"]],
+  l:["愛寵在你的訊息下方回：「對！老闆真的超英明！還有老闆的新髮型也超帥！」你的吹捧被比下去了。","你發完「老闆英明」後，老闆回：「謝謝，但你的報告呢？」"]},
+ {w:[["你打開 104，發現有三間公司在找你這種職位。你開始期待下一份工作。","受不了愛寵，開始投履歷"],"你更新了履歷，一週後就有獵頭打電話來。原來外面的世界這麼大。"]}
+],
+"100calls":[
+ {w:[["同事回：「好，我再找別人。」最後是主管自己去代班。你覺得有點愧疚，但更多是放鬆。","休假日拒絕代班，最後主管自己去"],"同事說：「好，謝謝你回電。」你們之後約好，提前一天調班都好商量。"],
+  l:["同事回：「沒關係……」但之後輪到你需要調班時，他都說沒空。",["主管在週會上說：「團隊要互相支援。」所有人都知道在說誰。","休假日沒去代班，主管在週會上暗示你"]]},
+ {w:[["你趕到公司救援，主管請你吃了一頓牛排。但補休的事，他還是忘了。","休假日去代班，主管請吃牛排但忘了補休"],"你去代班，同事退燒後送了你一盒鳳梨酥。你覺得還好有去。"]},
+ {w:[["文章上了熱門，推文：「這種同事要封鎖」、「休假就是休假」。你被一千個陌生人安慰了。","PTT 發文抱怨被 107 通電話轟炸，被一千人安慰"],"有人在推文說：「原 PO 你的公司是不是在 XX 路？我好像是你同事。」你立刻刪文。"],
+  l:[["你的文章被截圖傳到公司群組，標題是「這是我們公司嗎？」","PTT 抱怨文被同事截圖傳到公司群組"],"同事看到文章，在下面推文：「原 PO 我看到了，我們明天談談。」"]}
+],
+exodus:[
+ {w:["你撐過了離職潮，主管兌現承諾，年底你升了一階。",["你一個人扛三個人的工作，撐了半年後，新同事終於報到，而你被升為小組長。","離職潮中扛下工作，最後升為小組長"]],
+  l:[["「很快會補人」補了兩年，補進來的是一個實習生。","「很快會補人」補了兩年，補進來的是實習生"],"主管說會補人，結果補人的預算被砍了。你成為部門裡唯一的「資深」員工。"]},
+ {w:[["你把做不完的工作列成清單寄給主管，主管回：「好，我跟上面反映。」三天後，人資開始招人了。","把工作量白紙黑字回報，成功讓公司開始招人"],"主管雖然不高興，但把你的清單轉給了處長。處長說：「原來工作量這麼大。」"]}
+],
+newboss:[
+ {w:[["新主管看完你的清單：「這份整理得很好，以後你就是我的左右手。」","主動跟新主管一對一，被當成左右手"],"新主管說：「你是第一個主動來找我的人。」你們之後合作得很愉快。"]},
+ {w:[["三個月後，你發現新主管其實人很好，只是不太會表達。","觀望三個月，發現新主管其實人很好"],"三個月後，新主管被調走了。你還沒摸清楚他是什麼樣的人。"]}
+],
+copycat:[
+ {w:[["大主管某天開會時說了一個冷笑話，複製人同事跟著笑得最大聲。大主管看了他一眼：「你笑什麼？」","看戲：模仿大主管的同事被本尊當場質疑"],"你看著他模仿大主管一年，發現他真的升官了。你開始懷疑自己的看戲策略。"]},
+ {w:[["你學了大主管的口頭禪「我們回到初衷」，結果大主管在會議上說：「這句話我很喜歡，是誰先說的？」","學大主管口頭禪，被大主管稱讚"],"你跟著學，大主管說你們部門很有一致性。年終多了 0.3 個月，你決定繼續演下去。"],
+  l:["大主管：「你們兩個講話怎麼一模一樣？」你們兩個都被叫去喝咖啡。",["你學得太像了，大主管以為你在諷刺他。","模仿大主管太像，被以為在諷刺他"]]},
+ {w:[["他嚇了一跳：「真的嗎？我自己都沒發現。」之後他慢慢找回自己的風格，你們變成好朋友。","提醒模仿大主管的同事，成為好朋友"],"他說：「謝謝你，其實我也覺得很累。」你們一起去吃了一頓燒肉。"],
+  l:["他用大主管的語氣說：「我們回到初衷，你在講什麼？」你放棄了。",["他說：「你不懂，這是成功學。」然後送你一本大主管寫的書。","提醒同事別模仿大主管，被送了一本大主管寫的書"]]}
+],
+backseat:[
+ {w:[["仙人掌長了一朵花，主管每天早上都會來看。你們的關係從監視變成一起養植物。","和背後靈主管一起養仙人掌"],"主管問你仙人掌在哪裡買的，你們聊了半小時多肉植物。他之後很少盯你的螢幕了。"],
+  l:["主管：「防窺片？你在做什麼不能讓我看的事？」你只好把防窺片拆掉。",["主管看到你的仙人掌，說：「辦公室不能放植物，會有蟲。」GMP 腦的主管讓你無話可說。","在主管正前方放仙人掌，被說會有蟲"]]},
+ {w:[["你連續半年螢幕上只開 SOP 和 Excel。年中考核，主管說：「你很認真。」但你已經半年沒看過 YouTube 了。","坐在主管正前方半年沒看過 YouTube"],"你開始在螢幕上開兩個 Excel 視窗，一個工作，一個假裝在工作。主管很滿意。"]},
+ {w:["主管想了想：「好，那你跟實習生換。」實習生很開心，因為他終於可以學到東西了。",["主管說：「那我坐到你旁邊好了。」問題沒有解決，但至少不是在背後了。","主管把座位從背後改到旁邊"]],
+  l:["主管：「坐在這裡你會進步更快。」你在背後靈的注視下，進步得很快，但頭髮也掉得很快。",["主管：「其他人都沒說什麼，你為什麼這麼敏感？」","說坐主管前面會緊張，被說太敏感"]]}
+],
+};
+function mergeAlt(){
+ for(const [id,chs] of Object.entries(ALT)){const ev=EV.find(e=>e.id===id);if(!ev)continue;
+  chs.forEach((a,i)=>{const ch=ev.ch[i];if(!ch||!a)return;
+   for(const [k,key] of [["w","win"],["l","lose"]]){const out=ch[key];if(!a[k]||!out||typeof out.txt!=="string")continue;
+    out.alts=[[out.txt,out.note],...a[k].map(x=>Array.isArray(x)?x:[x,out.note])]}})}
+}
+mergeAlt();
+// ======================= 事件的隨機變化 =======================
+// 每次遇到事件都會抽一個「今日狀態」，加上每個選項各自的小浮動，所以同一個事件每次成功率都不一樣
+const MOODS=[
+ {t:"平凡的一天，沒什麼特別。",d:0,w:6},
+ {t:"主管剛被大老闆稱讚，心情很好。",d:.1,w:2},
+ {t:"主管早上被大老闆罵，整層樓氣壓很低。",d:-.1,w:2},
+ {t:"今天是週五下午，大家都有點放鬆。",d:.06,w:2},
+ {t:"月底結算週，每個人都很暴躁。",d:-.08,w:2},
+ {t:"剛發完年終，辦公室氣氛特別和平。",d:.08,w:1.2},
+ {t:"颱風假前一天，大家只想早點下班。",d:.05,w:1},
+ {t:"星座 App 說你今天水逆。",d:-.07,w:1.2},
+ {t:"你今天穿了幸運襪。",d:.05,w:1.2},
+ {t:"茶水間的咖啡機壞了，全公司都沒精神。",d:-.05,w:1.2},
+ {t:"你昨晚只睡了三個小時，腦袋轉不太動。",d:-.09,w:0,when:()=>s.st.hp<40,w2:4},
+ {t:"你最近狀態很好，做什麼都很順。",d:.08,w:0,when:()=>s.st.san>70,w2:3},
+ {t:"你人緣很好，大家都願意幫你說話。",d:.07,w:0,when:()=>s.st.net>65,w2:3},
+ {t:"主管最近看你不太順眼。",d:-.08,w:0,when:()=>s.st.boss<35,w2:3},
+];
+const CRIT_WIN=["大成功！消息傳得比你想像的還快，連隔壁部門都知道了。","大成功！主管在週會上特別點名表揚。","大成功！這件事變成部門裡流傳的經典故事。","大成功！大老闆剛好經過，記住了你的名字。"];
+const CRIT_LOSE=["雪上加霜：這件事被截圖傳到其他部門的群組。","雪上加霜：剛好被大老闆看到了。","雪上加霜：當天晚上你還失眠了。","雪上加霜：主管把這件事寫進了你的年度考核備註。"];
+const TWISTS=[
+ {t:"意外插曲：回座位時咖啡打翻在鍵盤上。",eff:{san:-3,money:-.3}},
+ {t:"意外插曲：隔壁部門的同事看到你的處理方式，私下來跟你請教。",eff:{net:3,pro:1}},
+ {t:"意外插曲：大老闆剛好經過，對你點了點頭。",eff:{boss:3}},
+ {t:"意外插曲：同事順手幫你帶了一杯手搖飲。",eff:{san:3,net:1}},
+ {t:"意外插曲：處理到一半電腦自動更新，重開機二十分鐘。",eff:{san:-3}},
+ {t:"意外插曲：你在電梯裡遇到獵頭，交換了名片。",eff:{net:3}},
+ {t:"意外插曲：忙到忘記吃午餐，下午胃痛。",eff:{hp:-3}},
+ {t:"意外插曲：抽屜裡翻到去年的發票，中了兩百元。",eff:{money:.02,san:2}}
+];
+function evInit(c){
+ if(c.mood!=null&&c.jit)return;
+ const ev=EV.find(e=>e.id===c.id);
+ const ok=MOODS.map((m,i)=>({i,w:m.when?(m.when()?m.w2:0):m.w})).filter(x=>x.w>0);
+ if(c.mood==null)c.mood=wpick(ok,x=>x.w).i;
+ c.jit=ev.ch.map(()=>Math.round((R()*.16-.08)*100)/100);
+}
+function evOdds(c,i){
+ const ch=EV.find(e=>e.id===c.id).ch[i];let p=typeof ch.p==="function"?ch.p():ch.p;
+ if(p===undefined)return undefined;
+ evInit(c);return clamp(p+MOODS[c.mood].d+c.jit[i],.03,.97);
+}
+function scaleEff(eff,up,down){const o={};for(const [k,v] of Object.entries(eff||{})){if(typeof v!=="number"){o[k]=v;continue}const f=v>0?up:down;o[k]=k==="money"?Math.round(v*f*10)/10:Math.round(v*f)}return o}
+// ======================= 動作 =======================
+function act(kind,arg){
+ const c=s.queue[0];
+ if(kind==="grad"){s.queue.shift();startMarket("first","畢業了，開始投履歷");}
+ else if(kind==="togglePost"){const i=c.picks.indexOf(arg);if(i>=0)c.picks.splice(i,1);else if(c.picks.length<3)c.picks.push(arg);}
+ else if(kind==="apply"){
+  if(!c.picks.length)return;
+  const used=new Set();
+  const apps=c.picks.map(i=>{const p=c.posts[i];const isM=COMPANIES[p.ci].t==="mnc";
+   const ghost=!s.demo&&isM&&s.careerYears<3&&R()<.35; // 外商履歷石沉大海，連面試都沒有
+   const dq=s.demo&&p.dq;
+   return {...p,qs:ghost?[]:dq?dq.map(id=>{const q=QZ.find(x=>x.id===id);return {id,order:shuffle(q.o.map((_,k)=>k)),ans:null,ok:null}}):mkIvQs(p.r,used,p.ci),qi:0,ok:ghost?false:null,ghost}});
+  s.cnt.apps+=apps.length;
+  const card={type:"interview",ctx:c.ctx,apps,i:0};card.i=nextIdx(card,0);
+  s.queue[0]=card.i>=apps.length?{type:"offers",ctx:c.ctx,apps}:card;
+ }
+ else if(kind==="answer"){
+  const ap=c.apps[c.i],q=ap.qs[ap.qi];if(q.ans!=null)return;
+  const qz=QZ.find(x=>x.id===q.id);q.ans=arg;q.ok=q.order[arg]===0;
+  s.quiz.n++;s.quiz.seen[qz.id]=(s.quiz.seen[qz.id]||0)+1;qStat(qz,q.ok);
+  if(q.ok)s.quiz.ok++;else if(!s.quiz.wrong.includes(qz.id))s.quiz.wrong.push(qz.id);
+ }
+ else if(kind==="ivNext"){
+  const ap=c.apps[c.i];ap.qi++;
+  if(ap.qi>=ap.qs.length){
+   ap.score=ap.qs.filter(x=>x.ok).length;ap.ok=ap.score>=ivNeedN(ap);
+   addLog(`${COMPANIES[ap.ci].n}面試答對 ${ap.score}/${ap.qs.length} 題，${ap.ok?"錄取":"沒上"}。`,ap.ok?"win":"",null);
+   c.i=nextIdx(c,c.i+1);
+   if(c.i>=c.apps.length){
+    s.cnt.offers+=c.apps.filter(a=>a.ok).length;
+    s.queue[0]={type:"offers",ctx:c.ctx,apps:c.apps};
+   }
+  }
+ }
+ else if(kind==="accept"){
+  const ap=c.apps[arg];join(ap,c.ctx);s.queue.shift();
+ }
+ else if(kind==="fallback"){
+  join({ci:COMPANIES.length-1,r:"RPh",lv:c.ctx==="first"?0:Math.max(0,s.level-1),sal:0},c.ctx);s.queue.shift();
+ }
+ else if(kind==="stay"){
+  addLog("拿到 offer 後決定留在原公司。主管不知道你差點走了。","");s.queue.shift();
+ }
+ else if(kind==="choose"){
+  const ev=EV.find(e=>e.id===c.id),ch=ev.ch[arg];
+  evInit(c);
+  const p=evOdds(c,arg);
+  const win=p===undefined?true:R()<p;
+  const out=win?ch.win:(ch.lose||ch.win);
+  let eff=out.eff,extra="",flair="";
+  const roll=R();
+  if(p!==undefined&&win&&roll<.13){eff=scaleEff(eff,1.6,.6);flair="crit";extra=pick(CRIT_WIN)}
+  else if(p!==undefined&&!win&&roll<.13){eff=scaleEff(eff,.6,1.5);flair="fumble";extra=pick(CRIT_LOSE)}
+  else if(roll<.2){const tw=pick(TWISTS);eff={...(eff||{})};for(const [k,v] of Object.entries(tw.eff))eff[k]=(eff[k]||0)+v;flair="twist";extra=tw.t}
+  const d=applyEff(eff);
+  if(out.raise)s.raise+=out.raise;
+  if(out.cnt)s.cnt[out.cnt]++;
+  let txt=typeof out.txt==="function"?out.txt():out.txt,note=out.note;
+  if(Array.isArray(txt))txt=pick(txt);
+  if(out.alts){const a=pick(out.alts);txt=a[0];note=a[1]}
+  addLog(`${ev.title}：${txt}`,out.tag,note);
+  if(ch.then)ch.then();
+  if(out.then)out.then();
+  c.result={txt,tag:out.tag||"",d,choice:ch.t,odds:p,win,extra,flair};
+ }
+ else if(kind==="next"){
+  const done=s.queue.shift();
+  if(done&&done.end){endLife();return}
+  if(s.forceLayoff&&!s.queue.some(x=>x.type==="layoff")){s.forceLayoff=false;s.queue.unshift({type:"layoff"})}
+  if(s.forceHop&&!s.queue.length){s.forceHop=false;startMarket("hop","你開始投履歷")}
+  if(s.queue[0]&&s.queue[0].type==="promo")doPromo();
+ }
+ else if(kind==="quiz"){
+  const qz=QZ.find(x=>x.id===c.id);c.ans=arg;const ok=c.order[arg]===0;
+  s.quiz.n++;s.quiz.seen[qz.id]=(s.quiz.seen[qz.id]||0)+1;qStat(qz,ok);
+  const cx=ctxOf(c);
+  if(ok){s.quiz.ok++;c.d=applyEff({pro:3,...cx.win});addLog(`${cx.who}問你「${qz.q}」，你答得很漂亮，${cx.who}對你印象加分。`,"win",null)}
+  else{if(!s.quiz.wrong.includes(qz.id))s.quiz.wrong.push(qz.id);c.d=applyEff({pro:1,...cx.lose});addLog(`${cx.who}問你「${qz.q}」，你支支吾吾，回去翻講義。`,"fun",null)}
+  if(ok&&s.quiz.ok===10)s.notes.win.push({age:s.age,t:"工作中被問倒的專業題累積答對 10 題，被同事稱為「行走的工業藥學講義」"});
+ }
+ else if(kind==="promoOK"){s.queue.shift()}
+ else if(kind==="layoffGo"){
+  s.cnt.layoffs++;s.money+=monthly()*Math.min(6,s.coYears*.5+1);
+  addLog(`在${comp().n}被資遣，領了資遣費。`,"fail",`在${comp().n}被列入裁員名單`);
+  s.queue.shift();startMarket("layoff","被資遣了，重新找工作");
+ }
+ else if(kind==="burnout"){
+  s.queue.shift();
+  if(arg===0){s.st.san=60;s.st.hp=clamp(s.st.hp+10,0,100);s.perf=0;s.money-=monthly()*3;addLog("身心俱疲，申請留職停薪半年去休養。","fun","燃燒殆盡，留職停薪半年")}
+  else{s.st.san=45;addLog("撐不下去了，裸辭。","fail","燃燒殆盡後裸辭");s.co=s.co;startMarket("layoff","休息了三個月，重新出發")}
+ }
+ else if(kind==="fire"){
+  s.queue.shift();
+  if(arg===0){s.fireAge=s.age;addLog(`存款破 ${Math.round(s.money)} 萬，${s.age} 歲宣布財務自由提早退休。`,"win",`${s.age} 歲達成財務自由，提早退休`);endLife();return}
+  addLog("存款夠了，但你決定繼續工作。理由是「在家會無聊」。","fun","明明財務自由了，還是選擇繼續上班");
+ }
+ else if(kind==="quiet"){s.queue.shift()}
+ save();render();maybeAuto();
+}
+function doPromo(){
+ const c=s.queue[0];if(c.done)return;
+ c.done=true;
+ if(R()<.18&&s.level>=1){
+  c.blocked=true;s.perf=Math.floor(s.perf*.6);
+  c.txt=`你的績效夠了，但今年升遷名額給了${s.boss}的愛將。主管拍拍你：「明年一定是你。」`;
+  addLog("升遷名額被主管的愛將拿走。","fail","升遷名額被主管的愛將拿走");
+ } else {
+  s.perf-=need();s.level++;s.cnt.promos++;s.peakLevel=Math.max(s.peakLevel,s.level);
+  c.txt=`你升任「${title()}」。月薪調整為 ${fmtW(monthly()*(1+s.raise))}。${s.level>=4?"你開始需要參加更多你不想參加的會議。":"同事們要你請飲料。"}`;
+  addLog(`升任${title()}。`,"win",`升任${comp().n}${title()}`);
+  if(s.hist.length)s.hist[s.hist.length-1].top=title();
+ }
+}
+function join(ap,ctx){
+ const prev=s.co;
+ if(prev!==null&&s.hist.length){s.hist[s.hist.length-1].to=s.age}
+ if(ctx!=="first"&&prev!==null)s.cnt.hops++;
+ s.co=ap.ci;s.role=ap.r;s.level=ap.lv;s.coYears=0;s.raise=0;s.perf=0;
+ if(ap.sal>0)s.raise=ap.sal/monthly()-1; // 月薪照 offer 談好的
+ s.boss=pick(SUR)+pick(BOSSES);s.st.boss=50;
+ s.peakLevel=Math.max(s.peakLevel,s.level);
+ s.hist.push({co:COMPANIES[ap.ci].n,role:ap.r,from:s.age,to:null,top:title()});
+ const verb=ctx==="first"?"踏入職場，加入":ctx==="layoff"?"重新出發，加入":"跳槽到";
+ addLog(`${verb}${COMPANIES[ap.ci].n}，擔任${title()}。`,"",null);
+ if(ap.r==="RPh"&&ctx==="first")s.notes.fun.push({age:s.age,t:"投遍藥廠沒上，先去藥局當藥師"});
+}
+function endLife(){
+ if(s.hist.length)s.hist[s.hist.length-1].to=s.age;
+ s.done=true;s.queue=[{type:"end"}];save();render();stopAuto();
+}
+
+// ======================= 課堂展示模式 =======================
+// 固定開局、固定的第一份職缺與面試題、前兩年固定事件，之後自動快轉也比較快
+// 精簡流程：抽籤 → 面試（每家 2 題）→ 第 1 年跳槽（每家 1 題）→ 第 2 年職場事件 → 一鍵快轉到退休 → 回顧
+const DEMO={
+ posts:[{ci:13,r:"MSL",lv:0,dq:["lilly_tirz","noninf"]},{ci:0,r:"QA",lv:0,dq:["glidant","iq"]},{ci:2,r:"MR",lv:0,dq:["pricegap","ethics"]}],
+ hop:[{ci:12,r:"MSL",lv:1,dq:["novo_pill"]},{ci:6,r:"MSL",lv:1,dq:["roche_dx"]},{ci:7,r:"PM",lv:2,dq:["pfizer_metsera"]}],
+ steps:["hop","sick"],
+ moods:{sick:1}
+};
+function applyDemo(){
+ const old=s.trait;for(const [k,v] of Object.entries(old.eff))s.st[k]=clamp(s.st[k]-v,0,100);
+ s.school=SCHOOLS.find(x=>x.n.startsWith("國防"));s.trait=TRAITS.find(x=>x.n==="酒量很好");s.fam=FAMILY[1];
+ for(const [k,v] of Object.entries(s.trait.eff))s.st[k]=clamp(s.st[k]+v,0,100);
+ s.tries=1;s.master=true;s.mfield="臨床藥學研究所";s.gpa=3.42;s.money=s.fam.money;
+ s.age=26;s.year=s.startYear=2028;s.st.pro=Math.max(s.st.pro,55);s.st.san=Math.max(s.st.san,65);
+ s.demo={steps:DEMO.steps.slice()};
+ s.log=[];addLog(`從${s.school.n}畢業，藥師國考一次就考過，又讀了兩年${s.mfield}。`,"win");
+}
+// ======================= 自動快轉 =======================
+function maybeAuto(){
+ clearTimeout(autoTimer);
+ if(!auto||!s||s.done)return;
+ autoTimer=s.demo?setTimeout(demoTick,55):setTimeout(autoStep,550);
+}
+function autoStep(){
+ if(!auto||!s||s.done)return;
+ const c=s.queue[0];
+ if(!c){nextYear();maybeAuto();return}
+ if(c.type==="market"){
+  if(!c.picks.length){const ord=c.posts.map((p,i)=>[ivNeed(p)+R(),i]).sort((a,b)=>a[0]-b[0]).slice(0,3);c.picks=ord.map(x=>x[1])}
+  act("apply");return}
+ if(c.type==="interview"){const ap=c.apps[c.i],q=ap.qs[ap.qi];if(q.ans==null)act("answer",R()<.65?q.order.indexOf(0):rint(0,q.order.length-1));else act("ivNext");return}
+ if(c.type==="offers"){const i=c.apps.findIndex(a=>a.ok);if(i>=0)act("accept",i);else if(c.ctx==="hop")act("stay");else act("fallback");return}
+ if(c.type==="event"){if(c.result)act("next");else{const ev=EV.find(e=>e.id===c.id);act("choose",rint(0,ev.ch.length-1))}return}
+ if(c.type==="layoff"){act("layoffGo");return}
+ if(c.type==="burnout"){act("burnout",0);return}
+ if(c.type==="fire"){act("fire",1);return}
+ if(c.type==="promo"){act("promoOK");return}
+ if(c.type==="quiz"){if(c.ans==null)act("quiz",rint(0,c.order.length-1));else act("next");return}
+ if(c.type==="info"){act("next");return}
+ if(c.type==="quiet"){act("quiet");return}
+ if(c.type==="grad"){act("grad");return}
+}
+function demoTick(){
+ noDraw=true;let k=0;
+ try{while(auto&&s&&!s.done&&k++<3)autoStep()}finally{noDraw=false}
+ render();maybeAuto();
+}
+function stopAuto(){auto=false;clearTimeout(autoTimer)}
+
+// ======================= 繪製 =======================
+// ======================= 像素小人與藥物圖示 =======================
+// 每個字元是一格像素；"." 是透明。小人 16×25 格，最上面兩列留給帽子。
+const PAL={K:"#1E2430",S:"#F5CFA8",C:"#F2A0A0",E:"#1E2430",M:"#8A3030",P:"#3A4352",F:"#5A3A2A",W:"#FFFFFF",Y:"#E8B53A",R:"#D9483B",
+ A:"#D98A2B",G:"#BFE3F0",L:"#5DBE92",B:"#8A5A2B",Z:"#7D8A96",D:"#7FC8F8",N:"#9CCBE8",V:"#7B68C8",U:"#F6E7A0"};
+const BASE=[
+ "................","................",
+ "................",
+ "....KKKKKKKK....",
+ "...KHHHHHHHHK...",
+ "..KHHHHHHHHHHK..",
+ "..KHHHHHHHHHHK..",
+ "..KHSSSSSSSSHK..",
+ "..KSSSSSSSSSSK..",
+ "..KSSESSSSESSK..",
+ "..KSCSSSSSSCSK..",
+ "..KSSSSMMSSSSK..",
+ "...KSSSSSSSSK...",
+ "....KKKKKKKK....",
+ "..KOOOITTIOOOK..",
+ ".KOOOOITTIOOOOK.",
+ ".KOoOOOTTOOOoOK.",
+ ".KOoOOOTTOOOoOK.",
+ ".KSKOOOOOOOOKSK.",
+ "..KKOOOOOOOOKK..",
+ "...KPPPPPPPPK...",
+ "...KPPPKKPPPK...",
+ "...KPPK..KPPK...",
+ "..KFFFK..KFFFK..",
+ "..KKKKK..KKKKK.."];
+// 職位外觀：O 外套、o 外套陰影、I 內搭、T 領帶或中線
+const LOOK={
+ grad:{O:"#2B2F3A",o:"#202430",I:"#2B2F3A",T:"#E8B53A",hat:"cap",hold:"dip"},
+ QA:{O:"#FFFFFF",o:"#D5DEE4",I:"#9CC7E6",T:"#9CC7E6",hold:"clip"},
+ QC:{O:"#FFFFFF",o:"#D5DEE4",I:"#9CC7E6",T:"#9CC7E6",hold:"flask",goggle:1},
+ RD:{O:"#FFFFFF",o:"#D5DEE4",I:"#F4B183",T:"#F4B183",hold:"flask",goggle:1},
+ MFG:{O:"#DCEFF8",o:"#B8D9EA",I:"#DCEFF8",T:"#B8D9EA",hat:"net",mask:1},
+ MR:{O:"#2F4B7C",o:"#243B63",I:"#FFFFFF",T:"#D9483B",hold:"case"},
+ PM:{O:"#3F3A5C",o:"#322E4A",I:"#FFFFFF",T:"#E8B53A",hold:"clip"},
+ RA:{O:"#6F8FA6",o:"#5B7A90",I:"#FFFFFF",T:"#DE9C2F",hold:"clip",badge:1},
+ MSL:{O:"#FFFFFF",o:"#D5DEE4",I:"#F3E2C7",T:"#7B68C8",steth:1},
+ CRA:{O:"#FFFFFF",o:"#D5DEE4",I:"#CFE8D9",T:"#5DBE92",hold:"clip",badge:1},
+ PV:{O:"#FFFFFF",o:"#D5DEE4",I:"#F6D6E0",T:"#D9483B",hold:"bottle",badge:1},
+ RPh:{O:"#FFFFFF",o:"#D5DEE4",I:"#7CC49E",T:"#7CC49E",hold:"bottle"},
+ retired:{O:"#F08A4B",o:"#D66F33",I:"#FFE08A",T:"#FFE08A",hat:"straw"}
+};
+const HOLD={ // 右手拿的東西，畫在 x13–15、y17–21
+ bottle:[".R.","RRR","AWA","AWA","AAA"],
+ flask:[".G.","KGK","GLG","LLL","LLL"],
+ case:["...",".K.","BBB","BYB","BBB"],
+ clip:["KYK","BWB","BKB","BWB","BBB"],
+ dip:["...","WWW","WRW","WWW","..."]
+};
+function hairOf(age){return age>=62?"#F2F2F2":age>=55?"#B9BEC4":age>=47?"#5B5650":"#2B2730"}
+function sprMap(o){
+ const L=LOOK[o.look]||LOOK.grad;
+ const g=BASE.map(r=>r.split(""));
+ const set=(x,y,c)=>{if(g[y]&&x>=0&&x<16)g[y][x]=c};
+ // 長髮（依批號隨機）
+ if(o.long)for(let y=7;y<=12;y++){set(1,y,"H");set(14,y,"H")}
+ // 表情
+ const md=o.mood||"ok";
+ if(md==="happy"){set(5,9,"S");set(10,9,"S");set(5,8,"E");set(10,8,"E");set(4,9,"E");set(6,9,"E");set(9,9,"E");set(11,9,"E");
+  set(7,11,"S");set(8,11,"S");set(6,11,"M");set(9,11,"M");set(7,12,"M");set(8,12,"M")}
+ if(md==="sad"){set(6,12,"M");set(9,12,"M");set(12,8,"D");set(12,9,"D")}
+ if(md==="tired"){[4,5,6,9,10,11].forEach(x=>set(x,9,"E"));set(8,11,"S");set(12,7,"D")}
+ if(L.goggle){[4,6,9,11].forEach(x=>set(x,9,"G"));[4,5,6,7,8,9,10,11].forEach(x=>set(x,8,"G"));set(3,8,"Z");set(12,8,"Z")} // 實驗室護目鏡
+ else if(o.glasses){[4,6,9,11].forEach(x=>set(x,9,"Z"));set(7,9,"Z");set(8,9,"Z")} // 細框眼鏡
+ if(L.mask){for(let x=4;x<=11;x++){set(x,11,"W");set(x,12,"W")}set(3,11,"K");set(12,11,"K")}
+ // 帽子
+ if(L.hat==="cap"){for(let x=1;x<=14;x++)set(x,1,"K");for(let x=3;x<=12;x++)set(x,2,"K");set(14,2,"Y");set(14,3,"Y");set(14,4,"Y")}
+ if(L.hat==="straw"){for(let x=4;x<=11;x++)set(x,1,"Y");for(let x=2;x<=13;x++)set(x,2,x>3&&x<12?"R":"Y");for(let x=1;x<=14;x++)set(x,3,"Y")}
+ // 聽診器、識別證
+ if(L.steth){[[5,14],[5,15],[10,14],[10,15],[6,16],[9,16],[7,17]].forEach(([x,y])=>set(x,y,"Z"));set(8,17,"Z");set(8,18,"K")}
+ if(L.badge){set(10,16,"T");set(10,17,"W");set(11,17,"W");set(10,18,"W");set(11,18,"K")}
+ // 手上的東西
+ const h=HOLD[L.hold];if(h)h.forEach((row,j)=>row.split("").forEach((c,i)=>{if(c!==".")set(13+i,17+j,c)}));
+ const pal={...PAL,H:L.hat==="net"?PAL.N:(o.hair||hairOf(o.age||24)),O:L.O,o:L.o,I:L.I,T:L.T};
+ return {g,pal};
+}
+// 把格子轉成 SVG：同一列同色的格子合併成一個 rect
+function pxSvg(rows,pal,w,h,vb,cls){
+ const [vx,vy,vw,vh]=vb||[0,0,rows[0].length,rows.length];let r="";
+ rows.forEach((row,y)=>{const a=Array.isArray(row)?row:row.split("");let x=0;
+  while(x<a.length){const c=a[x];let e=x;while(e+1<a.length&&a[e+1]===c)e++;if(c!=="."&&pal[c])r+=`<rect x="${x}" y="${y}" width="${e-x+1}" height="1" fill="${pal[c]}"/>`;x=e+1}});
+ return `<svg class="${cls||"px"}" viewBox="${vx} ${vy} ${vw} ${vh}" width="${w}" height="${h}" shape-rendering="crispEdges" aria-hidden="true" focusable="false">${r}</svg>`;
+}
+function spr(o,w=48){const {g,pal}=sprMap(o);return pxSvg(g,pal,w,w*25/16)}
+function face(o,w=44){const {g,pal}=sprMap(o);return pxSvg(g,pal,w,w,[0,1,16,16])}
+// 玩家目前的樣子：職位、年紀、心情都會反映在小人身上
+function meLook(m){
+ const look=s.done?"retired":(s.role||"grad");
+ const mood=m||(s.st.hp<25?"tired":s.st.san<30?"sad":s.st.san>=72?"happy":"ok");
+ const seed=[...s.lot].reduce((a,c)=>a+c.charCodeAt(0),0);
+ return {look,mood,age:s.age,long:seed%2===0,glasses:s.age>=52||seed%5===0};
+}
+// 小道具
+const PROP={
+ capsule:[".KKKKKKKK.","KRWRRYYYYK","KRRRRYYYYK","KRRRRYYYYK",".KKKKKKKK."],
+ tablet:["..KKK..",".KWWWK.","KWWWWWK","KZZZZZK","KWWWWWK",".KWWWK.","..KKK.."],
+ bottle:[".KKKKK.",".KRRRK.",".KKKKK.","KAAAAAK","KWWLWWK","KWLLLWK","KWWLWWK","KAAAAAK",".KKKKK."],
+ flask:["..KKK..","..KGK..","..KGK..",".KGGGK.","KGLLLGK","KLLLLLK",".KKKKK."],
+ cross:["..KKK..","..KLK..","KKKLKKK","KLLLLLK","KKKLKKK","..KLK..","..KKK.."],
+ alarm:["...K...","..KRK..","..KWK..",".KRWRK.",".KRRRK.","KRRWRRK","KKKKKKK"],
+ up:["...K...","..KLK..",".KLLLK.","KKLLLKK","..KLK..","..KLK..","..KKK.."],
+ blister:["KKKKKKKKK","KZWZWZWZK","KZZZZZZZK","KZWZWZWZK","KKKKKKKKK"]
+};
+const prop=(k,w)=>{const m=PROP[k];return pxSvg(m,PAL,w,w*m.length/m[0].length)};
+const uri=svg=>`url("data:image/svg+xml,${encodeURIComponent(svg.replace(' class="px"','').replace(/ width="[^"]*" height="[^"]*"/,' xmlns="http://www.w3.org/2000/svg"'))}")`;
+// 事件種類的小圖示、背景藥丸花紋，放進 CSS 變數
+(function pxCss(){
+ const r=document.documentElement.style;
+ [["daily","tablet"],["crisis","alarm"],["fun","capsule"],["career","up"],["exam","flask"]].forEach(([k,p])=>r.setProperty(`--ic-${k}`,uri(prop(p,10))));
+ const sc=(m,x,y,op)=>`<g transform="translate(${x} ${y})" opacity="${op}">${pxSvg(m,PAL,0,0).replace(/^<svg[^>]*>|<\/svg>$/g,"")}</g>`;
+ r.setProperty("--pills",`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="180" height="180" shape-rendering="crispEdges">${sc(PROP.capsule,4,6,.13)}${sc(PROP.tablet,40,4,.12)}${sc(PROP.cross,24,30,.1)}${sc(PROP.tablet,6,42,.1)}${sc(PROP.capsule,40,46,.12)}</svg>`)}")`);
+})();
+// 結果框右上角的表情（跟著玩家目前的職位和年紀）
+function pxFaces(){
+ if(!s)return;const r=document.documentElement.style;
+ ["happy","sad","ok"].forEach(m=>r.setProperty(`--face-${m}`,uri(face(meLook(m)))));
+}
+// 首頁的小劇場：一排不同職位的小人站在藥局櫃台前
+function stage(){
+ const crew=[["grad","happy",23,0],["RD","ok",31,1],["MR","happy",36,0],["QA","tired",44,1],["MSL","ok",50,0],["RPh","happy",60,1]];
+ const shelf=["bottle","tablet","bottle","cross","bottle","blister","bottle","tablet","bottle"];
+ const fl=[["capsule",8,22,0],["tablet",22,10,1.2],["capsule",68,16,.6],["tablet",86,26,1.8],["capsule",48,6,2.4]];
+ return `<div class="stage" aria-hidden="true">
+ <div class="shelf">${shelf.map(p=>prop(p,p==="blister"?36:p==="bottle"?22:18)).join("")}</div>
+ ${fl.map(([p,x,y,d])=>`<span class="floaty" style="left:${x}%;top:${y}%;animation-delay:${d}s">${prop(p,p==="capsule"?26:16)}</span>`).join("")}
+ <div class="crew">${crew.map(([l,m,a,lg],i)=>`<span class="pc" style="animation-delay:${i*.18}s">${spr({look:l,mood:m,age:a,long:!!lg,glasses:a>=50})}</span>`).join("")}</div>
+ <div class="counter"></div></div>`;
+}
+
+const app=document.getElementById("app");
+let noDraw=false; // 展示模式快轉時，一次跑好幾步才重畫一次
+function render(){
+ if(noDraw)return;
+ if(!s){renderStart();return}
+ if(!s.quiz)s.quiz={ok:0,n:0,wrong:[],seen:{}};
+ pxFaces();
+ const c0=s.queue[0];if(c0&&c0.type==="interview"&&c0.apps.some(a=>!a.ghost&&!a.qs)){const u0=new Set();c0.apps.forEach(a=>{if(!a.qs){a.qs=a.ghost?[]:mkIvQs(a.r,u0,a.ci);a.qi=0;a.ok=a.ghost?false:null}});c0.i=nextIdx(c0,0)} // 舊存檔的面試改成新制
+ if(s.queue[0]&&s.queue[0].type==="promo")doPromo();
+ if(s.queue[0]&&s.queue[0].type==="end"){renderEnd();if(!s.wrapSeen){s.wrapSeen=true;save();openWrap()}return}
+ app.innerHTML=topbar()+`<div class="grid"><div style="display:flex;flex-direction:column;gap:18px;min-width:0">${idCard()}${statsPanel()}${focusPanel()}</div>
+ <div style="display:flex;flex-direction:column;gap:18px;min-width:0"><section class="panel doc" aria-live="polite">${docCard()}</section>${mapPanel()}${logPanel()}</div></div>`;
+}
+function topbar(){
+ const running=s&&!s.done;
+ return `<header class="bar"><div class="brand"><span class="brandpx">${prop("capsule",30)}</span><b>藥廠社畜人生</b>${s&&s.co!==null?`<span class="mono muted">${s.year} · ${s.age} 歲</span>`:""}</div>
+ <div class="ctl">${running?`<button class="btn ${auto?"on":""}" onclick="toggleAuto()">${auto?"■ 停止快轉":"▶▶ 自動快轉"}</button>`:""}
+ <button class="btn" onclick="restart()">重新投胎</button></div></header>`;
+}
+function idCard(){
+ const c=comp();
+ const mrz=`P<TWN<${s.lot.replace("-","")}<<${(s.role||"GRAD").padEnd(5,"<")}<<${String(s.startYear)}<<<<<<<<`;
+ return `<section class="panel idcard"><div class="idtop"><span>藥師證書 · No. ${s.lot}</span><span>${s.startYear}</span></div>
+ <div class="idhead"><div class="photo">${spr(meLook(),60)}</div><div><div class="idname">${esc(s.name)}</div><div class="idrole">${s.role?esc(title()):"應屆畢業生"}${s.co!==null?"・"+esc(comp().n):""}</div></div></div>
+ <dl class="kv"><dt>畢業</dt><dd>${esc(s.school.n)}</dd><dt>GPA</dt><dd class="mono">${s.gpa.toFixed(2)}</dd>
+ <dt>學歷</dt><dd>${s.master?(s.mfield?"碩士・"+esc(s.mfield):"碩士"):"學士"}</dd>
+ <dt>特質</dt><dd>${esc(s.trait.n)}<span class="muted">（${esc(s.trait.d)}）</span></dd>
+ <dt>家庭</dt><dd>${esc(s.fam.n)}</dd>
+ <dt>公司</dt><dd>${c?esc(c.n)+`<span class="muted">（${TYPES[c.t].n}）</span>`:"<span class=muted>待業中</span>"}</dd>
+ ${s.co!==null&&COMPANIES[s.co].p?`<dt>福利</dt><dd>${perkChips(s.co)}</dd>`:""}
+ <dt>職稱</dt><dd>${s.role?esc(title()):"—"}</dd>
+ <dt>主管</dt><dd>${s.boss?esc(s.boss):"—"}</dd>
+ <dt>年資</dt><dd class="mono">${s.careerYears} 年${s.co!==null?`（本公司 ${s.coYears} 年）`:""}</dd></dl>
+ <div class="mrz">${esc(mrz)}</div></section>`;
+}
+function statsPanel(){
+ const row=(k)=>{const v=Math.round(s.st[k]);return `<div class="st"><span>${STATN[k]}</span><span class="meter m-${k}"><i class="${v<25?"low":""}" style="width:${v}%"></i></span><span class="mono">${v}</span></div>`};
+ const pv=s.role?Math.min(100,Math.round(s.perf/need()*100)):0;
+ return `<section class="panel stats"><h3>狀態 0–100</h3>${["pro","net","san","hp","boss"].map(row).join("")}
+ <div class="st"><span>升遷進度</span><span class="meter m-pv"><i style="width:${pv}%"></i></span><span class="mono">${pv}%</span></div>
+ <div class="money"><div><span class="muted">存款</span><b>${fmtW(s.money)}</b></div><div><span class="muted">月薪</span><b>${s.role?fmtW(monthly()*(1+s.raise)):"—"}</b></div></div></section>`;
+}
+function focusPanel(){
+ if(s.co===null)return "";
+ return `<section class="panel focus"><h3 class="mono muted" style="font-size:12px;letter-spacing:.12em;font-weight:500">今年的重心</h3><div class="chips">${Object.entries(FOCUS).map(([k,f])=>`<button class="btn ${s.focus===k?"on":""}" onclick="setFocus('${k}')" aria-pressed="${s.focus===k}">${f.n}</button>`).join("")}</div><small>${FOCUS[s.focus].d}。每年開始時套用，可以隨時換。</small>${s.study?`<small style="display:block;margin-top:6px">🎓 在職碩士進度 ${s.study.y} / 3 年（重心選「進修充電」每年 +1，其他 +0.5）</small>`:""}</section>`;
+}
+function deltas(d){
+ const parts=Object.entries(d||{}).filter(([k,v])=>Math.abs(v)>=.05).map(([k,v])=>{const vv=k==="money"?fmtW(Math.abs(v)):Math.round(Math.abs(v));return `<span class="${v>0?"up":"dn"}">${STATN[k]} ${v>0?"+":"−"}${vv}</span>`});
+ return parts.length?`<div class="deltas">${parts.join("")}</div>`:"";
+}
+function head(left,right){return `<div class="dochead"><span>${left}</span><span>${right}</span></div>`}
+function docCard(){
+ const c=s.queue[0];
+ const lot=`LOT ${s.lot} · ${s.year}`;
+ if(!c){
+  return head("年度批次紀錄",lot)+`<h2>${s.age} 歲，${esc(title())}</h2><p>今年的重心是「${FOCUS[s.focus].n}」。準備好就往下過一年。</p>
+  <div class="actions">${s.demo&&s.demo.steps&&!s.demo.steps.length&&!auto?`<button class="btn primary" onclick="toggleAuto()">▶▶ 快轉到退休</button><span class="muted" style="font-size:13px">展示模式：約 5 秒跑完一生，接著播回顧</span>`:`<button class="btn primary" onclick="nextYearBtn()">過一年 ›</button><span class="muted" style="font-size:13px">或開「自動快轉」一路過到退休</span>`}</div>`;
+ }
+ if(c.type==="grad"){
+  return head("畢業登記",lot)+`<span class="stamp">${s.master?"碩士畢業":"學士畢業"}</span><h2>${esc(s.school.n)}${s.master?` ＋ ${esc(s.mfield||"研究所")}`:""}</h2>
+  <p class="mono" style="font-size:13px">學歷：${s.master?"碩士 🎓":"學士"} ・ 畢業年齡 ${s.age} 歲 ・ ${s.startYear} 年進入職場${s.master?" ・ 可以直接投 MSL":""}</p>
+  <p>${s.startYear} 年，你從${esc(s.school.n)}畢業，${s.tries===1?"藥師國考一次就考過":"藥師國考第一次差了 3 分，第二次才考過"}${s.master?`，之後又讀了兩年${esc(s.mfield||"碩士")}（外商與 MSL 的門票，所以你比同學晚兩年進職場）`:"，沒有讀碩士（MSL 職缺大多要求碩士以上）"}。GPA ${s.gpa.toFixed(2)}。你是「${esc(s.trait.n)}」型的人：${esc(s.trait.d)}。家裡的狀況：${esc(s.fam.n)}，${esc(s.fam.d)}。</p>
+  <p class="muted">同屆的同學有一半去了醫院，三分之一去了藥局，剩下的人和你一樣，要往藥廠闖。</p>
+  <div class="actions"><button class="btn primary" onclick="act('grad')">開始找工作 ›</button></div>`;
+ }
+ if(c.type==="market"){
+  const title_={first:"第一份工作",hop:"獵頭名單",layoff:"重新投履歷"}[c.ctx];
+  return head(title_,lot)+`<h2>${esc(c.reason)}</h2>${s.demo&&c.posts[0]&&c.posts[0].dq?`<p>課堂展示版：選 1～3 個職缺投履歷，每家只考 ${c.posts[0].dq.length} 題，外商一定會考一題自家公司的特色題，而且要全對才錄取。</p>`:`<p>選最多 3 個職缺投履歷。每個面試考 ${IVQ} 題依職位出的專業題，錄不錄取只看你答對幾題：外商、MSL 和跨級職缺要全對，其他職缺答對 ${IVQ-1} 題。外商偏好碩士或有藥廠經驗的人，新鮮人的履歷可能石沉大海，連面試都沒有。</p>`}<p class="muted" style="font-size:13px">月薪旁邊是跟你現在月薪比的漲跌；綠色標籤是福利、紅色是地雷，進公司後每年都會影響你的狀態和存款。</p>
+  <div class="posts">${c.posts.map((p,i)=>{const co=COMPANIES[p.ci];const sel=c.picks.includes(i);return `<button class="post ${sel?"sel":""}" onclick="act('togglePost',${i})" aria-pressed="${sel}">
+   <span class="row"><span>${TYPES[co.t].n}</span><span>${sel?"✓ 已選":""}</span></span><b>${esc(co.n)}</b><span>${esc(title(p.lv,p.r))}</span><span class="muted" style="font-size:12.5px">${esc(co.d)}</span>
+   <span class="row"><span>月薪 ${fmtW(p.sal)} ${payDiff(p.sal)} · 年終約 ${TYPES[co.t].b} 個月</span><span>門檻 ${ivNeedN(p)}/${ivQN(p)} 題</span></span>${perkChips(p.ci)}</button>`}).join("")}</div>
+  <div class="actions"><button class="btn primary" onclick="act('apply')" ${c.picks.length?"":"disabled"}>投出 ${c.picks.length} 份履歷 ›</button>${c.ctx==="hop"?`<button class="btn" onclick="act('stay')">算了，不投了</button>`:""}</div>`;
+ }
+ if(c.type==="interview"){
+  const ap=c.apps[c.i],co=COMPANIES[ap.ci];
+  const real=c.apps.filter(a=>!a.ghost),ri=real.indexOf(ap);
+  const q=ap.qs[ap.qi],qz=QZ.find(x=>x.id===q.id),need=ivNeed(ap),got=ap.qs.filter(x=>x.ok).length;
+  let h=head(`面試 ${ri+1} / ${real.length} · 第 ${ap.qi+1} / ${ap.qs.length} 題`,lot)+`<h2>${esc(co.n)}・${esc(title(ap.lv,ap.r))}</h2><p class="muted" style="font-size:13px">錄取門檻：${ap.qs.length} 題答對 ${need} 題 · 目前答對 ${got} 題</p><p>${qz.co?`面試官想看你有沒有做功課，翻開${esc(co.n)}的簡介問：`:"面試官推了推眼鏡："}</p><p style="font-size:17px;font-weight:700">${esc(qz.q)}</p>`;
+  if(q.ans==null){
+   h+=`<div class="choices">${q.order.map((oi,i)=>`<button class="choice" onclick="act('answer',${i})"><span>${esc(qz.o[oi])}</span></button>`).join("")}</div>`;
+  } else {
+   const last=ap.qi+1>=ap.qs.length;
+   h+=`<div class="result ${q.ok?"win":"fail"}"><b>${q.ok?"答對了":"答錯了"}</b>${q.ok?"":`<span>正解：${esc(qz.o[0])}</span>`}<span>${esc(qz.exp)}</span><span class="muted" style="font-size:12.5px">出處：${esc(qz.src)}</span></div><div class="actions"><button class="btn primary" onclick="act('ivNext')">${last?"面試結束，看結果 ›":"下一題 ›"}</button></div>`;
+  }
+  return h;
+ }
+ if(c.type==="offers"){
+  const any=c.apps.some(a=>a.ok);
+  return head("錄取通知",lot)+`<h2>${any?`拿到 ${c.apps.filter(a=>a.ok).length} 個 offer`:"全部沒上"}</h2>
+  <div class="choices">${c.apps.map((a,i)=>{const co=COMPANIES[a.ci];const fb=a.ghost?"投了一個月都沒有回音。外商一個職缺常收到幾百封履歷，好缺很多靠內推。":a.qs?`面試答對 ${a.score??a.qs.filter(x=>x.ok).length}/${a.qs.length} 題（門檻 ${ivNeed(a)} 題）。${a.ok?"面試官：「什麼時候可以報到？」":"沒過門檻，答錯的題目已記進期末複習清單。"}`:(a.q&&a.ans!=null?a.q.a[a.ans][2]:"");return `<div class="offer ${a.ok?"":"no"}"><div><b>${esc(co.n)}</b>・${esc(title(a.lv,a.r))}<div class="muted" style="font-size:13px">${esc(fb)}</div>${a.ok?perkChips(a.ci):""}</div>
+   <div class="actions"><span class="r ${a.ok?"ok":"no"}">${a.ok?"錄取 · 月薪 "+fmtW(a.sal)+" "+payDiff(a.sal):a.ghost?"石沉大海":"感謝函"}</span>${a.ok?`<button class="btn primary" onclick="act('accept',${i})">接受</button>`:""}</div></div>`}).join("")}</div>
+  <div class="actions">${c.ctx==="hop"?`<button class="btn" onclick="act('stay')">留在${esc(comp().n)}</button>`:any?"":`<button class="btn primary" onclick="act('fallback')">去好日子連鎖藥局當藥師（永遠缺人，保證錄取）</button>`}</div>`;
+ }
+ if(c.type==="event"){
+  const ev=EV.find(e=>e.id===c.id);
+  if(!c.started){c.started=true;s.seen[ev.id]=(s.seen[ev.id]||0)+1;if(ev.cnt)s.cnt[ev.cnt]++;c.text=ev.text()}
+  evInit(c);const md=MOODS[c.mood];
+  const kn={daily:"工作日常",crisis:"突發事件",fun:"職場小劇場",career:"職涯"}[ev.k];
+  let h=head(`<span class="kind k-${ev.k}">${kn}</span>${s.age} 歲`,lot)+`<h2>${esc(ev.title)}</h2><p>${esc(c.text)}</p><p class="mood">今日狀態：${esc(md.t)}${md.d?`<b class="${md.d>0?"up":"dn"}">成功率 ${md.d>0?"+":"−"}${Math.round(Math.abs(md.d)*100)}%</b>`:""}</p>`;
+  if(!c.result){
+   h+=`<div class="choices">${ev.ch.map((ch,i)=>{const p=evOdds(c,i);return `<button class="choice" onclick="act('choose',${i})"><span>${esc(ch.t)}</span>${p!==undefined?`<span class="odds">成功率 ${Math.round(clamp(p,.03,.97)*100)}%</span>`:""}</button>`}).join("")}</div>`;
+  } else {
+   const r=c.result;
+   h+=`<div class="result ${r.tag}"><span class="muted" style="font-size:13px">你選擇：${esc(r.choice)}${r.odds!==undefined?`（${r.win?"成功":"失敗"}）`:""}</span><span>${esc(r.txt)}</span>${r.extra?`<span class="flair ${r.flair}">${esc(r.extra)}</span>`:""}${deltas(r.d)}</div><div class="actions"><button class="btn primary" onclick="act('next')">繼續 ›</button></div>`;
+  }
+  return h;
+ }
+ if(c.type==="quiz"){
+  const qz=QZ.find(x=>x.id===c.id);
+  const cx=ctxOf(c);
+  let h=head(`<span class="kind k-exam">工作現場・${esc(cx.who)}來問</span>${s.age} 歲`,lot)+`<p class="muted">${esc(cx.t)}</p><h2>${esc(qz.q)}</h2>`;
+  if(c.ans==null){
+   h+=`<div class="choices">${c.order.map((oi,i)=>`<button class="choice" onclick="act('quiz',${i})"><span>${esc(qz.o[oi])}</span></button>`).join("")}</div>`;
+  } else {
+   const ok=c.order[c.ans]===0;
+   h+=`<div class="result ${ok?"win":"fail"}"><b>${ok?"答對了":"答錯了"}</b>${ok?"":`<span>正解：${esc(qz.o[0])}</span>`}<span>${esc(qz.exp)}</span><span class="muted" style="font-size:12.5px">${ok?`${esc(cx.who)}對你的評價上升。`:`${esc(cx.who)}對你的評價下降。`}出處：${esc(qz.src)}</span>${deltas(c.d)}</div><div class="actions"><button class="btn primary" onclick="act('next')">繼續 ›</button></div>`;
+  }
+  return h;
+ }
+ if(c.type==="promo"){
+  return head(`<span class="kind k-career">職涯</span>${s.age} 歲`,lot)+(c.blocked?"":`<span class="stamp">升遷</span>`)+`<h2>${c.blocked?"升遷落空":"升職了"}</h2><p>${esc(c.txt)}</p><div class="actions"><button class="btn primary" onclick="act('promoOK')">繼續 ›</button></div>`;
+ }
+ if(c.type==="info"){
+  if(!c.logged){c.logged=true;if(c.note)addLog(c.title,c.tag,c.note)}
+  return head(`<span class="kind k-${c.k||"daily"}">${c.k==="crisis"?"突發事件":"職涯"}</span>${s.age} 歲`,lot)+`<h2>${esc(c.title)}</h2><p>${esc(c.txt)}</p><div class="actions"><button class="btn primary" onclick="act('next')">${c.end?"看這一生的仿單 ›":"繼續 ›"}</button></div>`;
+ }
+ if(c.type==="layoff"){
+  return head(`<span class="kind k-crisis">突發事件</span>${s.age} 歲`,lot)+`<h2>人資約你「聊一下」</h2><p>小會議室裡，人資和${esc(s.boss)}都在。桌上放著一份文件，標題是「組織調整說明」。你在${esc(comp().n)}待了 ${s.coYears} 年。</p><div class="actions"><button class="btn primary" onclick="act('layoffGo')">簽名，領資遣費 ›</button></div>`;
+ }
+ if(c.type==="burnout"){
+  return head(`<span class="kind k-crisis">突發事件</span>${s.age} 歲`,lot)+`<h2>燃燒殆盡</h2><p>某天早上，你坐在床邊，怎麼樣都站不起來去上班。心理健康歸零了。</p><p class="muted">真實世界裡如果你也有這種感覺，可以撥打 1925 安心專線。</p><div class="choices"><button class="choice" onclick="act('burnout',0)"><span>申請留職停薪半年，好好休息</span></button><button class="choice" onclick="act('burnout',1)"><span>裸辭，休息完再找工作</span></button></div>`;
+ }
+ if(c.type==="fire"){
+  return head(`<span class="kind k-career">職涯</span>${s.age} 歲`,lot)+`<h2>存款突破 ${fmtW(s.money)}</h2><p>你打開試算表算了三次：以 4% 法則來看，你已經可以不用上班了。</p><div class="choices"><button class="choice" onclick="act('fire',0)"><span>提早退休，明天就遞辭呈</span></button><button class="choice" onclick="act('fire',1)"><span>再做幾年，在家會無聊</span></button></div>`;
+ }
+ if(c.type==="quiet"){
+  const lines=[`平凡的一年。你喝了大約 ${rint(380,620)} 杯咖啡。`,`今年沒什麼大事。你學會了在會議中保持清醒的眼神。`,`今年你填了 ${rint(30,90)} 份表單，簽了 ${rint(200,900)} 個名。`,`公司換了新的報帳系統，你花了三個月才搞懂。`,`同事揪團購了十二次，你跟了九次。`];
+  if(!c.txt){c.txt=pick(lines);addLog(c.txt,"")}
+  return head(`年度批次紀錄`,lot)+`<h2>${s.age} 歲，平靜的一年</h2><p>${esc(c.txt)}</p><div class="actions"><button class="btn primary" onclick="act('quiet')">繼續 ›</button></div>`;
+ }
+ return "";
+}
+function moodColor(m){const t=clamp(m/100,0,1);return `color-mix(in oklab, var(--bad) ${Math.round((1-t)*100)}%, var(--ok))`}
+function mapPanel(){
+ const total=Math.max(65-(s.startYear-2026+24),s.years.length);
+ let cells="";let prev=null;
+ s.years.forEach(y=>{cells+=`<i title="${y.age} 歲" class="${prev!==null&&y.ci!==prev?"cut":""}" style="background:${moodColor(y.mood)}"></i>`;prev=y.ci});
+ for(let i=s.years.length;i<total;i++)cells+=`<i class="empty"></i>`;
+ return `<section class="panel sec"><h3>職涯地圖 · 一格 = 一年</h3><div class="map">${cells}</div><div class="legend"><span><i style="background:var(--ok)"></i>身心不錯</span><span><i style="background:var(--bad)"></i>快撐不住</span><span><i style="outline:2px solid var(--accent2);outline-offset:1px"></i>換公司</span></div></section>`;
+}
+function logPanel(){
+ return `<section class="panel sec"><h3>人生紀錄 · 最新的在前</h3><ul class="log">${s.log.slice(0,60).map(l=>`<li class="${l.tag}"><span class="a">${l.age}歲</span><span class="t">${esc(l.txt)}</span></li>`).join("")}</ul></section>`;
+}
+function rankOf(){
+ const r=[];
+ if(s.fireAge)r.push("財務自由的逃脫者");
+ if(s.cnt.auditWin>=2)r.push("稽核不倒翁");
+ if(s.cnt.hops>=4)r.push("跳槽候鳥");
+ if(s.cnt.sickOk>=2)r.push("病假請假大師");
+ if(s.cnt.layoffs>=2)r.push("組織調整倖存者");
+ if(s.peakLevel>=7)r.push("藥界霸總");
+ if(s.notes.fail.length>=6)r.push("偏差報告常客");
+ if(s.cnt.guilt>=5&&s.cnt.sickOk===0)r.push("情勒耐受體質");
+ if(!r.length)r.push(s.peakLevel>=4?"資深高級社畜":s.peakLevel>=2?"中堅社畜":"樸實社畜");
+ return r[0];
+}
+function renderEnd(){
+ const yrs=Math.max(1,s.careerYears);
+ const peakT=s.hist.length?s.hist.map(h=>h.top).pop():"—";
+ const cups=Math.round(yrs*480);
+ const fx=[];
+ if(s.st.hp<40)fx.push("腰痠背痛、肝指數上升、頸椎曲度變直");
+ if(s.st.san<40)fx.push("星期日晚上焦慮、聽到 LINE 提示音會心悸");
+ if(s.cnt.guilt>0)fx.push(`被主管情緒勒索 ${s.cnt.guilt} 次`);
+ if(s.cnt.ot>3000)fx.push(`累積加班約 ${s.cnt.ot.toLocaleString("zh-TW")} 小時`);
+ if(!fx.length)fx.push("未觀察到明顯副作用（罕見個案）");
+ const li=a=>a.length?`<ul>${a.slice(0,8).map(x=>`<li>${x.age} 歲：${esc(x.t)}</li>`).join("")}</ul>`:`<span class="muted">無</span>`;
+ const career=s.hist.map(h=>`${esc(h.co)}（${h.from}–${h.to??s.age} 歲，${esc(h.top)}）`).join("；")||"—";
+ const share=`【藥廠社畜人生】${s.name}，${s.school.n}畢業，${yrs} 年職涯待過 ${s.hist.length} 家公司，最高職稱「${peakT}」，稱號「${rankOf()}」，社畜動物是${wrAnimal()[0]}${wrAnimal()[1]}。投了 ${s.cnt.apps} 份履歷、拿到 ${s.cnt.offers} 個 offer，被情勒 ${s.cnt.guilt} 次，工作中專業題答對 ${s.quiz.ok}/${s.quiz.n}，退休存款 ${Math.round(s.money)} 萬。`;
+ app.innerHTML=topbar()+`<article class="panel insert">
+ <div class="rx"><span>Rx only · 本仿單僅供娛樂</span><span>批號 ${s.lot} · 有效期限 ${s.startYear}–${s.year}</span></div>
+ <div class="endhead"><div><h2>${esc(s.name)} 社畜一生®<br><span style="font-size:.55em">${yrs} 年持續釋放錠</span></h2>
+ <div class="rank">稱號：${esc(rankOf())}</div><div class="rank" style="display:flex;align-items:center;gap:6px">社畜動物：${aniPx(28)}${esc(wrAnimal()[1])}</div></div>${spr(meLook(),76)}</div>
+ <div class="figs">
+  <div><b>${s.hist.length}</b><span>任職公司</span></div>
+  <div><b>${s.cnt.offers}/${s.cnt.apps}</b><span>offer／投遞履歷</span></div>
+  <div><b>${s.cnt.promos}</b><span>升遷次數</span></div>
+  <div><b>${fmtW(s.peakSal)}</b><span>最高月薪</span></div>
+  <div><b>${fmtW(s.money)}</b><span>退休存款</span></div>
+  <div><b>${s.cnt.guilt}</b><span>被情勒次數</span></div>
+ </div>
+ <dl class="ins">
+  <dt>【成分】</dt><dd>每一生含：${esc(s.school.n)}學位 1 張、藥師證書 1 張、咖啡因約 ${cups.toLocaleString("zh-TW")} 杯、「${esc(s.trait.n)}」特質 適量。</dd>
+  <dt>【適應症】</dt><dd>${career}</dd>
+  <dt>【用法用量】</dt><dd>每週五天，每天至少九小時；必要時 LINE 隨傳隨到。${s.fireAge?`本品於 ${s.fireAge} 歲提早停藥（財務自由）。`:""}</dd>
+  <dt>【臨床療效】</dt><dd>${li(s.notes.win)}</dd>
+  <dt>【不良事件通報】</dt><dd>${li(s.notes.fail)}</dd>
+  <dt>【啼笑皆非】</dt><dd>${li(s.notes.fun)}</dd>
+  <dt>【副作用】</dt><dd>${fx.join("；")}。</dd>
+  <dt>【專業題複習】</dt><dd>職涯中被考了 ${s.quiz.n} 題，答對 ${s.quiz.ok} 題${s.quiz.n?`（${Math.round(s.quiz.ok/s.quiz.n*100)}%）`:""}。${s.quiz.wrong.length?`答錯的題目，期末考前請再看一次：<ul>${s.quiz.wrong.map(id=>{const z=QZ.find(x=>x.id===id);return `<li>${esc(z.q)}<br><b>${esc(z.o[0])}</b> <span class="muted">（${esc(z.src)}）</span></li>`}).join("")}</ul>`:"全部答對，可以直接去考期末考了。"}</dd>
+  <dt>【儲存條件】</dt><dd>室溫保存，避免陽光與主管直射。請放置於孩童與獵頭不易取得之處。</dd>
+ </dl>
+ ${mapPanel().replace('class="panel sec"','class="sec" style="padding:0"')}
+ <div class="actions"><button class="btn primary" onclick="restart()">再活一次社畜人生</button><button class="btn" onclick="openWrap()">▶ 重看一生回顧</button><button class="btn" id="copyBtn" onclick="copyShare()">複製結果</button></div>
+ <p class="note" id="shareText">${esc(share)}</p>
+ <p class="note">外商藥廠使用真實名稱，公司介紹與面試的公司題取材自課堂講義與公開新聞；薪水、福利、職場事件都是遊戲虛構，不代表該公司的真實情況。本土藥廠、生技、CRO、CDMO 與藥局為虛構公司。學校為隨機抽籤，數值與事件純屬娛樂。</p>
+ </article>`;
+ window._share=share;
+}
+// ======================= 社畜一生回顧（故事式動畫，退休時播放） =======================
+const QCAT={form:"處方設計",gmp:"GMP 與品質",ind:"法規・臨床・市場",co:"各家藥廠"};
+function qCat(z){return z.co?"co":qTag(z)}
+function qStat(z,ok){const c=s.quiz.cat||(s.quiz.cat={}),k=qCat(z);c[k]=c[k]||{ok:0,n:0};c[k].n++;if(ok)c[k].ok++}
+// 「猜猜哪件事真的發生過」用的假回憶
+const WRAP_DECOY=["尾牙抽中最大獎：一台氣炸鍋","被拉進 37 個 LINE 群組，其中 12 個只有長官在講話","查廠前一晚，在無塵室更衣室睡著","幫主管做了他自己的升遷簡報","被客戶當成新來的實習生","在電梯裡跟總經理聊了 30 秒，他記住了你的名字","報帳少貼一張發票，被財務退件四次","連續加班到看見大樓保全換了三班","在年度旅遊的遊覽車上被逼著唱了五首歌","把「全部回覆」按成「轉寄給總部」","離職面談時，人資比你還先哭","午休時被叫去幫忙搬 40 箱留樣"];
+let WR=null;
+const wrEsc=t=>esc(String(t));
+// 社畜動物：4 個維度（跳槽、加班、人脈、敢拒絕）組成 16 種
+const ANIMALS={
+ "0000":["🐢","老神在在烏龜","一間公司待到退休，準時下班，SOP 寫得比誰都完整。主管說什麼都先點頭，慢慢熬也是一種勝利。"],
+ "0001":["🐱","準時下班貓","專心把自己的事做好，五點半一到就消失。不想做的事會直接說，卻沒人真的討厭你。"],
+ "0010":["🦦","和事佬水獺","部門的潤滑劑，誰跟誰吵架都找你。不換公司也不加班，人緣好到連 QA 都會幫你。"],
+ "0011":["🦢","優雅天鵝","人脈廣、界線清楚，該拒絕的會議一場都不去。看起來從容，水面下其實腳一直在划。"],
+ "0100":["🐂","任勞任怨老黃牛","最標準的社畜：死守一間公司，加班不囉嗦，被情勒也默默吞下。公司少了你，產線會停。"],
+ "0101":["🦫","工作狂河狸","埋頭蓋自己的水壩，技術一流，加班是因為自己想做好。有人想塞爛攤子給你，會被你擋回去。"],
+ "0110":["🐕","忠心柴犬","對公司忠心耿耿，隨叫隨到，大家都喜歡你。只是主管一句「拜託」，你就把週末交出去了。"],
+ "0111":["🦁","帶隊獅子","守著自己的地盤，帶團隊一起衝。加班是常態，但誰欺負你的組員你第一個站出來。"],
+ "1000":["🦀","換殼寄居蟹","殼小了就換，一路換到合身的公司。不愛應酬，準時下班，履歷越換越漂亮。"],
+ "1001":["🦊","精算狐狸","每次跳槽都算好薪水和福利，不加班、不吃虧，獵頭電話接得比誰都多。"],
+ "1010":["🐬","交際海豚","到哪都能交到朋友，換工作靠的是人脈。準時下班去聚餐，下一份工作常常就在飯局上。"],
+ "1011":["🦚","自帶光環孔雀","人脈廣、敢開口、換工作像換季，履歷上每一段都閃閃發亮。"],
+ "1100":["🐝","採蜜工蜂","四處採蜜的技術人，每到一間公司都加班把專業學滿，學完就飛去下一朵花。"],
+ "1101":["🦅","獵頭老鷹","眼光精準，看準機會就俯衝。拚起來沒日沒夜，但不想要的獵物一眼都不看。"],
+ "1110":["🐒","跳樹猴子","在各家藥廠之間盪來盪去，到哪都混得開，也到哪都加班。人太好，常常被塞工作。"],
+ "1111":["🐙","八爪章魚","什麼都想抓：換公司、加班、經營人脈、還敢跟主管討價還價。八隻手都不夠用。"]
+};
+// 社畜動物像素圖：h = 左半邊（8 格，自動鏡像），f = 完整 16 格
+const K="#2A211C";
+const ANIPX={
+ "0000":{pal:{k:K,G:"#7CB85A",g:"#3E7B3A",l:"#B5D98A",w:"#fff"},f:[
+"................","................",".....kkkkk......","....kGgGgGk.....","...kGgGgGgGk.kk.",
+"..kGgGgGgGgGkllk","..kgGgGgGgGgklkk","..kkkkkkkkkkklllk".slice(0,16),"..kllkkkkkkllkk.",
+"..kllk....kllk..","...kk......kk...","................","................","................","................","................"]},
+ "0001":{pal:{k:K,g:"#9AA3AD",d:"#7C858F",p:"#F2A0A8",w:"#fff"},h:[
+"........","........",".kk.....",".kpk....",".kppkkkk",".kgggggg","kgdggggg","kggggggg",
+"kggkkggg","kggkwggg","kpgggggg","kgggggkp",".kgggggg","..kkkkkk","........","........"]},
+ "0010":{pal:{k:K,b:"#8A5A3C",l:"#E2C39E",w:"#fff"},h:[
+"........","........","..kk.kkk",".kbbkbbb",".kbbbbbb","kbbbbbbb","kbbkkbbb","kbbkwbbb",
+"kbblllll","kbllllkk","kbllllll",".kbllllk",".kbbllll","..kkkkkk","........","........"]},
+ "0011":{pal:{k:K,w:"#fff",s:"#D5DCE6",o:"#E8913A",b:"#8EC3E8"},f:[
+"................",".......kkk......","......kwwwk.....","......kwkwkoo...",
+"......kwwwkkoo..",".......kwwk.....",".......kwwk.....","......kwwk......",
+"..kk..kwwk......",".kwwkkwwwwkk....",".kwwwwwwwwwwk...",".kswwwwwwwwwk...",
+"..kssswwwwwk....","...kkkkkkkkk....","..bbbbbbbbbbbb..","................"]},
+ "0100":{pal:{k:K,y:"#C8924A",h:"#EDE3C8",n:"#EBB49A",w:"#fff"},h:[
+"........","........","kk......","khk..kkk",".khkkyyy","..kyyyyy",".kyyyyyy","kyykkyyy",
+"kyykwyyy","kyyyyyyy",".knnnnnn",".knknnnn",".knnnnnn","..kkkkkk","........","........"]},
+ "0101":{pal:{k:K,b:"#9A6438",l:"#CF9E70",w:"#fff"},h:[
+"........","........","...kk.kk","..kbbkbb","..kbbbbb",".kbbbbbb",".kbkkbbb",".kbkwbbb",
+".kbbbbbb",".kblllll",".kbllllk",".kblllll","..kbllkw","...kkkkw","........","........"]},
+ "0110":{pal:{k:K,o:"#D98A3D",c:"#F5E3C3",w:"#fff"},h:[
+"........",".k......",".kok....",".kcok...",".kooookk",".koooooo","kocooooo","kookkooo",
+"kookwooo","kcccoooo","kcccccck",".kcccckc","..kccccc","...kkkkk","........","........"]},
+ "0111":{pal:{k:K,m:"#B8642A",y:"#E8B04A",l:"#F4D69A",w:"#fff"},h:[
+"........","..kkkkkk",".kmmmmmm","kmmmmmmm","kmmyyyyy","kmyyyyyy","kmykkyyy","kmykwyyy",
+"kmyyyyyy","kmyylllk","kmmyllll",".kmmylll",".kmmmmmm","..kkkkkk","........","........"]},
+ "1000":{pal:{k:K,r:"#D9443A",w:"#fff"},h:[
+"........",".kk.....","krrk....","krrk.kk.",".krk.kw.",".krk..k.","..kkkkkk","..krrrrr",
+".krrrrrr","krrrrrrr","krrrrrrr",".krrrrrr","..kkkkkk",".k.k.k..","k.k.k...","........"]},
+ "1001":{pal:{k:K,o:"#E07A2E",w:"#fff"},h:[
+"........","kk......","kok.....","kook....","koookkkk","kooooooo","kooooooo","kokkoooo",
+"kookoooo","kwwooooo",".kwwwooo","..kwwwww","...kwwwk","....kkkk","........","........"]},
+ "1010":{pal:{k:K,b:"#5AA0D8",l:"#CDE6F5",w:"#fff"},f:[
+"................","................","........kk......",".......kbk......",
+"....kkkbbbkkk...","...kbbbbbbbbbk..","..kbbbbbbbbbbbk.","kkbbkbbbbbbbbbbk",
+"klllllbbbbbbbbbk",".kkkklllllbbbbbk",".....kkkklllbbk.","........kkkkbkbk",
+"..........kbbbbk","...........kkkk.","................","................"]},
+ "1011":{pal:{k:K,g:"#3E9A6A",y:"#F2C94C",e:"#2C6FB8",b:"#2A5FC0",o:"#E8913A"},h:[
+"...kkkkk","..kggggg",".kgyyggg","kgyeykkk","kggyykbb","kggykbkb","kgyykbbo","kyeygkbb",".kyygkbb","..kggkbb","...kkkbb",".....kbb",".....kbb",".....kkk","......y.","........"]},
+ "1100":{pal:{k:K,y:"#F2C230",w:"#E3F1FA"},h:[
+"........","...k....","....k...",".....kkk",".kk.kyyy","kwwkyyyy","kwwkykyy","kwwwkyyy",
+".kwwkkkk","..kkyyyy","...kkkkk","...kyyyy","....kkkk",".......k","........","........"]},
+ "1101":{pal:{k:K,w:"#fff",y:"#F2B33D",b:"#6B4A2E"},h:[
+"........","........","....kkkk","...kwwww","..kwwwww","..kwkkww","..kwwkky","..kwwwky",
+"...kwwwk","..kbbkww",".kbbbbkw","kbbbbbkw","kbbbbkww",".kkbbkkk","...kyk..","........"]},
+ "1110":{pal:{k:K,b:"#8A5A3A",f:"#F0C9A0"},h:[
+"........","........","....kkkk","...kbbbb","..kbbbbb",".kbbfffb","kfkfffff","kfkffkff",
+"kfkfffff",".kbfffff",".kbfffkf","..kbffff","..kbffkk","...kbfff","....kkkk","........"]},
+ "1111":{pal:{k:K,p:"#E0607A",P:"#F296A8",w:"#fff"},h:[
+"........","....kkkk","..kkpppp",".kpppppp",".kpPpppp","kppppwwp","kppppwkp","kppppppp",
+"kpPppppp",".kpppppp","kppkppkp","kpkkpkkp","kpk.kpk.",".k...k..","........","........"]}
+};
+function aniRows(a){return a.f||a.h.map(r=>r+[...r].reverse().join(""))}
+function aniPx(w){const k=wrDims().map(d=>d[2]>=.5?1:0).join(""),a=ANIPX[k];return pxSvg(aniRows(a),a.pal,w,w)}
+function wrDims(){
+ // 門檻依多局模擬的中位數校正，讓 16 種動物都有機會出現
+ const yrs=Math.max(1,s.careerYears),ot_y=s.cnt.ot/yrs;
+ let tot=0,ppl=0;s.hist.forEach(h=>{const y=Math.max(1,(h.to??s.age)-h.from),k=ROLES[h.role]&&ROLES[h.role].k;tot+=y;ppl+=k==="net"?y:k==="hp"&&h.role==="RPh"?y/2:0});
+ const soc=.65*(tot?ppl/tot:.5)+.35*clamp(.5+(s.st.net-s.st.pro-12)/50,0,1);
+ const no=(s.cnt.sickOk+1)/(s.cnt.guilt+s.cnt.sickOk+2);
+ return [["從一而終","跳槽候鳥",clamp(s.cnt.hops*10/yrs/2,0,1)],["準時下班","爆肝加班",clamp(.5+(ot_y-280)/300,0,1)],["專業技術","人脈社交",clamp(soc+.22,0,1)],["默默吞下","勇敢說不",clamp(.5+(no-.33)*2.5,0,1)]];
+}
+function wrAnimal(){return ANIMALS[wrDims().map(d=>d[2]>=.5?1:0).join("")]}
+function wshuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function wpickR(a){return a[Math.floor(Math.random()*a.length)]}
+function wrSlides(){
+ const yrs=Math.max(1,s.careerYears),sl=[];
+ const Y=s.years.filter(y=>y.sal),ot=Math.round(s.cnt.ot);
+ const coN=ci=>ci!=null&&COMPANIES[ci]?COMPANIES[ci].n:"—";
+ const hist=s.hist.map(h=>({...h,to:h.to??s.age,yrs:Math.max(1,(h.to??s.age)-h.from)}));
+ // 1 開場
+ sl.push({bg:"#C4432C",fg:"#FFF4E6",html:`<p class="wr-k" style="--d:0">社畜一生回顧 · ${s.startYear}–${s.year}</p>
+  <div class="wr-me" style="--d:1">${spr(meLook(),96)}</div>
+  <h2 class="wr-big" style="--d:2">${wrEsc(s.name)}，<br>你的 <span data-n="${yrs}">${yrs}</span> 年<br>藥廠人生</h2>
+  <p class="wr-sub" style="--d:3">從${wrEsc(s.school.n)}畢業那天起，${s.hist.length} 家公司、${s.cnt.apps} 份履歷、${s.quiz.n} 道專業題。<br>我們幫你整理好了。</p>`});
+ // 2 猜加班時數
+ if(ot>=60){const r=x=>Math.max(37,Math.round(x)),u=(a,b)=>a+Math.random()*(b-a);
+  // 真實答案隨機落在最小、中間或最大，誘答也不吃展示模式的固定種子
+  const pos=Math.floor(Math.random()*3),mult=[[u(1.35,1.6),u(1.85,2.4)],[u(.45,.65),u(1.4,1.8)],[u(.4,.52),u(.64,.8)]][pos];
+  const opts=wshuf([{t:ot,ok:1},...mult.map(m=>({t:r(ot*m+u(-40,40)),ok:0}))]);
+  sl.push({bg:"#17212A",fg:"#F6F3EA",hi:"#F2B84B",guess:{q:"猜猜看：這輩子你總共加班了幾小時？",opts:opts.map(o=>({t:o.t.toLocaleString("zh-TW")+" 小時",ok:o.ok}))},
+   after:()=>`<p class="wr-k" style="--d:0">你的加班總時數</p><p class="wr-num" style="--d:1"><span data-n="${ot}">0</span><small> 小時</small></p>
+   <p class="wr-sub" style="--d:2">相當於連續 <b>${Math.round(ot/24)}</b> 天不睡覺，或 <b>${Math.round(ot/2.5)}</b> 部電影。</p>
+   <p class="wr-sub" style="--d:3">${ot/yrs>320?"你的主管應該很喜歡你。你的家人可能不太認得你。":ot/yrs>150?"不算誇張，但打卡鐘記得你。":"你是少數會準時下班的人。請繼續保持。"}</p>`})}
+ // 3 職涯地圖
+ if(hist.length){const mx=Math.max(...hist.map(h=>h.yrs)),lg=hist.reduce((a,b)=>b.yrs>a.yrs?b:a);
+  sl.push({bg:"#F2B84B",fg:"#17212A",html:`<p class="wr-k" style="--d:0">你的職涯路線</p><h2 class="wr-mid" style="--d:1">待過 <span data-n="${new Set(hist.map(h=>h.co)).size}">0</span> 家公司${hist.length>new Set(hist.map(h=>h.co)).size?`<br><small style="font-size:.6em">換過 ${hist.length} 份工作</small>`:""}</h2>
+   <div class="wr-bars">${hist.slice(-6).map((h,i)=>`<div class="wr-bar" style="--d:${i+2}"><span><b>${wrEsc(h.co)}</b><em>${h.from}–${h.to} 歲 · ${wrEsc(h.top)}</em></span><i style="--w:${Math.round(h.yrs/mx*100)}%"></i></div>`).join("")}</div>
+   <p class="wr-sub" style="--d:${Math.min(hist.length,6)+2}">待最久的是 <b>${wrEsc(lg.co)}</b>，${lg.yrs} 年。${s.cnt.hops?`跳槽 ${s.cnt.hops} 次`:"一次都沒跳槽"}${s.cnt.layoffs?`，被組織調整 ${s.cnt.layoffs} 次`:""}，升遷 ${s.cnt.promos} 次。</p>`})}
+ // 4 猜月薪最高的年紀
+ if(Y.length>=4){const pk=Y.reduce((a,b)=>b.sal>a.sal?b:a);const others=wshuf(Y.filter(y=>Math.abs(y.age-pk.age)>=4).map(y=>y.age)).slice(0,2);
+  if(others.length===2){const W=320,H=150,a0=Y[0].age,a1=Y[Y.length-1].age,smax=pk.sal*1.08;
+   const X=a=>(a-a0)/Math.max(1,a1-a0)*W,Yp=v=>H-v/smax*H;const pts=Y.map(y=>`${X(y.age).toFixed(1)},${Yp(y.sal).toFixed(1)}`).join(" ");
+   sl.push({bg:"#2A7656",fg:"#F1FFF7",hi:"#F2B84B",guess:{q:"猜猜看：你的月薪在幾歲時最高？",opts:wshuf([{t:pk.age+" 歲",ok:1},...others.map(a=>({t:a+" 歲",ok:0}))])},
+    after:()=>`<p class="wr-k" style="--d:0">月薪高峰</p><p class="wr-num" style="--d:1"><span data-n="${pk.sal}" data-dec="1">0</span><small> 萬</small></p>
+    <p class="wr-sub" style="--d:2">${pk.age} 歲，在${wrEsc(coN(pk.ci))}。</p>
+    <svg class="wr-chart" style="--d:3" viewBox="-8 -12 ${W+16} ${H+30}" aria-label="月薪曲線"><polyline points="${pts}" pathLength="1"/><circle cx="${X(pk.age)}" cy="${Yp(pk.sal)}" r="6"/><text x="0" y="${H+18}">${a0} 歲</text><text x="${W}" y="${H+18}" text-anchor="end">${a1} 歲</text></svg>
+    <p class="wr-sub" style="--d:4">退休時存款 <b>${fmtW(s.money)}</b>。</p>`})}}
+ // 5 猜哪件事真的發生過
+ const plain=n=>!/國考|升任|加入|上市|裁員名單|提早退休/.test(n.t)&&!COMPANIES.some(c=>n.t.includes(c.n));
+ const real=[...s.notes.fun,...s.notes.win,...s.notes.fail].filter(plain),realFun=s.notes.fun.filter(plain);
+ if(real.length){const tr=wpickR(realFun.length&&Math.random()<.65?realFun:real);const dec=wshuf(WRAP_DECOY).slice(0,2);
+  sl.push({bg:"#5E4BAE",fg:"#FFFFFF",hi:"#F2B84B",guess:{q:"下面哪一件事，真的發生在你身上？",opts:wshuf([{t:tr.t,ok:1},...dec.map(t=>({t,ok:0}))])},
+   after:()=>`<p class="wr-k" style="--d:0">真的發生過</p><h2 class="wr-mid" style="--d:1">${tr.age} 歲那年，<br>${wrEsc(tr.t)}。</h2>
+   <p class="wr-sub" style="--d:2">另外兩件沒有發生在你身上，但在 PTT 和 Dcard 上，每天都有人遇到。</p>`})}
+ // 6 人生精選
+ const hl=[];
+ if(hist[0])hl.push(["第一份工作",`${hist[0].from} 歲，${hist[0].co}`]);
+ const w=s.notes.win.find(n=>!/國考/.test(n.t));if(w)hl.push(["高光時刻",`${w.age} 歲，${w.t}`]);
+ const f=s.notes.fail[0];if(f)hl.push(["最低潮",`${f.age} 歲，${f.t}`]);
+ const lvOf=t=>{let b=-1,bl=0;LEVELS.forEach((L,i)=>{if(t.endsWith(L)&&L.length>bl){b=i;bl=L.length}});return b};
+ const top=hist.length?hist.reduce((a,b)=>lvOf(b.top)>lvOf(a.top)?b:a):null;
+ if(top)hl.push(["最高職稱",`${top.top}（${top.co}）`]);
+ if(s.fireAge)hl.push(["提早停藥",`${s.fireAge} 歲財務自由，提早退休`]);
+ if(hl.length>=2)sl.push({bg:"#F6F3EA",fg:"#17212A",hi:"#C4432C",html:`<p class="wr-k" style="--d:0">值得紀念的時刻</p><h2 class="wr-mid" style="--d:1">你的人生精選</h2>
+  <ol class="wr-list">${hl.slice(0,5).map((h,i)=>`<li style="--d:${i+2}"><span>${wrEsc(h[0])}</span><b>${wrEsc(h[1])}</b></li>`).join("")}</ol>`});
+ // 7 身心曲線
+ if(s.years.length>=3){const best=s.years.reduce((a,b)=>b.mood>a.mood?b:a),worst=s.years.reduce((a,b)=>b.mood<a.mood?b:a);
+  sl.push({bg:"#10161B",fg:"#E3E9ED",hi:"#5DBE92",html:`<p class="wr-k" style="--d:0">身心曲線 · 一格一年</p><h2 class="wr-mid" style="--d:1">你的 ${s.years.length} 年</h2>
+   <div class="wr-grid" style="--d:2">${s.years.map((y,i)=>`<i style="background:${moodColor(y.mood)};--i:${i}" title="${y.age} 歲"></i>`).join("")}</div>
+   <p class="wr-sub" style="--d:3">最快樂的一年：<b>${best.age} 歲</b>，在${wrEsc(coN(best.ci))}。</p>
+   <p class="wr-sub" style="--d:4">最想離職的一年：<b>${worst.age} 歲</b>，在${wrEsc(coN(worst.ci))}。</p>`})}
+ // 8 專業題分析
+ if(s.quiz.n){const pct=Math.round(s.quiz.ok/s.quiz.n*100),cat=s.quiz.cat||{};const ks=Object.keys(QCAT).filter(k=>cat[k]&&cat[k].n);
+  const best=ks.length?ks.reduce((a,b)=>cat[b].ok/cat[b].n>cat[a].ok/cat[a].n?b:a):null;
+  sl.push({bg:"#E8EDF0",fg:"#17212A",hi:"#C4432C",html:`<p class="wr-k" style="--d:0">專業題成績單</p>
+   <div class="wr-donut" style="--d:1;--p:${pct}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="bgc"/><circle cx="60" cy="60" r="50" class="fgc" pathLength="100"/></svg><b><span><span data-n="${pct}">0</span>%</span></b></div>
+   <p class="wr-sub" style="--d:2">面試加上班，一共被考了 ${s.quiz.n} 題，答對 ${s.quiz.ok} 題。</p>
+   <div class="wr-cats">${ks.map((k,i)=>{const p=Math.round(cat[k].ok/cat[k].n*100);return `<div style="--d:${i+3}"><span>${QCAT[k]}</span><i style="--w:${p}%"></i><em>${p}%</em></div>`}).join("")}</div>
+   ${best?`<p class="wr-sub" style="--d:${ks.length+3}">你的強項：<b>${QCAT[best]}</b>。${s.quiz.wrong.length?`答錯的 ${s.quiz.wrong.length} 題整理在仿單最後，期末考前記得看。`:"一題都沒錯，期末考穩了。"}</p>`:""}`})}
+ // 9 社畜人格與職涯分析
+ const dims=wrDims(),an=wrAnimal();
+ const yrsBy={};hist.forEach(h=>yrsBy[h.role]=(yrsBy[h.role]||0)+h.yrs);
+ const main=Object.keys(yrsBy).sort((a,b)=>yrsBy[b]-yrsBy[a])[0];
+ const sug=Object.keys(ROLES).filter(r=>r!=="RPh"&&!yrsBy[r]&&(!ROLES[r].master||s.master)).sort((a,b)=>(s.st[ROLES[b].k]+(b==="MSL"?6:0))-(s.st[ROLES[a].k]+(a==="MSL"?6:0)))[0];
+ sl.push({bg:"linear-gradient(165deg,#C4432C,#DE9C2F)",fg:"#FFFFFF",hi:"#17212A",html:`<p class="wr-k" style="--d:0">你的社畜動物是……</p>
+  <div class="wr-ani" style="--d:1"><span>${aniPx(96)}</span></div>
+  <h2 class="wr-big" style="--d:2;text-align:center">${an[1]}</h2>
+  <p class="wr-sub" style="--d:3">${an[2]}</p>
+  <div class="wr-dims">${dims.map((d,i)=>`<div style="--d:${i+4}"><span>${d[0]}</span><i><b style="--x:${Math.round(d[2]*100)}%"></b></i><span>${d[1]}</span></div>`).join("")}</div>
+  ${main?`<p class="wr-sub" style="--d:8">職涯分析：你做最久的是 <b>${wrEsc(ROLES[main].n)}</b>（${yrsBy[main]} 年）。${sug?`依退休時的能力值，下輩子可以試試 <b>${wrEsc(ROLES[sug].n)}</b>。`:""}</p>`:""}`});
+ // 10 結尾
+ sl.push({bg:"#17212A",fg:"#F6F3EA",hi:"#F2B84B",end:1,html:`<p class="wr-k" style="--d:0">${s.startYear}–${s.year} · 社畜一生回顧</p><h2 class="wr-big" style="--d:1">辛苦了，<br>${wrEsc(s.name)}。</h2>
+  <div class="wr-figs" style="--d:2"><div><b data-n="${s.hist.length}">0</b><span>家公司</span></div><div><b data-n="${s.cnt.promos}">0</b><span>次升遷</span></div><div><b data-n="${s.cnt.guilt}">0</b><span>次被情勒</span></div></div>
+  <p class="wr-sub" style="--d:3">接下來是你的「社畜一生」仿單，答錯的專業題也在裡面。</p>
+  <div class="wr-acts" style="--d:4"><button class="wr-btn" onclick="closeWrap()">看我的社畜仿單</button><button class="wr-btn ghost" onclick="wrGo(0)">從頭再看一次</button></div>`});
+ return sl;
+}
+function openWrap(){
+ closeWrap();
+ WR={i:0,sl:wrSlides(),ans:{},t:null};
+ const el=document.createElement("div");el.id="wrap";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","社畜一生回顧");
+ el.innerHTML=`<div class="wr-card" id="wrCard"></div>`;
+ document.body.appendChild(el);
+ el.addEventListener("click",e=>{if(e.target===el){closeWrap();return}if(e.target.closest("button"))return;const c=document.getElementById("wrCard");if(!c||!c.contains(e.target))return;const r=c.getBoundingClientRect();if(e.clientX-r.left<r.width*.3)wrGo(WR.i-1);else wrNext()});
+ document.addEventListener("keydown",wrKey);
+ wrDraw();
+}
+function wrKey(e){if(!WR)return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();wrNext()}else if(e.key==="ArrowLeft")wrGo(WR.i-1);else if(e.key==="Escape")closeWrap()}
+function closeWrap(){if(WR&&WR.t)clearTimeout(WR.t);const el=document.getElementById("wrap");if(el)el.remove();document.removeEventListener("keydown",wrKey);WR=null}
+function wrNext(){if(!WR)return;const c=WR.sl[WR.i];if(c.guess&&WR.ans[WR.i]==null)return;if(WR.i<WR.sl.length-1)wrGo(WR.i+1)}
+function wrGo(i){if(!WR)return;WR.i=clamp(i,0,WR.sl.length-1);wrDraw()}
+function wrAns(k){if(!WR)return;WR.ans[WR.i]=k;wrDraw()}
+const WR_DUR=7500;
+function wrDur(){return s&&s.demo?5000:WR_DUR} // 展示模式每張卡片停 5 秒
+function wrDraw(){
+ const card=document.getElementById("wrCard");if(!card||!WR)return;
+ clearTimeout(WR.t);
+ const c=WR.sl[WR.i],a=WR.ans[WR.i],waiting=c.guess&&a==null;
+ card.style.setProperty("--wb",c.bg);card.style.setProperty("--wf",c.fg);card.style.setProperty("--wh",c.hi||c.fg);card.style.background=c.bg;card.style.color=c.fg;
+ let body;
+ if(c.guess){
+  const opts=c.guess.opts.map((o,k)=>`<button class="wr-opt ${a==null?"":o.ok?"ok":k===a?"no":"dim"}" ${a==null?`onclick="wrAns(${k})"`:"disabled"}>${wrEsc(o.t)}${a!=null&&o.ok?" ✓":""}${a===k&&!o.ok?" ✗":""}</button>`).join("");
+  body=a==null?`<p class="wr-k" style="--d:0">猜猜看</p><h2 class="wr-mid" style="--d:1">${wrEsc(c.guess.q)}</h2><div class="wr-opts" style="--d:2">${opts}</div><p class="wr-hint" style="--d:3">選一個答案</p>`
+   :`<p class="wr-verdict ${c.guess.opts[a].ok?"y":"n"}">${c.guess.opts[a].ok?"猜對了！":"猜錯了！"}</p>${c.after()}`;
+ } else body=c.html;
+ card.innerHTML=`<div class="wr-prog">${WR.sl.map((_,k)=>`<i class="${k<WR.i?"done":k===WR.i?(waiting||c.end?"on wait":"on"):""}"><b style="--dur:${wrDur()}ms"></b></i>`).join("")}</div>
+  <button class="wr-x" onclick="closeWrap()" aria-label="關閉回顧">×</button>
+  <div class="wr-body wr-in" aria-live="polite">${body}</div>
+  ${WR.i>0||!c.end?`<div class="wr-nav"><span>${WR.i+1} / ${WR.sl.length}</span><span>${waiting?"":c.end?"":"點右邊繼續 ›"}</span></div>`:""}`;
+ wrCount(card);
+ if(!waiting&&!c.end)WR.t=setTimeout(wrNext,wrDur());
+}
+function wrCount(root){
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ root.querySelectorAll("[data-n]").forEach(el=>{const to=+el.dataset.n,dec=+(el.dataset.dec||0),f=v=>v.toLocaleString("zh-TW",{minimumFractionDigits:dec,maximumFractionDigits:dec});
+  if(reduce||!window.requestAnimationFrame){el.textContent=f(to);return}
+  const t0=performance.now(),D=1200;const step=t=>{const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=f(dec?Math.round(to*e*10)/10:Math.round(to*e));if(p<1&&document.body.contains(el))requestAnimationFrame(step)};el.textContent=f(0);requestAnimationFrame(step)});
+}
+function renderStart(){
+ const saved=load();
+ app.innerHTML=topbar().replace(`<button class="btn" onclick="restart()">重新投胎</button>`,"")+`<section class="hero">${stage()}
+ <span class="eyebrow">Pharma career simulator · 23 → 65 歲</span>
+ <h1>藥廠社畜人生</h1>
+ <p>你會隨機從一所藥學系畢業，帶著抽到的特質和家庭背景，去爭取藥廠的 offer。進公司之後，查廠、OOS、業績、情勒主管、跳槽、升遷、裁員都會發生。做到退休那天，你會拿到一張屬於自己的「社畜一生」仿單。</p>
+ <div class="lottery" id="lottery" aria-live="polite">　</div>
+ <div class="actions"><button class="btn primary" style="font-size:16px;padding:10px 20px" id="goBtn" onclick="graduate()">抽籤畢業</button><button class="btn" onclick="graduate(true)" title="精簡流程：抽籤、面試、跳槽、職場事件，再快轉到退休看回顧，適合上台示範">課堂展示模式</button>${saved&&!saved.done?`<button class="btn" onclick="resume()">繼續上一段人生（${esc(saved.name)}，${saved.age} 歲）</button>`:""}</div>
+ <div class="tagline"><span>14 家講義介紹的真實外商＋8 家虛構本土公司</span><span>11 種職位</span><span>75+ 種職場事件</span><span>${QZ.length} 題依職位出的專業題藏在面試與工作裡</span><span>約 10 分鐘玩完一生</span></div>
+ <p class="note">專業題依職位出題：品管、生產、研發考工業藥學講義（GMP、固體劑型處方設計）與 ICH 指引；法規考藥事法與新藥審查；醫學考臨床試驗證據；行銷與業務考市場趨勢、健保與行銷倫理；臨床研究考 GCP；藥物安全考不良反應通報；藥師考調劑實務。題目會在面試或工作現場被主管、客戶、同事、查核員問到。面試每個職缺考 3 題，錄不錄取只看答對題數；工作中答對會讓提問的人對你更有好感。答題後附講義頁碼。</p>
+ <p class="note">薪資、面試關卡與部分事件改編自 PTT（pharmacist、Bioindustry 板）與 Dcard（藥學版、工作版）網友的公開分享，數字只是大概。</p>
+ </section>`;
+}
+function graduate(demo){
+ const el=document.getElementById("lottery"),btn=document.getElementById("goBtn");
+ btn.disabled=true;
+ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ RNG=demo?seeded(20261210):Math.random;
+ newLife();if(demo){applyDemo();save()}
+ if(reduce){render();return}
+ let n=0;const iv=setInterval(()=>{el.textContent=pick(SCHOOLS).n;if(++n>18){clearInterval(iv);el.textContent=s.school.n;setTimeout(render,700)}},70);
+}
+// 繼續上一段人生：讀回存檔，補上舊版存檔沒有的欄位
+function resume(){const o=load();if(!o){render();return}s=o;RNG=Math.random;
+ s.quiz=s.quiz||{ok:0,n:0,wrong:[],seen:{}};s.notes=s.notes||{win:[],fail:[],fun:[]};s.cnt=s.cnt||{};s.seen=s.seen||{};s.queue=s.queue||[];
+ render()}
+function restart(){stopAuto();closeWrap();try{localStorage.removeItem("niuma-pharma")}catch(e){}s=null;render()}
+function setFocus(k){s.focus=k;save();render()}
+function nextYearBtn(){nextYear();maybeAuto()}
+function toggleAuto(){auto=!auto;if(auto)maybeAuto();else clearTimeout(autoTimer);render()}
+function copyShare(){
+ const b=document.getElementById("copyBtn");
+ navigator.clipboard.writeText(window._share).then(()=>{b.textContent="已複製"}).catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById("shareText"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="已選取，請按複製"});
+}
+render();
+</script>
+
+</body></html>
