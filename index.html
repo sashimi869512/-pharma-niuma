@@ -1958,9 +1958,9 @@ function statsPanel(){
  <div class="st"><span>升遷進度</span><span class="meter m-pv"><i style="width:${pv}%"></i></span><span class="mono">${pv}%</span></div>
  <div class="money"><div><span class="muted">存款</span><b>${fmtW(s.money)}</b></div><div><span class="muted">月薪</span><b>${s.role?fmtW(monthly()*(1+s.raise)):"—"}</b></div></div></section>`;
 }
-function focusPanel(){
- if(s.co===null)return "";
- return `<section class="panel focus"><h3 class="mono muted" style="font-size:12px;letter-spacing:.12em;font-weight:500">今年的重心</h3><div class="chips">${Object.entries(FOCUS).map(([k,f])=>`<button class="btn ${s.focus===k?"on":""}" onclick="setFocus('${k}')" aria-pressed="${s.focus===k}">${f.n}</button>`).join("")}</div><small>${FOCUS[s.focus].d}。每年開始時套用，可以隨時換。</small>${s.study?`<small style="display:block;margin-top:6px">🎓 在職碩士進度 ${s.study.y} / 3 年（重心選「進修充電」每年 +1，其他 +0.5）</small>`:""}</section>`;
+function focusPanel(){return ""} // 年度重心改放在每年的批次紀錄卡片裡
+function focusChips(){
+ return `<div class="focus" style="padding:12px 0 0;border-top:1px dashed var(--line);margin-top:12px"><h3 class="mono muted" style="font-size:12px;letter-spacing:.12em;font-weight:500;margin:0">選擇今年的重心</h3><div class="chips">${Object.entries(FOCUS).map(([k,f])=>`<button class="btn ${s.focus===k?"on":""}" onclick="setFocus('${k}')" aria-pressed="${s.focus===k}">${f.n}</button>`).join("")}</div><small>${FOCUS[s.focus].d}。按「過一年」時套用，每年都可以換。</small>${s.study?`<small style="display:block;margin-top:6px">🎓 在職碩士進度 ${s.study.y} / 3 年（重心選「進修充電」每年 +1，其他 +0.5）</small>`:""}</div>`;
 }
 function deltas(d){
  const parts=Object.entries(d||{}).filter(([k,v])=>Math.abs(v)>=.05).map(([k,v])=>{const vv=k==="money"?fmtW(Math.abs(v)):Math.round(Math.abs(v));return `<span class="${v>0?"up":"dn"}">${STATN[k]} ${v>0?"+":"−"}${vv}</span>`});
@@ -1971,7 +1971,7 @@ function docCard(){
  const c=s.queue[0];
  const lot=`LOT ${s.lot} · ${s.year}`;
  if(!c){
-  return head("年度批次紀錄",lot)+`<h2>${s.age} 歲，${esc(title())}</h2><p>今年的重心是「${FOCUS[s.focus].n}」。準備好就往下過一年。</p>
+  return head("年度批次紀錄",lot)+`<h2>${s.age} 歲，${esc(title())}</h2><p>今年的重心是「${FOCUS[s.focus].n}」。可以先換重心，再往下過一年。</p>${focusChips()}
   <div class="actions">${s.demo&&s.demo.steps&&!s.demo.steps.length&&!auto?`<button class="btn primary" onclick="toggleAuto()">▶▶ 快轉到退休</button><span class="muted" style="font-size:13px">展示模式：約 5 秒跑完一生，接著播回顧</span>`:`<button class="btn primary" onclick="nextYearBtn()">過一年 ›</button><span class="muted" style="font-size:13px">或開「自動快轉」一路過到退休</span>`}</div>`;
  }
  if(c.type==="grad"){
