@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>藥廠社畜人生</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -177,12 +178,15 @@ body{background-image:var(--pills);background-size:180px 180px}
 /* 社畜一生回顧：故事式全螢幕卡片 */
 #wrap{position:fixed;inset:0;z-index:60;background:rgba(8,12,16,.88);display:grid;place-items:center;padding:12px;animation:wrfade .35s both}
 .wr-card{position:relative;width:min(440px,100%);height:min(800px,calc(100dvh - 24px));border-radius:22px;overflow:hidden;display:flex;flex-direction:column;padding:46px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.45);cursor:pointer;user-select:none;transition:background .5s}
-.wr-prog{position:absolute;top:14px;left:16px;right:52px;display:flex;gap:4px}
+.wr-prog{position:absolute;top:14px;left:16px;right:88px;display:flex;gap:4px}
 .wr-prog i{flex:1;height:3px;border-radius:2px;background:color-mix(in srgb,var(--wf) 28%,transparent);overflow:hidden}
 .wr-prog i b{display:block;height:100%;width:0;background:var(--wf)}
 .wr-prog i.done b{width:100%}
 .wr-prog i.on b{animation:wrfill var(--dur) linear forwards}
 .wr-prog i.wait b{animation:none;width:0}
+.wr-card.paused .wr-prog i.on b{animation-play-state:paused}
+.wr-pp{position:absolute;top:4px;right:46px;width:36px;height:36px;border:0;background:none;color:var(--wf);font-size:17px;line-height:1;opacity:.8;cursor:pointer}
+.wr-card.paused .wr-pp{opacity:1}
 .wr-x{position:absolute;top:4px;right:10px;width:36px;height:36px;border:0;background:none;color:var(--wf);font-size:26px;line-height:1;opacity:.8}
 .wr-body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;overflow:hidden}
 .wr-in>*{animation:wrup .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0) * 140ms)}
@@ -2310,17 +2314,31 @@ function openWrap(){
  const el=document.createElement("div");el.id="wrap";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","社畜一生回顧");
  el.innerHTML=`<div class="wr-card" id="wrCard"></div>`;
  document.body.appendChild(el);
- el.addEventListener("click",e=>{if(e.target===el){closeWrap();return}if(e.target.closest("button"))return;const c=document.getElementById("wrCard");if(!c||!c.contains(e.target))return;const r=c.getBoundingClientRect();if(e.clientX-r.left<r.width*.3)wrGo(WR.i-1);else wrNext()});
+ el.addEventListener("pointerdown",e=>{if(!WR||e.target.closest("button")||!e.target.closest(".wr-card"))return;clearTimeout(WR.hold);WR.hold=setTimeout(()=>{if(!WR)return;WR.hold=null;WR.held=true;if(!WR.paused){wrPause(true);WR.holdPaused=true}},250)});
+ const wrUp=()=>{if(!WR)return;clearTimeout(WR.hold);WR.hold=null;if(WR.held){WR.held=false;WR.suppress=true;if(WR.holdPaused){WR.holdPaused=false;wrPause(false)}}};
+ ["pointerup","pointercancel","pointerleave"].forEach(ev=>el.addEventListener(ev,wrUp));
+ el.addEventListener("click",e=>{if(WR&&WR.suppress){WR.suppress=false;return}if(e.target===el){closeWrap();return}if(e.target.closest("button"))return;const c=document.getElementById("wrCard");if(!c||!c.contains(e.target))return;const r=c.getBoundingClientRect();if(e.clientX-r.left<r.width*.3)wrGo(WR.i-1);else wrNext()});
  document.addEventListener("keydown",wrKey);
  wrDraw();
 }
-function wrKey(e){if(!WR)return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();wrNext()}else if(e.key==="ArrowLeft")wrGo(WR.i-1);else if(e.key==="Escape")closeWrap()}
+function wrKey(e){if(!WR)return;if(e.key===" "||e.key==="k"||e.key==="p"){e.preventDefault();wrPause(!WR.paused)}else if(e.key==="ArrowRight"||e.key==="PageDown"||e.key==="Enter"){e.preventDefault();wrNext()}else if(e.key==="PageUp"||e.key==="ArrowLeft")wrGo(WR.i-1);else if(e.key==="Escape")closeWrap()}
 function closeWrap(){if(WR&&WR.t)clearTimeout(WR.t);const el=document.getElementById("wrap");if(el)el.remove();document.removeEventListener("keydown",wrKey);WR=null}
 function wrNext(){if(!WR)return;const c=WR.sl[WR.i];if(c.guess&&WR.ans[WR.i]==null)return;if(WR.i<WR.sl.length-1)wrGo(WR.i+1)}
 function wrGo(i){if(!WR)return;WR.i=clamp(i,0,WR.sl.length-1);wrDraw()}
 function wrAns(k){if(!WR)return;WR.ans[WR.i]=k;wrDraw()}
-const WR_DUR=7500;
-function wrDur(){return s&&s.demo?5000:WR_DUR} // 展示模式每張卡片停 5 秒
+const WR_DUR=9000;
+function wrDur(){return s&&s.demo?7000:WR_DUR} // 展示模式每張卡片停 7 秒
+// 暫停：右上角按鈕、按住卡片、空白鍵；暫停時進度條停住，恢復後從剩下的時間接著跑
+function wrArm(ms){clearTimeout(WR.t);WR.left=ms;WR.t0=performance.now();WR.t=setTimeout(wrNext,ms)}
+function wrPause(on){
+ if(!WR)return;WR.paused=on;
+ const card=document.getElementById("wrCard");if(card)card.classList.toggle("paused",on);
+ const b=document.getElementById("wrPP");if(b){b.textContent=on?"▶":"❚❚";b.setAttribute("aria-label",on?"繼續播放":"暫停");b.setAttribute("aria-pressed",on)}
+ const n=document.getElementById("wrHint");if(n)n.textContent=wrHint();
+ const c=WR.sl[WR.i];if((c.guess&&WR.ans[WR.i]==null)||c.end)return;
+ if(on){clearTimeout(WR.t);WR.left=Math.max(0,WR.left-(performance.now()-WR.t0))}else wrArm(WR.left)
+}
+function wrHint(){const c=WR.sl[WR.i];if((c.guess&&WR.ans[WR.i]==null)||c.end)return "";return WR.paused?"已暫停 · 點 ▶ 或空白鍵繼續":"按住暫停 · 點右邊繼續 ›"}
 function wrDraw(){
  const card=document.getElementById("wrCard");if(!card||!WR)return;
  clearTimeout(WR.t);
@@ -2333,11 +2351,12 @@ function wrDraw(){
    :`<p class="wr-verdict ${c.guess.opts[a].ok?"y":"n"}">${c.guess.opts[a].ok?"猜對了！":"猜錯了！"}</p>${c.after()}`;
  } else body=c.html;
  card.innerHTML=`<div class="wr-prog">${WR.sl.map((_,k)=>`<i class="${k<WR.i?"done":k===WR.i?(waiting||c.end?"on wait":"on"):""}"><b style="--dur:${wrDur()}ms"></b></i>`).join("")}</div>
-  <button class="wr-x" onclick="closeWrap()" aria-label="關閉回顧">×</button>
+  <button class="wr-pp" id="wrPP" onclick="wrPause(!WR.paused)" aria-label="${WR.paused?"繼續播放":"暫停"}" aria-pressed="${!!WR.paused}">${WR.paused?"▶":"❚❚"}</button><button class="wr-x" onclick="closeWrap()" aria-label="關閉回顧">×</button>
   <div class="wr-body wr-in" aria-live="polite">${body}</div>
-  ${WR.i>0||!c.end?`<div class="wr-nav"><span>${WR.i+1} / ${WR.sl.length}</span><span>${waiting?"":c.end?"":"點右邊繼續 ›"}</span></div>`:""}`;
+  ${WR.i>0||!c.end?`<div class="wr-nav"><span>${WR.i+1} / ${WR.sl.length}</span><span id="wrHint">${wrHint()}</span></div>`:""}`;
  wrCount(card);
- if(!waiting&&!c.end)WR.t=setTimeout(wrNext,wrDur());
+ card.classList.toggle("paused",!!WR.paused);
+ if(!waiting&&!c.end){if(WR.paused){WR.left=wrDur();WR.t0=performance.now()}else wrArm(wrDur())}
 }
 function wrCount(root){
  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
